@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话吴碧瑄 · 清晰精读版</title>
+<style>
+:root{
+  --paper:#fbfaf7; --card:#fffefa; --ink:#23262b; --soft:#4a4f52;
+  --muted:#7d8186; --line:#e7e3da; --accent:#1e594f; --accent-soft:#e8f0ec;
+  --gold:#a8783a; --wash:#f4f1e8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe2d9;color:#123b33}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:99;transition:width .08s linear}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1100px 420px at 82% -10%,#e6efe9 0%,rgba(230,239,233,0) 70%),
+  linear-gradient(180deg,#f7f5ee 0%,var(--paper) 100%);
+  border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:0 auto;padding:92px 40px 74px;position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:30px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent);vertical-align:middle;margin-right:12px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,7vw,76px);line-height:1.12;letter-spacing:.04em;margin:0 0 20px;color:#1b2a27}
+.subtitle{font-family:var(--serif);font-size:clamp(18px,2.4vw,23px);color:var(--soft);margin:0 0 38px;letter-spacing:.02em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta span{font-size:12.5px;color:var(--accent);background:rgba(255,255,255,.72);
+  border:1px solid #d9e4dc;padding:7px 13px;border-radius:999px;letter-spacing:.02em}
+.hero-wave{position:absolute;right:-40px;bottom:-30px;width:min(620px,58%);opacity:.5;z-index:1;pointer-events:none}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;display:grid;
+  grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:28px;padding:46px 0 40px;max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
+.toc-label{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin:0 0 20px 12px}
+.toc a{display:block;padding:7px 10px 7px 12px;margin:1px 0;color:var(--muted);text-decoration:none;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:all .18s;border-radius:0 5px 5px 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{color:var(--accent);background:var(--accent-soft)}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--accent-soft)}
+.toc-num{font:600 10px/1 var(--mono);color:#9aa39e;display:inline-block;min-width:26px;margin-right:6px}
+.toc a.active .toc-num{color:var(--accent)}
+main{min-width:0;padding-bottom:90px}
+article{max-width:748px;margin:0 auto}
+
+/* ---------- 卷首 ---------- */
+.frontmatter{max-width:748px;margin:0 auto;padding-top:56px}
+.intro{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:34px 32px 26px;margin-bottom:30px;box-shadow:0 2px 18px rgba(35,38,43,.03)}
+.intro::before{content:"编者的话";position:absolute;top:-11px;left:28px;background:var(--accent);
+  color:#fff;font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:4px}
+.intro blockquote{margin:0;border:0;background:none;padding:0;font-size:15.5px;line-height:1.95;color:var(--soft)}
+.intro blockquote p{margin:0 0 12px}
+.intro blockquote p:last-child{margin-bottom:0}
+.intro code{font-family:var(--mono);font-size:.86em;color:#8a5f28;background:#f3ede0;padding:2px 5px;border-radius:4px}
+.thesis{position:relative;text-align:center;margin:44px 0 52px;padding:30px 26px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.thesis::before{content:"一句话总纲";display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:20px}
+.thesis blockquote{margin:0;border:0;background:none;padding:0;font-family:var(--serif);font-size:20px;line-height:1.85;color:#2d443d}
+.thesis blockquote p{margin:0}
+.overview-title{font:600 12px/1 var(--mono);letter-spacing:.18em;color:var(--muted);margin:0 0 14px;break-after:avoid}
+
+/* ---------- 正文 ---------- */
+article h2{font-family:var(--serif);font-size:29px;line-height:1.45;font-weight:700;letter-spacing:.01em;
+  margin:88px 0 30px;padding-top:30px;border-top:1px solid var(--line);display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap;scroll-margin-top:24px;color:#1b2a27}
+.eyebrow,.hero h1,.subtitle,.thesis blockquote{overflow-wrap:anywhere}
+article h2:first-child{margin-top:64px;border-top:0;padding-top:0}
+.ch-num{flex:none;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent);
+  background:var(--accent-soft);padding:8px 10px;border-radius:5px;white-space:nowrap}
+article h3{font-family:var(--serif);font-size:20px;letter-spacing:.02em;margin:46px 0 16px;color:#264a41}
+article h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--gold);
+  vertical-align:middle;margin-right:10px;margin-bottom:3px}
+article p{margin:0 0 20px;color:#2f3336}
+article strong{font-weight:600;color:#152e29}
+article code{font-family:var(--mono);font-size:.86em;font-style:italic;color:#8a5f28;
+  background:#f3ede0;padding:2px 6px;border-radius:4px;letter-spacing:.01em;white-space:normal}
+article a{color:var(--accent)}
+article ul,article ol{margin:0 0 24px;padding-left:24px}
+article li{margin:7px 0;padding-left:4px}
+article li::marker{color:var(--gold)}
+article hr{border:0;height:1px;background:var(--line);margin:64px 0}
+article blockquote.quote{margin:30px 0;padding:22px 28px;background:var(--wash);
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  font-family:var(--serif);font-size:17.5px;line-height:1.9;color:#33443e}
+article blockquote.quote p{margin:0 0 10px;color:inherit}
+article blockquote.quote p:last-child{margin-bottom:0}
+article blockquote.quote code{background:#eae3d3}
+article blockquote.question{margin:26px 0 30px;padding:12px 0 12px 18px;background:none;
+  border-left:2px dashed #d3cec0;font-size:15px;line-height:1.8;color:var(--muted)}
+article blockquote.question p{margin:0;color:var(--muted)}
+article blockquote.question strong{color:var(--accent);font-size:13.5px;letter-spacing:.05em}
+article table,.frontmatter table{width:100%;border-collapse:separate;border-spacing:0;
+  margin:24px 0 34px;font-size:14.5px;line-height:1.75;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+article th,.frontmatter th{background:#f1efe6;color:#3a4b45;font-weight:600;
+  text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+article td,.frontmatter td{padding:12px 15px;border-bottom:1px solid #eeeae0;vertical-align:top;color:var(--soft)}
+article tr:last-child td,.frontmatter tr:last-child td{border-bottom:0}
+article tbody tr:hover td,.frontmatter tbody tr:hover td{background:#faf8f1}
+.frontmatter table td:first-child{color:var(--accent);font-weight:600;white-space:nowrap}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+footer{max-width:748px;margin:80px auto 0;padding-top:26px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);line-height:1.9}
+footer strong{color:var(--soft)}
+
+#totop{position:fixed;right:28px;bottom:28px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:18px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(35,38,43,.08);opacity:0;pointer-events:none;transition:all .2s;z-index:20}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--accent-soft)}
+#menuBtn{display:none}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 26px}
+  main,article,.frontmatter,.intro,.thesis{max-width:100%}
+  .hero-inner{padding:66px 26px 56px}
+  #menuBtn{display:block;position:sticky;top:0;z-index:30;width:100%;margin:0;
+    padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:rgba(251,250,247,.95);
+    backdrop-filter:blur(8px);color:var(--accent);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .toc{display:none;position:static;max-height:none;padding:16px 0 8px;
+    border-bottom:1px solid var(--line)}
+  .toc.open{display:block}
+  .toc a{padding:6px 10px}
+  .frontmatter{padding-top:34px}
+  article h2{margin-top:64px;font-size:25px}
+  body{font-size:16px}
+}
+@media (max-width:560px){
+  .eyebrow{font-size:10px;letter-spacing:.11em}
+  .hero-inner{padding:52px 20px 44px}
+  .wrap{padding:0 20px}
+  .intro{padding:28px 22px 22px}
+  .thesis{padding:24px 8px}
+  .thesis blockquote{font-size:17px}
+  article blockquote.quote{padding:18px 20px;font-size:16px}
+  article h2{font-size:22px;gap:10px}
+  .ch-num{font-size:10px;padding:6px 7px}
+}
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:11.5pt;line-height:1.75}
+  #progress,#totop,#menuBtn,.toc,.hero-wave,footer{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  main,article,.frontmatter{max-width:none}
+  .hero{background:none;border-bottom:1px solid #ddd}
+  .hero-inner{padding:0 0 22px}
+  .hero h1{font-size:34pt}
+  .subtitle{font-size:14pt}
+  .eyebrow,.hero-meta{margin-bottom:14px}
+  .frontmatter{padding-top:24px}
+  .intro{box-shadow:none;border:1px solid #e2e2e2;break-inside:avoid}
+  article h2{font-size:19pt;margin:36px 0 18px;padding-top:18px;break-after:avoid}
+  article h3{font-size:14pt;break-after:avoid}
+  article p{orphans:3;widows:3}
+  article blockquote.quote,article table,.frontmatter table{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="menuBtn" type="button">☰　目录</button>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Reader's Edition · 精读版</div>
+    <h1>21 世纪能源战略博弈，谁会笑到最后？</h1>
+    <p class="subtitle">两条线、五种考量，以及转型中间那个缺口</p>
+    <div class="hero-meta">
+      <span>9 章 + 4 篇附录</span>
+      <span>整理重写版 · 非逐字稿</span><span>约 43 分钟阅读</span>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 620 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-20 168 C 90 96, 170 232, 280 160 S 470 88, 640 152" stroke="#1e594f" stroke-width="1.2" opacity=".55"/>
+    <path d="M-20 190 C 90 118, 170 254, 280 182 S 470 110, 640 174" stroke="#1e594f" stroke-width="1" opacity=".4"/>
+    <path d="M-20 212 C 90 140, 170 276, 280 204 S 470 132, 640 196" stroke="#a8783a" stroke-width="1" opacity=".35"/>
+    <path d="M-20 234 C 90 162, 170 298, 280 226 S 470 154, 640 218" stroke="#1e594f" stroke-width=".8" opacity=".25"/>
+    <circle cx="470" cy="74" r="46" stroke="#1e594f" stroke-width="1" opacity=".22"/>
+    <circle cx="470" cy="74" r="72" stroke="#1e594f" stroke-width=".8" opacity=".14"/>
+  </svg>
+</header>
+<div class="wrap">
+  <aside class="toc" id="toc">
+    <a href="#ch1" data-target="ch1"><span class="toc-num">01</span>开场</a>
+<a href="#ch2" data-target="ch2"><span class="toc-num">02</span>石油</a>
+<a href="#ch3" data-target="ch3"><span class="toc-num">03</span>管道不会废，还会去送二氧化碳</a>
+<a href="#ch4" data-target="ch4"><span class="toc-num">04</span>谁笑到最后</a>
+<a href="#ch5" data-target="ch5"><span class="toc-num">05</span>同一道题，各国有各自的答案</a>
+<a href="#ch6" data-target="ch6"><span class="toc-num">06</span>新能源到底是什么</a>
+<a href="#ch7" data-target="ch7"><span class="toc-num">07</span>怎么衡量绿不绿</a>
+<a href="#ch8" data-target="ch8"><span class="toc-num">08</span>两个速度与那个 GAP</a>
+<a href="#ch9" data-target="ch9"><span class="toc-num">09</span>被低估的反方向</a>
+<a href="#ch10" data-target="ch10"><span class="toc-num">附录 A</span>金句集</a>
+<a href="#ch11" data-target="ch11"><span class="toc-num">附录 B</span>概念对照</a>
+<a href="#ch12" data-target="ch12"><span class="toc-num">附录 C</span>GAP 三层速查</a>
+<a href="#ch13" data-target="ch13"><span class="toc-num">附录 D</span>整理说明</a>
+  </aside>
+  <main>
+    <section class="frontmatter">
+      <div class="intro"><blockquote>
+<p>这是一期约 29 分钟的对谈。嘉宾是全球顶级能源基础设施巨头的现任 CTO，曾在通用电气（GE）研发中心担任执行董事；主持人延续上一期与石油行业高管的对谈，从美国天然气的价格优势切入，一路谈到石油需求是否见顶、管道会不会被废、中东为什么还在扩产、新能源到底「绿不绿」，以及电网、储能和审批跟不上所形成的缺口。</p><p><strong>本文是整理重写版，不是逐字稿。</strong> 原稿为 whisper 逐句转写，专有名词与术语识别误差极多；本版补足标点、把碎句连成通顺段落，按论证顺序重排章节，保留嘉宾的第一人称、主持人的追问、关键英文术语与全部数字。只纠正能凭上下文确定的误识，含糊处按语义意译并列入附录 D 存疑清单，未做外部补充。原稿未改动。文中涉及地缘局势、国别能源政策、产业数据与投资判断的内容，均为讲者在节目中的个人观察与推断，未经外部核实，不构成投资建议。</p>
+</blockquote></div>
+      <div class="thesis"><blockquote>
+<p>能源转型不是新能源干掉传统能源，而是不同地区按经济发展阶段走向不同结构，在「新能源上得快、传统能源退得慢」的缺口里形成长期动态平衡；而最被低估的机会，往往在流行理念的反方向。</p>
+</blockquote></div>
+      <h3 class="overview-title">访谈速览</h3>
+      <table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式 / 时长</td>
+<td>对谈，约 29 分钟（转写约 1012 段）</td>
+</tr>
+<tr>
+<td>嘉宾</td>
+<td>全球顶级能源基础设施巨头现任 CTO，曾任通用电气研发中心执行董事</td>
+</tr>
+<tr>
+<td>两条主线</td>
+<td>① 传统能源已有的、仍在发展的基础设施 ② 可再生能源与传统能源在材料学上的根本区别及现实阻碍</td>
+</tr>
+<tr>
+<td>五种考量</td>
+<td>自身利益、人道主义、国家战略、全球变暖、商业运营</td>
+</tr>
+<tr>
+<td>核心框架</td>
+<td>石油进入长期平台期；<code>Last Man Standing</code>；两个速度与 <code>GAP</code>；<code>CI</code> / <code>LCA</code> / <code>Scope 1-3</code></td>
+</tr>
+<tr>
+<td>关键数字</td>
+<td>美国天然气与其他地区价差 4–9 倍；石油约 10–25% 用作化工原料；可持续航空燃料占比不到 1%；到 2050 年约一半仍是化石能源；约 6 亿人没用上稳定电力；约 4.5 万亿美元投资需到 2030 年补上缺口；美国许可周期 10–15 年；现有电线约 20 年需翻新；天然气发电比煤炭少约 50% 二氧化碳</td>
+</tr>
+</tbody>
+</table>
+    </section>
+    <article><h2 id="ch1"><span class="ch-num">01</span><span class="ch-title">开场：两条线，五种考量</span></h2>
+<p>上一期和石油行业的前高管对谈时，我们最后提到：美国天然气产量巨大，与其他国家相比价差可以达到 <strong>4–9 倍</strong>，所以美国的天然气卖到世界上几乎任何一个地方都非常赚钱。</p>
+<p>但这里我想换个重点：<strong>美国的天然气资源再多，它在经济里占的位置也是产业链的最底层。</strong> 想推动最外层、也就是应用层的发展，目前无论美国还是全世界，都有一个非常大的缺口。而中国每年新增的发电装机，几乎相当于全世界其他国家加起来的量——这也是为什么这一期要请来一位全球顶级能源基础设施巨头的现任 CTO。他曾经也在通用电气研发中心担任过执行董事。</p>
+<p>这一期分两条线讲：</p>
+<ul>
+<li><strong>传统能源这条线</strong>：我们已经有了哪些基础设施，哪些还在继续发展；</li>
+<li><strong>新能源这条线</strong>：可再生能源和传统能源从材料学角度看最大的区别在哪，发展的现实阻碍在哪。</li>
+</ul>
+<p>然后看美国、中国、欧洲、非洲和中东，在<strong>自身利益、人道主义、国家战略、全球变暖、商业运营</strong>这五种考量之间，各自的取舍到底是什么。他们想争的其实是同一个位置：<code>Last Man Standing</code>——当石油需求下降到一定程度，成本高的产能先撑不住，谁还能留在场上。</p>
+<p>需要先说明方法：我想分享的<strong>不是基于新闻数据做出的理论预测</strong>，而是结合那些「不是每个人都能看到、但正在发生」的现实，去合理推断 10 年、20 年之后会是什么样。</p>
+<hr>
+<h2 id="ch2"><span class="ch-num">02</span><span class="ch-title">石油：需求见顶，进入长期平台期</span></h2>
+<p>先放一个基本做实的前提：<strong>全球范围内的石油需求量，基本上已经到顶了。</strong> 几个最大的经济需求方都已到达石油需求峰值，这一点在上一期对谈里讲过，这里不展开。需求量不再增加，全球石油开采总量也就失去了上涨的驱动力。</p>
+<blockquote class="quote">
+<p><strong>主持人</strong>：所以不会是断崖式下跌，更像一个长期的平台期？</p>
+</blockquote>
+<p>对，是一个长期平台期。不会出现断崖式下跌，不是因为油不够，而是因为 <code>demand</code> 会放平。原因有两块：</p>
+<p><strong>第一，运输用油还在。</strong> 油最大的需求是运输。个人出行这部分，电动车可以替代一部分汽油；但航空业、海洋运输、长途运输这几个场景很难替代，仍然需要油。它们不会大幅增长，基本跟着 GDP 缓慢走，所以「够用肯定够用」。人们也在找替代品，比如 <code>SAF</code>（sustainable aviation fuel，可持续航空燃料），从植物或废弃食用油里做，但目前占比还<strong>不到 1%</strong>，相当长一段时间里运输用油依然需要。</p>
+<p><strong>第二，化工原料用油还在。</strong> 大约 <strong>10–25%</strong> 的油用在化工原料上：塑料制品、药品、合成橡胶……回头看看自己房子里，很多东西都是从原油来的。这部分需求会随人均 GDP 缓慢增长，也会慢慢被替代，但不会出现突然的系统性变化。而且中国过去几十年炼油厂和化工体系大扩张，从化工原料角度看已经有点 <code>over-supplied</code>（供过于求），要先把库存消化掉，接下来几年这方面的基础设施仍然需要。</p>
+<p>对比之下，天然气发电的需求过去几年在<strong>快速增长</strong>——数据中心这类新增用电，人们更多会选天然气，加上当然还有可再生能源。所以更准确的说法是：<strong>石油需求到底了，天然气还在长。</strong></p>
+<p>当然这是全球范围的判断，不是指某一个地区；各地经济发展速度和人口增长不一样，会直接影响当地的需求曲线。</p>
+<hr>
+<h2 id="ch3"><span class="ch-num">03</span><span class="ch-title">管道不会废，还会去送二氧化碳</span></h2>
+<blockquote class="quote">
+<p><strong>主持人</strong>：既然石油用量在欧洲、日本、中国都见顶了，美国也进入平台期，那北美已经建好的输油管道怎么办？会不会面临被处理掉的未来？</p>
+</blockquote>
+<p>恰恰相反，这两年管道行业非常好，有三个原因：</p>
+<ol>
+<li><strong>油气管道是共享的。</strong> 油少了，气还要走；天然气需求还在，而且有些输油管道还在继续建（比如加拿大某些重油管线，因为重油不需要轻质油来稀释）。</li>
+<li><strong>化工产业还需要。</strong> 美国这边不少管线是服务于化工厂的，只要化工还在，管线就还在。</li>
+<li><strong>它有了新用途：输送二氧化碳。</strong> 现在约 80% 的能源来自化石能源、20% 来自可再生能源；到 2045、2050 年，大致会走到 60% 与 40%、甚至一半一半。也就是说，<strong>到 2050 年，仍有一半左右是化石能源</strong>。那 <code>Net Zero</code>（净零）靠什么实现？很重要的一件事就是把二氧化碳<strong>捕集</strong>出来，封埋到地下或者加以利用，而输送二氧化碳最现实的方式就是管道——甚至现有的部分油气管道可以改造后用来输送。</li>
+</ol>
+<p>所以我不觉得这些管道会没人用。至少在 2050 年之前，它们还要服役几十年。</p>
+<hr>
+<h2 id="ch4"><span class="ch-num">04</span><span class="ch-title">谁笑到最后：Last Man Standing</span></h2>
+<p>再看中东。近期的冲突让我个人对美国能源出口的未来反而越来越看好：<strong>宏观上的供需关系，不会因为单一事件就发生翻天覆地的改变</strong>；生活总要继续，经济也要发展。哪怕中东一时没法提供过去那么大的供给，全球的需求还摆在那里，这个缺口总得有人填上。</p>
+<p>但中东不管怎么说，地下的石油一直存在，而且他们<strong>在传统能源基础设施上的投入到现在依然非常积极</strong>。这种积极，恰恰和全球能源转型的浪潮有关：他们着急建基础设施，是为了<strong>出口</strong>。</p>
+<p>逻辑是这样的：</p>
+<blockquote class="quote">
+<p>他们要争的是 <code>Last Man Standing</code>。当液体燃料的需求下降到某个程度，油价随需求一起走低，成本高的产能先撑不住——比如加拿大油砂，可能就不在了、不能再运营了；而成本最低的那批产油国还活着，最后的需求来自他们。</p>
+</blockquote>
+<p>中东的开采成本非常低、油质也好、地理位置优越，所以他们要做的就是把自己锁定在「最后还在卖」的位置上。就像一条街上所有店都关门了，他还在卖，因为最终总还是有人需要。而且石油对他们不只是生意，更是国家的经济收入来源。</p>
+<p>他们并不怕降价——低价他们挺得住；但价格太高了，就会多放量把它压下来，所以沙特这类国家其实起着<strong>价格平衡器</strong>的作用。与此同时，他们自己也在建石化工厂，把产业链留在本地。至于出口格局：美国现在是最大的出口国，卡塔尔在天然气出口上排第二或第三，沙特和卡塔尔一直都是出口国，自身已经非常富足。</p>
+<p>需要提醒的是，这部分是讲者基于产业成本与供需结构做出的推断，不是对任何地缘事件的判断或预测。</p>
+<hr>
+<h2 id="ch5"><span class="ch-num">05</span><span class="ch-title">同一道题，各国有各自的答案</span></h2>
+<p>既然中国、欧洲、日本、美国这几个主要经济体的石油需求总量在往下走，那还在增长的那部分在哪？</p>
+<p><strong>在还没有用上电的地方。</strong> 大约 6 亿人口还没有稳定的电力，他们的诉求非常朴素：只要能给我一点便宜的电，我都接受，来源不重要。就像还没吃饱的人，不会先考虑这食物是不是有机的。</p>
+<p>于是同一道题，各地答案完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>地区</th>
+<th>核心诉求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中国</td>
+<td>绿色能源与传统能源并进，关键是<strong>能源安全</strong></td>
+</tr>
+<tr>
+<td>非洲</td>
+<td>先解决「有没有电」；若发现丰富油气，也要开发——「你发达国家靠卖油卖气富了 150 年，那我们的人怎么富起来？」</td>
+</tr>
+<tr>
+<td>欧洲 / 美国</td>
+<td>电气化已在路上，要解决的是<strong>电的输送问题</strong></td>
+</tr>
+<tr>
+<td>中东</td>
+<td>传统能源基础设施继续扩张，同时握着极好的太阳能资源</td>
+</tr>
+</tbody>
+</table>
+<p>所以哪怕绿色能源的理念再先进，也不能要求还没消灭贫困的地区先去发展它：<strong>解决「用不上电」的优先级，肯定高于发展绿色能源。</strong></p>
+<blockquote class="quote">
+<p>咱不能用理念上的慈悲去感动自己，然后合理化现实中的伤害。愚昧的同情心，它的杀伤力往往要大于纯粹的恶意。</p>
+</blockquote>
+<p>还有一个我此前完全没想到的点：<strong>中东在能源转型上其实握着一张好牌。</strong> 它是亚洲最重要的油气出口来源，同时太阳能资源极好、地理位置优越，光伏板之类的设备买来就能用。从发电条件上讲，它处在一个非常有利的位置。</p>
+<p>但同一道题里还有个地方得说清楚：很多大型设备，至少目前看起来，很难用新能源去替代。这不等于说那里就没有转型空间——航运上已经有人在摸索用氨或甲醇做燃料，都还在探索阶段；航空更麻烦，燃料问题背后是发动机和燃机也得改，因为燃烧方式不一样，航空燃料需要特定的馏分。路径是从农废（比如秸秆）开始，通过化学转化做出适合航空燃油的馏分——从农废到航空燃油，美国去年年底已经有第一座商业化工厂投产，但这个产业还是非常早期，整个产业链的成本都还没下来。如果将来规模化走通、建得更多，我相信成本会下来；而飞行安全认证这件事，也已经研发了大约十年。<strong>技术上、经济上、基础设施上，这几方面的问题都还得再谈几句。</strong></p>
+<hr>
+<h2 id="ch6"><span class="ch-num">06</span><span class="ch-title">新能源到底是什么：材料学视角下的定义</span></h2>
+<p>我们经常把<strong>清洁能源、绿色能源、新能源、可再生能源</strong>放在一块儿说，但真要细谈新能源，我想先从一个更偏<strong>材料学</strong>的角度把这个概念定一定。</p>
+<p>我比较喜欢的定义是：<strong>新能源是「基于半导体的电子型能源」（<code>semiconductor-based on electrons</code>）。</strong> 太阳能是光子转成电子——太阳光直接变成电；风能也是风、是动能转成电子，而风本身说到底还是太阳造成的，气压差一起来风就有了。所以风能也可以说是一种动力能源，但它的源头仍然是太阳。</p>
+<p>再看化石能源：那是几千万年前的树木或资源埋在地下变成的油和气，<strong>最终的来源其实也是太阳</strong>——我们只是把很多年前的太阳能挖出来用掉。所谓「可再生」和「不可再生」，差别就在时间尺度：太阳能这边我们用完它很快又来了，所以叫可再生；地下的那份要等几千万年才能形成，在我们的 life time（生命周期）里是等不来的，所以叫不可再生。就是这么个概念。</p>
+<p>当然，排放是另一回事。太阳能板、风机的材料本身是不是完全低碳，这也是个问题。它不像烧煤那样直接放二氧化碳，但它有制造过程、有运输、有回收，<strong>它的整个生命周期也不完全能说没有二氧化碳排放</strong>。所以问题不在这儿，真正的问题是我们怎么面对温室效应引起的地球变暖、气候变化这个长期的、慢慢的变化，和「我今天就要能源、现在有战争、我要能源 <code>secure</code>（安全）、要能买得到气」这两个需求之间怎么平衡。</p>
+<p>新能源刚出来的时候，人们说它是绿色的、没有二氧化碳，<strong>短期看确实有它的道理，长期看它的碳排放也的确比化石能源少</strong>。但我希望大家把它放在一个更大的时空范围里去看这件事——<strong>不是化石能源 against（对抗）新能源，不是你死我活，最终是要达到一个平衡</strong>，只是这个转变有没有那么快，是另外一个问题。</p>
+<hr>
+<h2 id="ch7"><span class="ch-num">07</span><span class="ch-title">怎么衡量绿不绿：CI、LCA 与 Scope 1-2-3</span></h2>
+<p>顺着上一章的问题往下问：所谓绿色能源、新能源，从生产到最后设施被废掉，它生产出来的东西和它造成的污染之间，有没有一个比较公认的计算方式？<strong>能不能评估它到底绿不绿色？</strong> 有的。</p>
+<p><strong>第一个数字是 <code>CI</code>（carbon intensity，碳强度）。</strong> 每一个工业过程都有它的碳强度。行业里可以把某个基准定义成 100，其他能源就在这个刻度上对照——<strong>天然气相对煤炭是清洁能源，它比煤炭发电少大约 50% 的二氧化碳</strong>。所以太阳能板、风能这些材料的 CI 是可以查、有据可依的：<strong>太阳能的 CI 当然不是零，也不是一百，但肯定比煤炭这些要低。</strong></p>
+<p><strong>第二个做法是 <code>LCA</code>（life cycle assessment，全生命周期评估）</strong>——从我生产太阳能板，一直到最后这块板被回收，一整个过程的排放都算进去。严格来讲，一个企业要证明它产品的绿色程度，<strong>要看两样东西：一个是 CI，一个是 LCA</strong>。一般这种是要去申请 certificate（认证）的。所以严格意义上讲，风能和太阳能从这个角度看排放还是少的，<strong>但绝对不是零排放</strong>。</p>
+<blockquote class="quote">
+<p><strong>你如果听到哪个工厂宣称自己是零排放，就问你两个问题：你做没做 LCA？你的 CI 是多少？</strong></p>
+</blockquote>
+<p><strong>第三个是 <code>Scope 1 / 2 / 3</code>（范围一二三排放）。</strong></p>
+<ul>
+<li><strong>Scope 1</strong>：我自己在生产过程中直接排放的二氧化碳是多少；</li>
+<li><strong>Scope 2</strong>：我要做这个产品，从你那里买来的东西、或者因为我要买这种东西而让你产生了多少排放，也就是我的 <code>supply</code>（供应链）那一块；</li>
+<li><strong>Scope 3</strong>：我的员工在这里扮演什么角色、他们产生的排放。</li>
+</ul>
+<p><strong>这是一个非常复杂的系统去算的。</strong> 现在的问题在于，如果什么都要算，大家就觉得很复杂、很难推。所以务实的做法是——<strong>先抓大的（大象）</strong>：哪个过程排放最直接、最不好，先把它剪掉；然后是一些重污染的环节，比如煤炭、炼钢，把它们剪掉。先挑大的抓，小的再说。</p>
+<hr>
+<h2 id="ch8"><span class="ch-num">08</span><span class="ch-title">两个速度与那个 GAP</span></h2>
+<p>说到这儿，我们还只是停留在<strong>能源自身</strong>的层面。但这些能源发出来的电，<strong>怎么去输送、存和配送</strong>，这个问题上我们其实还有很长的路要走。天然气要变成电、电要送出去，这部分是很有讲究的。</p>
+<p>我这么讲吧，<strong>是两个速度。</strong></p>
+<p><strong>一条速度线，是可再生能源（<code>renewable energy</code>）的快速增长。</strong> 你建一个 <code>Solar Farm</code>（太阳能农场），前期投资很大，但你很快就能建起来——不过电发出来要输出，<strong>所有的电线你都得重新弄</strong>：包括现在的电线，大概 20 年就需要 <code>refurbish</code>（翻新）或者重建，再加上新的线路，这是一条高速发展的速度线。</p>
+<p><strong>另一条速度线，是传统能源的消退。</strong> 化石能源的基础设施是我们过去 150 多年发展出来的，包括化工厂，这里面有一个东西叫 <strong><code>sunk cost</code>（沉没成本）</strong>：因为已经建好了，相对来讲成本就便宜，你现在还在用、在测试上用，<strong>经济性依然可行，所以人们也不愿意马上就放弃</strong>。它只能是慢慢地消退掉。</p>
+<p><strong>新能源要快速赶上来，传统能源又不能那么快地下去，这就是两个速度引起的矛盾。</strong> 中间差的这个部分，就是 <code>GAP</code>（缺口）——现在大家思考能源转型，其实都是在思考这个缺口。</p>
+<p><strong>这个 GAP 分三层：技术层面、经济层面、基础设施层面。</strong></p>
+<p><strong>技术层面有三个问题。</strong></p>
+<p><strong>一是长时储能（<code>long-duration storage</code>）还没到。</strong> 太阳能 12 点能量最高，我怎么把它存起来放到晚上用？如果将来 70% 都靠可再生能源，那要存的量是多少？人家说我建了一个很大的太阳能电站，但你知道太阳能的电池数量真正要乘以四倍，必须建那么大多的容量，因为它不是总在用。所以电池要存得更多，<strong>这个成本非常高，光储还要占地面积</strong>。而在欧洲某些地区，冬天可能一整天没有太阳，那怎么办？<strong>技术上还没到。</strong></p>
+<p><strong>二是电网稳定性（<code>grid stability</code>）。</strong> 我们的电网，比如中国有 60 赫兹、欧美是 50 赫兹，这个频率是怎么来的？是因为原来发电都是柔性的涡轮机，<strong>它有一个非常大的涡轮在转</strong>，电网有波动的时候，靠这个转动惯性就给你 <code>smooth out</code>（平滑）掉了，所以电网比较稳定。但如果电网上太多这种半导体式的波动电源，<strong>稍微一片云飘过来，发电就出现一个波动</strong>；这种多了、又没有稳定的 <code>base load</code>（基荷）机制，电网波动就会很大，<strong>有些地方就完全可能出现 <code>black out</code>（停电）</strong>。所以这个电网会非常脆弱。</p>
+<p><strong>三是能量密度（<code>energy density</code>）。</strong> 石油或液态燃料的能量密度非常高。跨大西洋的飞机如果靠电池来飞，<strong>所有电池会比飞机本身再加上乘客和货物还要重</strong>。现在技术最好的锂电池，能量密度还差油<strong>一两个数量级</strong>。所以进步上还没到。</p>
+<p><strong>经济层面，是投资还没到。</strong> 大概有 <strong>4.5 万亿（45000 亿）的投资，要到 2030 年</strong>才能把这个缺口补上。为什么？建太阳能板或者风能，前期投入比较大，但后面你不要燃料，<strong>后面的 <code>OPEX</code>（运营成本）几乎为零</strong>；建一个同样容量大小的天然气 <code>power station</code>（电站），前期投资相对小一些，<strong>但后面你要不停地买燃料</strong>，油气这部分是持续的 OPEX。所以对发展中国家来讲：下次要贷那么多款、拿那么多钱去建一个太阳能发电场，和建一个稍微<strong>轻资产（<code>asset-light</code>）</strong>一点的天然气发电站相比，<strong>后者可能更亲民</strong>。</p>
+<p><strong>基础设施层面有两笔账。</strong> 一是化石能源的基础设施<strong>已经现成</strong>，你不需要再投，只要找个地方加一个发电厂、直接接上就行了；我建一个大的太阳能发电场或者风电场，还得考虑怎么接。二是审批：<strong>拿美国来讲，许可（<code>permit</code>）有的地方要 10 到 15 年</strong>——我花几年建一个太阳能电厂，但它要排队，排很长，<strong>要等这个 permit 下来我才能上。</strong></p>
+<hr>
+<h2 id="ch9"><span class="ch-num">09</span><span class="ch-title">被低估的反方向：能源转型的必然与投资启示</span></h2>
+<p>回头看，中东这件事还有个我之前完全没想到的角度：它是油气出口的大区，也是亚洲其他国家最重要的油气进口来源，<strong>但它在能源转型这个话题上还有一个非常得天独厚的优势</strong>——太阳能资源非常好，加上地理位置，<strong>电池（光伏板）买来就是了</strong>。所以从发电条件来讲，它们处在一个非常好的位置，有它们的优势。</p>
+<p>另一边，很多大型设备目前看起来很难用新能源替代，<strong>但这不代表没有转型空间</strong>，而且这已经是延续了十几年的事情。航运在用氨、用甲醇做燃料的探索；航空从农废到航空燃油的路径，也已经有商业化工厂投产。方向是清楚的，<strong>难的是成本、发动机改造和安全认证这些配套。</strong></p>
+<p>所以我相信大家也发现了：<strong>能源转型并不是说传统能源会被干掉。</strong> 更多的是，不同地区的经济发展到了一定程度，出于能源独立、资源量、经济体里面的生产内容变化这些原因，<strong>最终会发生一个必然的宏观局势</strong>——</p>
+<ul>
+<li>经济落后一些的地区，还需要石油作为主要能源，<strong>去快速把经济给发展起来</strong>；</li>
+<li>经济发达一些的地区，会从煤炭、石油这种温室气体排放更大的资源，<strong>转向天然气、太阳能这种更环保一些的能源</strong>。</li>
+</ul>
+<p><strong>能源转型并不代表整个传统能源不再发展了</strong>，只是说我们现在可以更高效地去利用太阳能这种不用抢、大家也都有的资源来发展经济。</p>
+<blockquote class="quote">
+<p><strong>从投资角度上来说，一般出现了某一种非常风靡的理念的时候，很可能相反的方向就会有一个非常大的投资机会——因为那就是一个被市场低估的盲点。</strong></p>
+</blockquote>
+<p>关于这个事，下期我们会继续讲。</p>
+<hr>
+<h2 id="ch10"><span class="ch-num">附录 A</span><span class="ch-title">金句集</span></h2>
+<ol>
+<li>石油需求不是「油不够」，而是「需求见顶」——进入长期平台期。</li>
+<li>石油需求可能已经差不多到底了，天然气还在长。</li>
+<li>油气管道我不觉得会没人用，至少在 2050 年之前还要服役几十年。</li>
+<li>他们要争的是 <code>Last Man Standing</code>：一条街上所有的店都关门了，他还在卖，因为最终还是有人需要。</li>
+<li>低价他们挺得住；价格太高了，他们就会多放量，让石油价格下来——这就是价格平衡器。</li>
+<li>解决「用不上电」的问题，优先级肯定要高于发展绿色能源。</li>
+<li>咱不能用理念上的慈悲去感动自己，然后合理化现实中的伤害。愚昧的同情心，它的杀伤力往往要大于纯粹的恶意。</li>
+<li>中东在能源转型这个话题上，还有一个非常得天独厚的优势。</li>
+<li>新能源不是化石能源 against 新能源、不是你死我活，最终是要达到一个平衡。</li>
+<li>听到哪个工厂宣称零排放，就问两个问题：你做没做 LCA？你的 CI 是多少？</li>
+<li>排放这件事太复杂，我们先抓大的——先挑大象，小的再说。</li>
+<li>新能源要快速赶上来，传统能源又不能那么快地下去，这就是两个速度引起的矛盾，中间差的那部分就是 GAP。</li>
+<li>拿美国来讲，许可有的地方要 10 到 15 年——电厂建好了，还要排队等 permit 下来才能上。</li>
+<li>能源转型并不是说传统能源会被干掉。</li>
+<li>一种非常风靡的理念出现时，相反的方向很可能有一个非常大的投资机会，因为那是被市场低估的盲点。</li>
+</ol>
+<hr>
+<h2 id="ch11"><span class="ch-num">附录 B</span><span class="ch-title">概念对照</span></h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义（按讲者口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Last Man Standing</code></td>
+<td>液体燃料需求下降到某个程度，成本高的产能先撑不住退出，成本最低的产油国留到最后，最终需求来自他们</td>
+</tr>
+<tr>
+<td><code>SAF</code> / sustainable aviation fuel</td>
+<td>可持续航空燃料，从植物或废弃食用油做，目前占比不到 1%</td>
+</tr>
+<tr>
+<td><code>over-supplied</code></td>
+<td>供过于求；中国过去几十年炼油与化工大扩张，化工原料这块已有点供过于求</td>
+</tr>
+<tr>
+<td><code>semiconductor-based on electrons</code></td>
+<td>基于半导体的电子型能源：太阳能是光子→电子，风能是动能→电子，源头都还是太阳</td>
+</tr>
+<tr>
+<td>可再生 / 不可再生</td>
+<td>差别在时间尺度：太阳能用完很快又来；地下的油和气要几千万年形成，在人的生命周期里等不来</td>
+</tr>
+<tr>
+<td><code>Net Zero</code></td>
+<td>净零；重要路径之一是把二氧化碳捕集出来，封埋到地下或加以利用</td>
+</tr>
+<tr>
+<td><code>CI</code> / carbon intensity</td>
+<td>碳强度；每个工业过程都有，基准可定义（如煤炭=100），天然气发电比煤炭少约 50% 二氧化碳</td>
+</tr>
+<tr>
+<td><code>LCA</code> / life cycle assessment</td>
+<td>全生命周期评估；从生产到回收整条链算排放，与 CI 一起构成企业绿色认证的两件套</td>
+</tr>
+<tr>
+<td><code>Scope 1 / 2 / 3</code></td>
+<td>范围一二三排放：自身直接排放 / 外购与供应链带来的排放 / 员工等全链条排放</td>
+</tr>
+<tr>
+<td><code>sunk cost</code></td>
+<td>沉没成本；化石能源基础设施 150 多年建成，已建好所以成本便宜，仍具经济性，不愿马上放弃</td>
+</tr>
+<tr>
+<td><code>base load</code></td>
+<td>基荷；传统电网靠大型涡轮转动惯性平滑波动，缺了它电网容易脆弱、可能 black out</td>
+</tr>
+<tr>
+<td><code>energy density</code></td>
+<td>能量密度；石油与液态燃料极高，最好的锂电池还差油一两个数量级</td>
+</tr>
+<tr>
+<td><code>long-duration storage</code></td>
+<td>长时储能；太阳能中午最强、晚上与阴天怎么办，若 70% 靠可再生则储能需求极大</td>
+</tr>
+<tr>
+<td><code>grid stability</code></td>
+<td>电网稳定性；大量半导体式波动电源接入，一片云飘过就波动</td>
+</tr>
+<tr>
+<td><code>asset-light</code></td>
+<td>轻资产；同等容量下天然气电站前期投资小，发展中国家更容易负担</td>
+</tr>
+<tr>
+<td><code>permit</code></td>
+<td>许可审批；美国有的地方要 10 到 15 年，电厂建好还要排队</td>
+</tr>
+<tr>
+<td><code>refurbish</code> / renew</td>
+<td>翻新 / 重建；现有电线大约 20 年就需要翻新或重建</td>
+</tr>
+<tr>
+<td><code>renewable energy</code></td>
+<td>可再生能源；建 Solar Farm 前期投资大，但建得快，之后几乎零燃料成本</td>
+</tr>
+<tr>
+<td><code>OPEX</code></td>
+<td>运营成本；可再生能源后续 OPEX 几乎为零，天然气电站要不停买燃料</td>
+</tr>
+<tr>
+<td><code>GAP</code></td>
+<td>缺口；新能源上的速度快、传统能源退的速度慢，中间差出来的那部分</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch12"><span class="ch-num">附录 C</span><span class="ch-title">GAP 三层速查</span></h2>
+<table>
+<thead>
+<tr>
+<th>层面</th>
+<th>卡点</th>
+<th>讲者给的数字 / 说法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术</td>
+<td>长时储能没到、电网稳定性、能量密度</td>
+<td>太阳能电池数量「真正要乘以四倍」；最好锂电池能量密度差油一两个数量级；欧洲某些地区冬天一整天没太阳</td>
+</tr>
+<tr>
+<td>经济</td>
+<td>投资还没到、发展中国家资本有限</td>
+<td>约 4.5 万亿美元投资，要到 2030 年补上缺口；轻资产的天然气电站比太阳能农场更「亲民」</td>
+</tr>
+<tr>
+<td>基础设施</td>
+<td>现成设施 vs 并网 + 审批</td>
+<td>化石能源设施只需接一个电厂；美国许可有的地方要 10 到 15 年；现有电线约 20 年需翻新或重建</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch13"><span class="ch-num">附录 D</span><span class="ch-title">整理说明</span></h2>
+<p><strong>做了什么</strong>：以同目录 <code>原稿.md</code> 为唯一依据（约 29 分钟、1012 段 whisper 逐句转写，无时间戳），补齐并通读成稿。补写部分沿用前五章的写法：保留讲者第一人称与主持人的追问，把碎句连成通顺段落，按论证顺序重排章节。<strong>原有 01–05 章的内容未改动</strong>（仅修正 05 章「油气进口来源」一处误识，见下），新增 06–09 章与附录 A/B/C/D。未做任何外部补充，未联网。</p>
+<p><strong>纠错原则</strong>（「原文 → 改正」，按行文顺序）：</p>
+<table>
+<thead>
+<tr>
+<th>原文（转写）</th>
+<th>改正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>翘巴石油的前高级商业部</td>
+<td>石油行业前高级管理人员（脱敏，不入正文）</td>
+</tr>
+<tr>
+<td>怀疑重点</td>
+<td>换个重点</td>
+</tr>
+<tr>
+<td>它在经济里面所占的位置是产业链的最底层 → 想推动最外层</td>
+<td>（保留原意，语序理顺）</td>
+</tr>
+<tr>
+<td>国意</td>
+<td>取舍</td>
+</tr>
+<tr>
+<td>全球辩暖</td>
+<td>全球变暖</td>
+</tr>
+<tr>
+<td>断压势的下跌</td>
+<td>断崖式下跌</td>
+</tr>
+<tr>
+<td>电动车这个时刻意代替部分电汽化</td>
+<td>电动车可以替代一部分汽油</td>
+</tr>
+<tr>
+<td>Systeme Beavage and View</td>
+<td><code>SAF</code>（sustainable aviation fuel，可持续航空燃料）</td>
+</tr>
+<tr>
+<td>从我们的人们的使用油</td>
+<td>从废弃食用油</td>
+</tr>
+<tr>
+<td>化工染料</td>
+<td>化工原料</td>
+</tr>
+<tr>
+<td>穿了一幅画仙的塑料师品</td>
+<td>穿的衣服、用的塑料制品</td>
+</tr>
+<tr>
+<td>喝成橡胶</td>
+<td>合成橡胶</td>
+</tr>
+<tr>
+<td>从远有来的</td>
+<td>从原油来的</td>
+</tr>
+<tr>
+<td>练油厂</td>
+<td>炼油厂</td>
+</tr>
+<tr>
+<td>overseport</td>
+<td><code>over-supplied</code>（供过于求）</td>
+</tr>
+<tr>
+<td>签染器</td>
+<td>天然气</td>
+</tr>
+<tr>
+<td>长期的一个平台器</td>
+<td>长期的平台期</td>
+</tr>
+<tr>
+<td>航空医院</td>
+<td>航空业</td>
+</tr>
+<tr>
+<td>它书不需要有点油煎</td>
+<td>重油不需要轻质油来稀释</td>
+</tr>
+<tr>
+<td>在机程化工厂作为的</td>
+<td>服务于化工厂的</td>
+</tr>
+<tr>
+<td>现在咱们说 28 吧</td>
+<td>现在大概是二八开（80% / 20%）</td>
+</tr>
+<tr>
+<td>80% 的能源是有7%</td>
+<td>80% 的能源来自化石能源</td>
+</tr>
+<tr>
+<td>人有国</td>
+<td>可再生能源</td>
+</tr>
+<tr>
+<td>NAS Zero</td>
+<td><code>Net Zero</code>（净零）</td>
+</tr>
+<tr>
+<td>捕捕出来</td>
+<td>捕集出来</td>
+</tr>
+<tr>
+<td>生买在地下</td>
+<td>封埋在地下</td>
+</tr>
+<tr>
+<td>要靠近管道，可以书中</td>
+<td>要靠管道，可以输送</td>
+</tr>
+<tr>
+<td>用游汽管道来书从二氧化碳</td>
+<td>用油气管道来输送二氧化碳</td>
+</tr>
+<tr>
+<td>6亿的人口还在被做还是没有点</td>
+<td>约 6 亿人口还没有稳定的电力</td>
+</tr>
+<tr>
+<td>没有吃饱的，你怎么能考虑做我这个食物是有机的</td>
+<td>还没吃饱的人，不会先考虑这食物是不是有机的</td>
+</tr>
+<tr>
+<td>气透未经</td>
+<td>并进</td>
+</tr>
+<tr>
+<td>电竞化 / 电梯化进程</td>
+<td>电气化进程</td>
+</tr>
+<tr>
+<td>电的书说问题</td>
+<td>电的输送问题</td>
+</tr>
+<tr>
+<td>还没有消灭金恶</td>
+<td>还没有消灭贫困</td>
+</tr>
+<tr>
+<td>失不上发的问题</td>
+<td>用不上电的问题</td>
+</tr>
+<tr>
+<td>愚昧的同行心</td>
+<td>愚昧的同情心</td>
+</tr>
+<tr>
+<td>纯粹的恶遗</td>
+<td>纯粹的恶意</td>
+</tr>
+<tr>
+<td>单课的事件</td>
+<td>单一事件</td>
+</tr>
+<tr>
+<td>需求的哭泪</td>
+<td>需求的缺口</td>
+</tr>
+<tr>
+<td>现基础设施</td>
+<td>建基础设施</td>
+</tr>
+<tr>
+<td>县然地理位置非常好</td>
+<td>（中东）地理位置非常好</td>
+</tr>
+<tr>
+<td>他开开石油的成本非常低</td>
+<td>开采石油的成本非常低</td>
+</tr>
+<tr>
+<td>油脂也要比较好</td>
+<td>油质也比较好</td>
+</tr>
+<tr>
+<td>比如加拿大油杀</td>
+<td>比如加拿大油砂</td>
+</tr>
+<tr>
+<td>它锁定浪责物康传</td>
+<td>（表达含混，按语义理解为「把自己锁定在最后还在卖的位置上」，未坐实）</td>
+</tr>
+<tr>
+<td>跟你的电商，一条街上所有的电副都关门</td>
+<td>就像一条街上所有的店都关门</td>
+</tr>
+<tr>
+<td>哈特尔是第二还是第三</td>
+<td>卡塔尔（天然气出口）排第二还是第三</td>
+</tr>
+<tr>
+<td>杀特跟假他一直都是出口国</td>
+<td>沙特和卡塔尔一直都是出口国</td>
+</tr>
+<tr>
+<td>他自己已经非常复足了</td>
+<td>他们自己已经非常富足了</td>
+</tr>
+<tr>
+<td>起得这么平衡作用</td>
+<td>起着价格平衡器的作用</td>
+</tr>
+<tr>
+<td>Semiconductor based on GENDS</td>
+<td><code>semiconductor-based on electrons</code></td>
+</tr>
+<tr>
+<td>从我比较学书反显的定义</td>
+<td>我比较喜欢的（材料学）定义</td>
+</tr>
+<tr>
+<td>风我就把另外一种形成……立马把转成电子</td>
+<td>风是动能形式，转成电子</td>
+</tr>
+<tr>
+<td>它失忧实话是百一年前的</td>
+<td>（含混）几百年前/千万年前的（树木或资源）埋在地下</td>
+</tr>
+<tr>
+<td>清晨就是有天然气</td>
+<td>形成油和气</td>
+</tr>
+<tr>
+<td>在比个时间办法</td>
+<td>在时间尺度上比</td>
+</tr>
+<tr>
+<td>Live Time</td>
+<td><code>life time</code>（生命周期）</td>
+</tr>
+<tr>
+<td>完全全力碳 / 密码</td>
+<td>完全低碳 / 它不像烧煤那样</td>
+</tr>
+<tr>
+<td>婚事效应</td>
+<td>温室效应</td>
+</tr>
+<tr>
+<td>防然化碳少</td>
+<td>二氧化碳少</td>
+</tr>
+<tr>
+<td>secure要能够买的气的吧</td>
+<td>能源要 <code>secure</code>、要能买得到气</td>
+</tr>
+<tr>
+<td>实话能源</td>
+<td>化石能源</td>
+</tr>
+<tr>
+<td>2051年又可能能打到大概一半</td>
+<td>到 2050 年大概一半（原文另处说「45 年、50 年」，见存疑清单）</td>
+</tr>
+<tr>
+<td>庆佛变化</td>
+<td>气候变化</td>
+</tr>
+<tr>
+<td>检牌</td>
+<td>看待</td>
+</tr>
+<tr>
+<td>普段的</td>
+<td>不断地</td>
+</tr>
+<tr>
+<td>尽量少的利息</td>
+<td>尽量少的代价</td>
+</tr>
+<tr>
+<td>天然器</td>
+<td>天然气</td>
+</tr>
+<tr>
+<td>无线的太阳能</td>
+<td>无限的太阳能</td>
+</tr>
+<tr>
+<td>温室细体的排放</td>
+<td>温室气体的排放</td>
+</tr>
+<tr>
+<td>温室细理排放式</td>
+<td>温室气体排放是</td>
+</tr>
+<tr>
+<td>天然器能相比煤炭</td>
+<td>天然气相比煤炭</td>
+</tr>
+<tr>
+<td>大电少百分之五十的二氧化炭</td>
+<td>发电少约 50% 的二氧化碳</td>
+</tr>
+<tr>
+<td>接近温室细体释放</td>
+<td>减少温室气体释放（语义推断）</td>
+</tr>
+<tr>
+<td>它到底是我们教绿色能源</td>
+<td>它到底是不是绿色能源</td>
+</tr>
+<tr>
+<td>我现在不一定有能本</td>
+<td>（含混）我现在不一定有成本口径/说法</td>
+</tr>
+<tr>
+<td>Cubbin 1040 就是Ci</td>
+<td>有个数字叫碳强度（<code>CI</code>）</td>
+</tr>
+<tr>
+<td>它每一个工业过程有传媒的数</td>
+<td>每一个工业过程有它的碳强度</td>
+</tr>
+<tr>
+<td>是定义入百分一百的话</td>
+<td>（基准）定义为 100 的话</td>
+</tr>
+<tr>
+<td>其他就是个纪节</td>
+<td>其他就在这个刻度上对照</td>
+</tr>
+<tr>
+<td>Ci是有有剧可查的</td>
+<td>CI 是有据可查的</td>
+</tr>
+<tr>
+<td>不能太阳能Ci</td>
+<td>不能说太阳能 CI</td>
+</tr>
+<tr>
+<td>当然不是零，当然也不是一百</td>
+<td>（CI）不是零，也不是一百</td>
+</tr>
+<tr>
+<td>Live Psychonelus 就是LCA</td>
+<td><code>LCA</code>（life cycle assessment，全生命周期评估）</td>
+</tr>
+<tr>
+<td>它要拼不它的产品的绿色余佛</td>
+<td>它要证明它产品的绿色程度</td>
+</tr>
+<tr>
+<td>然后你可以采奈拿去可以</td>
+<td>（含混）按语义理解为「这类一般要去申请认证」</td>
+</tr>
+<tr>
+<td>这种人要申请 certificate</td>
+<td>这类一般要申请 certificate（认证）</td>
+</tr>
+<tr>
+<td>说法排放，叫scope 1 2 3</td>
+<td>还有一个说法叫 <code>Scope 1/2/3</code></td>
+</tr>
+<tr>
+<td>二样的话账</td>
+<td>二氧化碳（的账）</td>
+</tr>
+<tr>
+<td>我的supply就是scope 2</td>
+<td>我的 <code>supply</code>（供应链）就是 Scope 2</td>
+</tr>
+<tr>
+<td>很难逆</td>
+<td>很难推</td>
+</tr>
+<tr>
+<td>我们先抓大的吧，假完</td>
+<td>先抓大的</td>
+</tr>
+<tr>
+<td>前来是由前来去过程直接的</td>
+<td>（含混）按语义理解为「排放最直接的那个过程」</td>
+</tr>
+<tr>
+<td>假完会排放，那是最不好的</td>
+<td>那个会排放，是最不好的</td>
+</tr>
+<tr>
+<td>先把这个剪刀</td>
+<td>先把这个剪掉</td>
+</tr>
+<tr>
+<td>重武染的</td>
+<td>重污染的</td>
+</tr>
+<tr>
+<td>挑那个夸耳体吧</td>
+<td>挑那个大块头（大象）</td>
+</tr>
+<tr>
+<td>怎么去处存和配送</td>
+<td>怎么去输送、存和配送</td>
+</tr>
+<tr>
+<td>这个是现据的</td>
+<td>这部分是很有讲究的</td>
+</tr>
+<tr>
+<td>两个速度，两条速度</td>
+<td>两个速度</td>
+</tr>
+<tr>
+<td>Renewing Energy</td>
+<td><code>renewable energy</code>（可再生能源）</td>
+</tr>
+<tr>
+<td>Solar Farm</td>
+<td><code>Solar Farm</code>（太阳能农场）</td>
+</tr>
+<tr>
+<td>这是情绪投资并，前几投资很大</td>
+<td>前期投资很大</td>
+</tr>
+<tr>
+<td>我很快见起来</td>
+<td>很快建起来</td>
+</tr>
+<tr>
+<td>所有电线你得以重新</td>
+<td>所有电线都得重新弄</td>
+</tr>
+<tr>
+<td>大概20年需要Referebe</td>
+<td>大概 20 年需要 <code>refurbish</code>（翻新）</td>
+</tr>
+<tr>
+<td>就来不及一见</td>
+<td>来不及建</td>
+</tr>
+<tr>
+<td>高压速度</td>
+<td>高压输电（线路）</td>
+</tr>
+<tr>
+<td>沉默成本</td>
+<td><code>sunk cost</code>（沉没成本）</td>
+</tr>
+<tr>
+<td>所以相当来讲成本就便宜</td>
+<td>相对来讲成本就便宜</td>
+</tr>
+<tr>
+<td>诉讼用啊</td>
+<td>（含混）按语义理解为「已经建好、正在用」</td>
+</tr>
+<tr>
+<td>测试上用</td>
+<td>（含混）按语义理解为「在使用中」</td>
+</tr>
+<tr>
+<td>那关呢见起来还不够快</td>
+<td>那一环是建起来还不够快</td>
+</tr>
+<tr>
+<td>而中的这个GAP</td>
+<td>中间的这个 GAP</td>
+</tr>
+<tr>
+<td>技术设施</td>
+<td>基础设施</td>
+</tr>
+<tr>
+<td>海洋业</td>
+<td>海洋运输业</td>
+</tr>
+<tr>
+<td>电中车</td>
+<td>电动车</td>
+</tr>
+<tr>
+<td>Shift这个能源从四个小时</td>
+<td>把能源错开（shift）：从中午四小时的能量错到晚上用</td>
+</tr>
+<tr>
+<td>如果太阳12点带我，是最能量最高的粉带我晚上去明确晚上用</td>
+<td>太阳能 12 点能量最高，我想放到晚上用</td>
+</tr>
+<tr>
+<td>CZNL的计计性，也几个一般没有太阳</td>
+<td>（含混）可能一整天没有太阳</td>
+</tr>
+<tr>
+<td>长时间图存没到哪儿</td>
+<td>长时储能（<code>long-duration storage</code>）还没到</td>
+</tr>
+<tr>
+<td>科代生存源</td>
+<td>可再生能源</td>
+</tr>
+<tr>
+<td>人家说我见了多大多大一个太难</td>
+<td>人家说我建了多大多大的太阳能（电站）</td>
+</tr>
+<tr>
+<td>太阳能的电池NK的number，真正是你要成个四倍</td>
+<td>太阳能的电池数量，真正要乘以四倍</td>
+</tr>
+<tr>
+<td>它必须要见那么大多的容量</td>
+<td>必须建那么大多的容量</td>
+</tr>
+<tr>
+<td>光存版还要占低面积</td>
+<td>光储还要占地面积</td>
+</tr>
+<tr>
+<td>然后就存多少点</td>
+<td>（含混）按语义理解为「还取决于要存多少电」</td>
+</tr>
+<tr>
+<td>但是电网上很多的都是总</td>
+<td>（含混）按语义理解为「电网上很多是波动电源」</td>
+</tr>
+<tr>
+<td>就是石油是没有，它是电只有电</td>
+<td>（含混）按语义理解为「电只能靠电网输送」</td>
+</tr>
+<tr>
+<td>太多这种非多型的电池</td>
+<td>太多这种波动型的电源</td>
+</tr>
+<tr>
+<td>中国之六的核子，欧美多50核子</td>
+<td>中国是 60 赫兹、欧美是 50 赫兹（频率）</td>
+</tr>
+<tr>
+<td>柔推电也快买的</td>
+<td>柔性的涡轮发电（机组）</td>
+</tr>
+<tr>
+<td>它有这个平语，是一个大的非常大的这个特罗版在转</td>
+<td>它有一个非常大的涡轮在转（转动惯性）</td>
+</tr>
+<tr>
+<td>打个打清楚</td>
+<td>（含混）按语义理解为「有点波动」</td>
+</tr>
+<tr>
+<td>给它那个就smooth out</td>
+<td>给它 <code>smooth out</code>（平滑）掉</td>
+</tr>
+<tr>
+<td>半导起的这种电子</td>
+<td>半导体式的电子（电源）</td>
+</tr>
+<tr>
+<td>我没有一个稳定的就base load</td>
+<td>没有稳定的 <code>base load</code>（基荷）</td>
+</tr>
+<tr>
+<td>有可能会有些地方出现black out确迫</td>
+<td>有些地方可能出现 <code>black out</code>（停电）</td>
+</tr>
+<tr>
+<td>这个有可能会有些地方出现……所以这就非常的怎么讲的脆弱</td>
+<td>所以这个电网非常脆弱</td>
+</tr>
+<tr>
+<td>能源能量密</td>
+<td>能量密度（<code>energy density</code>）</td>
+</tr>
+<tr>
+<td>你如果画大西洋的飞机</td>
+<td>跨大西洋的飞机</td>
+</tr>
+<tr>
+<td>要靠电池来回复</td>
+<td>靠电池来飞</td>
+</tr>
+<tr>
+<td>所有电池会比飞机本程再加上 pass and 转还要重</td>
+<td>所有电池会比飞机本身再加上乘客和货物还要重</td>
+</tr>
+<tr>
+<td>还差一两个数量级的油烂比</td>
+<td>还差油一两个数量级</td>
+</tr>
+<tr>
+<td>经济上次吧，投资还没到</td>
+<td>经济层面，投资还没到</td>
+</tr>
+<tr>
+<td>大概是45000亿的投资现在到2020应该是2030年</td>
+<td>大概 4.5 万亿（45000 亿）的投资，要到 2030 年</td>
+</tr>
+<tr>
+<td>把这些 tap 同进行</td>
+<td>把这个 GAP 补上</td>
+</tr>
+<tr>
+<td>它要能板或者风能</td>
+<td>太阳能板或者风能</td>
+</tr>
+<tr>
+<td>后面这个 O-PAC 机库是零</td>
+<td>后面的 <code>OPEX</code>（运营成本）几乎为零</td>
+</tr>
+<tr>
+<td>你建个天然器的稍天然器的 power station</td>
+<td>建一个天然气 <code>power station</code>（电站）</td>
+</tr>
+<tr>
+<td>这个水 O-PAC</td>
+<td>持续的 OPEX</td>
+</tr>
+<tr>
+<td>终于能国家会发展中国家</td>
+<td>对发展中国家来讲</td>
+</tr>
+<tr>
+<td>你下次要带那么多款</td>
+<td>下次要贷那么多款</td>
+</tr>
+<tr>
+<td>建一个太阳能发现场合</td>
+<td>建一个太阳能发电场</td>
+</tr>
+<tr>
+<td>我一个比较稍微清资产一点的天然器发现场</td>
+<td>建一个稍微轻资产（<code>asset-light</code>）一点的天然气发电站</td>
+</tr>
+<tr>
+<td>它可能更清晨以后者</td>
+<td>它可能更亲民、更倾向后者</td>
+</tr>
+<tr>
+<td>一个基础设施是已经现场的</td>
+<td>化石能源基础设施已经现成</td>
+</tr>
+<tr>
+<td>我只要Grey的在哪</td>
+<td>（含混）按语义理解为「只要找个地方」</td>
+</tr>
+<tr>
+<td>我建一个大的太阳能发电能或者风电</td>
+<td>建一个大的太阳能发电或者风电</td>
+</tr>
+<tr>
+<td>稍往的这个许可真</td>
+<td>许可（<code>permit</code>）周期</td>
+</tr>
+<tr>
+<td>等这个Perman下来</td>
+<td>等这个 permit 下来</td>
+</tr>
+<tr>
+<td>中东它是一个游戏开赛大区</td>
+<td>中东是一个油气出口大区</td>
+</tr>
+<tr>
+<td>它也是亚洲其他国家最重要的游戏进口来源</td>
+<td>也是亚洲其他国家最重要的油气进口来源</td>
+</tr>
+<tr>
+<td>但是其实中东在仍然转型</td>
+<td>中东在能源转型</td>
+</tr>
+<tr>
+<td>他们太阳能自愿非常好，有个砂墨这个位置</td>
+<td>他们太阳能资源非常好，有那个沙漠（日照）的位置</td>
+</tr>
+<tr>
+<td>电池嘛，电池它买就是了</td>
+<td>光伏板之类的买来就能用</td>
+</tr>
+<tr>
+<td>所以它这个我觉得它们是一个非常好的好的位置</td>
+<td>所以我觉得它们处在一个非常好的位置</td>
+</tr>
+<tr>
+<td>从这样的订阅来讲的话</td>
+<td>（含混）按语义理解为「从发电条件来讲」</td>
+</tr>
+<tr>
+<td>海洋运浮荣甲纯，或者就是纯泪，或者安</td>
+<td>海洋运输用氨、用甲醇做燃料（表达含混，未坐实具体品种）</td>
+</tr>
+<tr>
+<td>这也是夜安来做燃料</td>
+<td>（含混）用氨来做燃料</td>
+</tr>
+<tr>
+<td>因为空光是燃料问题</td>
+<td>因为不光是燃料问题</td>
+</tr>
+<tr>
+<td>它个发动机燃机也得改</td>
+<td>发动机、燃机也得改</td>
+</tr>
+<tr>
+<td>航空的燃料需要这个游势不一样的</td>
+<td>航空燃料需要不同的馏分</td>
+</tr>
+<tr>
+<td>你可以从以春开始，以春之两个探</td>
+<td>可以从农废（秸秆）开始</td>
+</tr>
+<tr>
+<td>你可以表达通过化学版，以白的大臣十几个探</td>
+<td>通过化学转化，做出十几个碳的馏分（表达含混）</td>
+</tr>
+<tr>
+<td>能够适合航空燃油做的</td>
+<td>能够适合做航空燃油</td>
+</tr>
+<tr>
+<td>从内移春到航空燃油</td>
+<td>从农废到航空燃油</td>
+</tr>
+<tr>
+<td>第一个一个商业化生产的工厂盈头产，去年年底头产的就在美国</td>
+<td>第一座商业化生产的工厂去年年底投产，就在美国</td>
+</tr>
+<tr>
+<td>因为你整个产业链成本都没在哪</td>
+<td>因为整个产业链成本都还没下来</td>
+</tr>
+<tr>
+<td>人家一个就见得更多了</td>
+<td>规模化建得更多了</td>
+</tr>
+<tr>
+<td>那我相信成本我下来</td>
+<td>我相信成本会下来</td>
+</tr>
+<tr>
+<td>包括飞机厂的这些福祝的结射</td>
+<td>包括飞机厂的这些（认证）</td>
+</tr>
+<tr>
+<td>对飞机的飞行安全有没有灵惯了你吗</td>
+<td>对飞机的飞行安全有没有影响</td>
+</tr>
+<tr>
+<td>最终做Celebration</td>
+<td>做认证（certification）</td>
+</tr>
+<tr>
+<td>Infersructures</td>
+<td>基础设施（infrastructure）</td>
+</tr>
+<tr>
+<td>也要待遇几句</td>
+<td>也要再谈几句</td>
+</tr>
+<tr>
+<td>传统能源会被兵器</td>
+<td>传统能源会被干掉</td>
+</tr>
+<tr>
+<td>必然的红关局势</td>
+<td>必然的宏观局势</td>
+</tr>
+<tr>
+<td>温饰器里排放</td>
+<td>温室气体排放</td>
+</tr>
+<tr>
+<td>资源种位</td>
+<td>资源（种类）</td>
+</tr>
+<tr>
+<td>转向天然器太阳能</td>
+<td>转向天然气、太阳能</td>
+</tr>
+<tr>
+<td>不用强大家也都有的这种资源</td>
+<td>不用抢、大家也都有的这种资源</td>
+</tr>
+<tr>
+<td>忙点</td>
+<td>盲点</td>
+</tr>
+</tbody>
+</table>
+<p><strong>存疑、未擅自坐实的地方</strong>：</p>
+<ol>
+<li><strong>讲者与机构名</strong>：原稿转写作「全球顶级的能源基础设施巨头 Tech 内部的现任 CTO 采威」「曾经也是在通用公司研发中心担任过执行董事」。正文沿用脱敏写法「全球顶级能源基础设施巨头现任 CTO」「通用电气（GE）研发中心执行董事」，未坐实具体姓名与公司全称。</li>
+<li><strong>上一期的对谈对象</strong>：原稿转写作「翘巴石油的前高级商业部」，无法确证，正文一律写成「石油行业的前高管」。</li>
+<li><strong>4.5 万亿美元</strong>：原稿为「大概是45000亿的投资现在到2020应该是2030年，要把这些 tap 同进行」。按中文语境「45000 亿」＝4.5 万亿，讲者指的是补上 GAP 所需的投资、时间点是 2030 年；原文另有「现在到 2020」的口误，正文取「约 4.5 万亿美元，要到 2030 年」，<strong>未换算其他口径、未标注投资主体</strong>。</li>
+<li><strong>许可周期 10–15 年</strong>：原稿为「就美国来讲，稍往的这个许可真，有的地方要十年到十五年」。正文写「拿美国来讲，许可有的地方要 10 到 15 年」，限定在「有的地方」。</li>
+<li><strong>可再生与化石的占比年份</strong>：原稿一处说「到 45 年、50 年会到 60% / 40%」，另一处说「就算到了 2050 年，我们还是最后吧，50% 或者少一百分之十」。表格与正文统一取「到 2050 年约一半左右是化石能源」，未坐实中间年份的具体数。</li>
+<li><strong>CI 的基准</strong>：原稿说「天然器煤炭，是定义入百分一百的话」，即把煤炭定义为 100 作为基准。正文照此写成「行业里可以把某个基准定义成 100」，未擅自改写成其他基准体系。</li>
+<li><strong>电网频率</strong>：原稿「中国之六的核子，欧美多50核子」，按语义读作中国 60 赫兹、欧美 50 赫兹，正文照此保留。</li>
+<li><strong>太阳能电池「乘以四倍」</strong>：原稿为「真正是你要成个四倍，它必须要见那么大多的容量」，语义可辨但表述含混，正文写「电池数量真正要乘以四倍」，未补算例。</li>
+<li><strong>航运替代燃料品种</strong>：原稿「海洋运浮荣甲纯，或者就是纯泪，或者安」识别极差，正文只写「航运上已经有人在摸索用氨或甲醇做燃料，都还在探索阶段」，未坐实具体项目。</li>
+<li><strong>「秸秆」与农废</strong>：原稿「以春」反复出现，按上下文与「春/秸秆」的近似读音处理为秸秆，列入本清单。</li>
+<li><strong>时间与段数</strong>：约 29 分钟、转写 1012 段，取自转写文件本身，未另做核对。</li>
+<li><strong>主持人的话</strong>：原稿为无说话人标注的连续转写，正文中标注为「<strong>主持人</strong>」的追问（如「所以不会是断崖式下跌，更像一个长期的平台期？」）系按问答语气与话轮判断，非原稿标明。</li>
+</ol>
+<p><strong>口径提醒</strong>：全文为讲者在节目中的个人观察与推断，尤其涉及地缘局势、国别能源政策、产业数据与投资判断的部分，<strong>未经外部核实，不构成投资建议</strong>。讲者本人也说明：这些不是基于新闻数据的理论预测，而是结合现实做的合理推断。</p>
+<p><strong>与其他文件的关系</strong>：<code>拆解_全部价值点.md</code> 是要点清单；<code>原稿.md</code> 是唯一依据；本文件是成稿，另配网页版与一页纸重点（<code>21世纪能源战略博弈_重点提炼.md</code>）。</p></article>
+    <footer><strong>21 世纪能源战略博弈，谁会笑到最后？ · 清晰精读版</strong>　｜　依据同目录 <code>21世纪能源战略博弈_清晰精读版.md</code>（逐句转写）整理重写，原稿未改动。
+      纠错原则与存疑清单见文末「附录 D　整理说明」。</footer>
+  </main>
+</div>
+<button id="totop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var bar=document.getElementById('progress'), top=document.getElementById('totop');
+  var heads=[].slice.call(document.querySelectorAll('article h2'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    top.classList.toggle('show',h.scrollTop>600);
+    var cur=heads[0];
+    for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<160) cur=heads[i]; }
+    links.forEach(function(a){ a.classList.toggle('active',!!cur&&a.dataset.target===cur.id); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(location.hash){
+    var target=document.querySelector(location.hash);
+    if(target) setTimeout(function(){
+      window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-24); onScroll();
+    },80);
+  }
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('table').forEach(function(t){
+    if(t.parentElement.classList.contains('table-wrap'))return;
+    var w=document.createElement('div'); w.className='table-wrap';
+    t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+  var btn=document.getElementById('menuBtn'), toc=document.getElementById('toc');
+  btn.addEventListener('click',function(){toc.classList.toggle('open');});
+  links.forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');});});
+})();
+</script>
+</body>
+</html>
