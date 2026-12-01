@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给我 13 分钟 · 一页纸重点</title>
+<style>
+:root{--paper:#fffefa;--desk:#efeee8;--ink:#23262b;--soft:#454b4c;--muted:#79807f;
+  --line:#e4e1d7;--accent:#1e594f;--accent-bg:#e9f1ec;--gold:#a8783a;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;padding:26px 12px}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:var(--paper);
+  padding:15mm 15mm 12mm;box-shadow:0 8px 40px rgba(30,40,38,.12);position:relative;
+  display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--accent),var(--gold))}
+.eyebrow{font:600 9.5px/1 var(--sans);letter-spacing:.24em;color:var(--accent);margin-bottom:11px}
+.eyebrow::before{content:"";display:inline-block;width:22px;height:1px;background:var(--accent);
+  vertical-align:middle;margin-right:9px}
+h1{font-family:var(--serif);font-size:25pt;line-height:1.15;margin:0 0 5px;letter-spacing:.03em;color:#1b2a27}
+.sub{font-size:9pt;color:var(--muted);margin:0 0 11px;letter-spacing:.04em}
+.tagline{background:var(--accent-bg);border-left:3px solid var(--accent);padding:8px 13px;
+  font-family:var(--serif);font-size:11.5pt;line-height:1.5;color:#22463e;margin-bottom:12px;border-radius:0 6px 6px 0}
+.tagline b{font-family:var(--sans);font-size:9pt;letter-spacing:.1em;color:var(--accent);
+  display:block;margin-bottom:3px}
+.sec-label{font:600 9pt/1 var(--sans);letter-spacing:.16em;color:var(--gold);
+  margin:0 0 7px;display:flex;align-items:center;gap:9px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-bottom:11px}
+.pillar{border-top:1px solid var(--line);padding-top:6px;break-inside:avoid}
+.p-head{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+.p-num{font:700 9pt/1 var(--sans);color:var(--accent);background:var(--accent-bg);
+  padding:3px 5px;border-radius:3px;flex:none}
+.pillar h3{font-family:var(--serif);font-size:11pt;line-height:1.3;margin:0;color:#1f3b35}
+.pillar p{margin:0;font-size:8.7pt;line-height:1.52;color:var(--soft);text-align:justify}
+.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.method{background:#f7f5ee;border:1px solid var(--line);border-radius:6px;padding:7px 9px;break-inside:avoid}
+.method h4{font-size:9.2pt;margin:0 0 4px;color:var(--accent);letter-spacing:.02em}
+.method p{margin:0;font-size:8.2pt;line-height:1.5;color:var(--soft)}
+.roles{font-size:8.5pt;line-height:1.65;color:var(--soft);margin-bottom:8px;
+  background:#faf8f1;border-radius:6px;padding:7px 10px}
+.roles b{color:var(--accent)}
+.closer{font-family:var(--serif);font-size:10.5pt;color:#22463e;text-align:center;
+  margin-top:auto;padding-top:7px;border-top:1px solid var(--line)}
+.foot{margin-top:9px;font-size:7.5pt;color:#9a9d97;
+  display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px}
+@media screen and (max-width:820px){
+  body{padding:12px}
+  .sheet{width:100%;min-height:0;padding:24px 20px 46px}
+  .pillars{grid-template-columns:1fr}
+  .methods{grid-template-columns:1fr 1fr}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0}
+  .sheet{width:210mm;height:297mm;min-height:0;margin:0;box-shadow:none;
+    padding:12mm 14mm 9mm;overflow:hidden}
+  .pillar,.method,.tagline{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="eyebrow">KEY TAKEAWAYS · 一页纸</div>
+  <h1>硅谷教父的垄断课</h1>
+  <p class="sub">竞争是留给失败者的：四个案例看垄断怎么造出来　｜　7 个判断 · 4 条方法</p>
+  <div class="tagline"><b>一句话总纲</b>垄断者会刻意隐瞒垄断、夸大并不存在的竞争；真正的功夫是抓住行业里那个绕不过去的环节——当年是铁路，如今是默认搜索位、上太空的通道和金融合规牌照。</div>
+    <div class="sec-label">七个核心判断</div>
+  <div class="pillars"><div class="pillar"><div class="p-head"><span class="p-num">01</span><h3>垄断者必须假装在竞争</h3></div><p>炫耀垄断会招致检查和打击，所以他们总是夸大并不存在的竞争。越像垄断的公司越把市场说得很宽、把自己说得很平庸；没有垄断的公司才把赛道说得极窄（如「50 万人口以上城市里的英式连锁餐厅」）。</p></div><div class="pillar"><div class="p-head"><span class="p-num">02</span><h3>完全竞争赚不到钱</h3></div><p>竞争会把价格打到成本线，而估值看的是公司未来持续赚取高额利润的能力。亚当·斯密讲的「售价无限逼近成本」是产业成熟后的最终结果，好市多为此用了大半个世纪。</p></div><div class="pillar"><div class="p-head"><span class="p-num">03</span><h3>垄断＝抓住关键设施</h3></div><p>控制关键设施是手段，垄断是结果。铁路（当年）、默认搜索位（今天）、上太空的通道、金融合规牌照，都是行业里「绕不过去的一环」。</p></div><div class="pillar"><div class="p-head"><span class="p-num">04</span><h3>垂直整合而非价格战</h3></div><p>洛克菲勒把对手产能与自己的产能捆在一起换铁路折扣，再保证运输量，最后在铁路运价上抽成——竞争对手用铁路运油，铁路赚的钱他也能分。1875 年控全美超 90% 输油管道，1889 年实际控制超 50 家铁路公司。</p></div><div class="pillar"><div class="p-head"><span class="p-num">05</span><h3>抽成模型跨时代复用</h3></div><p>谷歌用安卓开源底层＋自研设备把默认搜索位抓在手里，应用内购买抽成 15%–30%，与洛克菲勒在铁路上抽成是同一个概念。2024 年美国法院裁定其非法维持搜索垄断，核心证据是每年付苹果约 200 亿美元换 iPhone 默认搜索位，全球份额约 90%。</p></div><div class="pillar"><div class="p-head"><span class="p-num">06</span><h3>关键设施要靠自己打通</h3></div><p>太空制药公司 Varda 一年内两次突破 FAA——2024 年成为第一家获准让商业飞行器返回美国本土的公司，2025 年首次拿到再入许可，此后不必每次实验都重走审批。</p></div><div class="pillar"><div class="p-head"><span class="p-num">07</span><h3>别做第一个开拓者</h3></div><p>洛克菲勒不是第一个炼油厂，谷歌不是第一个搜索引擎，Varda 不是第一个太空生物制药，Polymarket 也不是第一个把区块链与预测结合的公司——它们靠整合已被开拓的领域建立自己的港湾。公司价值在于整合最优秀资源并以最小成本融合，技术只是其中一个维度。</p></div></div>
+  <div class="sec-label">四条能直接用的方法</div>
+  <div class="methods"><div class="method"><h4>找节点</h4><p>先看行业里哪个环节绕不过去（运输通道、流量入口、监管许可），谁控制它谁定规则。</p></div><div class="method"><h4>换折扣</h4><p>把分散产能整合成稳定订单，去换基础设施方的价格与优先级，再往上游抽成。</p></div><div class="method"><h4>装平庸</h4><p>有垄断绝不宣传独特性；把市场说宽、把自己说成红海里挣扎的小玩家。</p></div><div class="method"><h4>看整合</h4><p>评估早期公司别只比技术，看创始人能否整合人才、政府关系、金融架构与策略资源。</p></div></div>
+  <div class="roles"><strong>关键设施四例：</strong> <strong>标准石油</strong> = 铁路与输油管道　·　<strong>谷歌</strong> = 默认搜索位　·　<strong>太空制药公司 Varda</strong> = 上太空通道＋FAA 许可　·　<strong>Polymarket</strong> = 美国金融合规牌照</div>
+  <div style="font-size:8.2pt;line-height:1.6;color:#79807f;margin-bottom:8px"><b>关键数字：</b>标准石油 1875 年控全美超 90% 输油管道产能，1889 年实际控制超 50 家铁路公司，垂直整合用了 30 年　·　Alphabet 年营收约 4030 亿美元：搜索 2245 亿（超 55%）、广告整体 73%、Google Cloud 14.6%、手机 12%　·　谷歌每年付苹果约 200 亿美元换默认搜索位，全球搜索份额约 90%，应用内抽成 15%–30%　·　Varda 完成 6 次太空实验，借 SpaceX「太空拼车」项目 Transporter 上太空　·　Polymarket：ICE 半年两笔支票累计约 16 亿美元，持股约 10% 以上；上市锁定期 180 天</div>
+  <p class="closer">不是垄断不道德，而是你有没有看懂那个绕不过去的环节。</p>
+  <div class="foot"><span>提炼自同目录《硅谷教父如何制造商业寡头_清晰精读版》（8 章 + 4 附录）</span><span>01 / 01</span></div>
+</div>
+</body>
+</html>

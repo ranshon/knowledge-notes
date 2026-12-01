@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话吴碧瑄 · 清晰精读版</title>
+<style>
+:root{
+  --paper:#fbfaf7; --card:#fffefa; --ink:#23262b; --soft:#4a4f52;
+  --muted:#7d8186; --line:#e7e3da; --accent:#1e594f; --accent-soft:#e8f0ec;
+  --gold:#a8783a; --wash:#f4f1e8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe2d9;color:#123b33}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:99;transition:width .08s linear}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1100px 420px at 82% -10%,#e6efe9 0%,rgba(230,239,233,0) 70%),
+  linear-gradient(180deg,#f7f5ee 0%,var(--paper) 100%);
+  border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:0 auto;padding:92px 40px 74px;position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:30px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent);vertical-align:middle;margin-right:12px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,7vw,76px);line-height:1.12;letter-spacing:.04em;margin:0 0 20px;color:#1b2a27}
+.subtitle{font-family:var(--serif);font-size:clamp(18px,2.4vw,23px);color:var(--soft);margin:0 0 38px;letter-spacing:.02em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta span{font-size:12.5px;color:var(--accent);background:rgba(255,255,255,.72);
+  border:1px solid #d9e4dc;padding:7px 13px;border-radius:999px;letter-spacing:.02em}
+.hero-wave{position:absolute;right:-40px;bottom:-30px;width:min(620px,58%);opacity:.5;z-index:1;pointer-events:none}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;display:grid;
+  grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:28px;padding:46px 0 40px;max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
+.toc-label{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin:0 0 20px 12px}
+.toc a{display:block;padding:7px 10px 7px 12px;margin:1px 0;color:var(--muted);text-decoration:none;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:all .18s;border-radius:0 5px 5px 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{color:var(--accent);background:var(--accent-soft)}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--accent-soft)}
+.toc-num{font:600 10px/1 var(--mono);color:#9aa39e;display:inline-block;min-width:26px;margin-right:6px}
+.toc a.active .toc-num{color:var(--accent)}
+main{min-width:0;padding-bottom:90px}
+article{max-width:748px;margin:0 auto}
+
+/* ---------- 卷首 ---------- */
+.frontmatter{max-width:748px;margin:0 auto;padding-top:56px}
+.intro{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:34px 32px 26px;margin-bottom:30px;box-shadow:0 2px 18px rgba(35,38,43,.03)}
+.intro::before{content:"编者的话";position:absolute;top:-11px;left:28px;background:var(--accent);
+  color:#fff;font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:4px}
+.intro blockquote{margin:0;border:0;background:none;padding:0;font-size:15.5px;line-height:1.95;color:var(--soft)}
+.intro blockquote p{margin:0 0 12px}
+.intro blockquote p:last-child{margin-bottom:0}
+.intro code{font-family:var(--mono);font-size:.86em;color:#8a5f28;background:#f3ede0;padding:2px 5px;border-radius:4px}
+.thesis{position:relative;text-align:center;margin:44px 0 52px;padding:30px 26px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.thesis::before{content:"一句话总纲";display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:20px}
+.thesis blockquote{margin:0;border:0;background:none;padding:0;font-family:var(--serif);font-size:20px;line-height:1.85;color:#2d443d}
+.thesis blockquote p{margin:0}
+.overview-title{font:600 12px/1 var(--mono);letter-spacing:.18em;color:var(--muted);margin:0 0 14px;break-after:avoid}
+
+/* ---------- 正文 ---------- */
+article h2{font-family:var(--serif);font-size:29px;line-height:1.45;font-weight:700;letter-spacing:.01em;
+  margin:88px 0 30px;padding-top:30px;border-top:1px solid var(--line);display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap;scroll-margin-top:24px;color:#1b2a27}
+.eyebrow,.hero h1,.subtitle,.thesis blockquote{overflow-wrap:anywhere}
+article h2:first-child{margin-top:64px;border-top:0;padding-top:0}
+.ch-num{flex:none;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent);
+  background:var(--accent-soft);padding:8px 10px;border-radius:5px;white-space:nowrap}
+article h3{font-family:var(--serif);font-size:20px;letter-spacing:.02em;margin:46px 0 16px;color:#264a41}
+article h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--gold);
+  vertical-align:middle;margin-right:10px;margin-bottom:3px}
+article p{margin:0 0 20px;color:#2f3336}
+article strong{font-weight:600;color:#152e29}
+article code{font-family:var(--mono);font-size:.86em;font-style:italic;color:#8a5f28;
+  background:#f3ede0;padding:2px 6px;border-radius:4px;letter-spacing:.01em;white-space:normal}
+article a{color:var(--accent)}
+article ul,article ol{margin:0 0 24px;padding-left:24px}
+article li{margin:7px 0;padding-left:4px}
+article li::marker{color:var(--gold)}
+article hr{border:0;height:1px;background:var(--line);margin:64px 0}
+article blockquote.quote{margin:30px 0;padding:22px 28px;background:var(--wash);
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  font-family:var(--serif);font-size:17.5px;line-height:1.9;color:#33443e}
+article blockquote.quote p{margin:0 0 10px;color:inherit}
+article blockquote.quote p:last-child{margin-bottom:0}
+article blockquote.quote code{background:#eae3d3}
+article blockquote.question{margin:26px 0 30px;padding:12px 0 12px 18px;background:none;
+  border-left:2px dashed #d3cec0;font-size:15px;line-height:1.8;color:var(--muted)}
+article blockquote.question p{margin:0;color:var(--muted)}
+article blockquote.question strong{color:var(--accent);font-size:13.5px;letter-spacing:.05em}
+article table,.frontmatter table{width:100%;border-collapse:separate;border-spacing:0;
+  margin:24px 0 34px;font-size:14.5px;line-height:1.75;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+article th,.frontmatter th{background:#f1efe6;color:#3a4b45;font-weight:600;
+  text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+article td,.frontmatter td{padding:12px 15px;border-bottom:1px solid #eeeae0;vertical-align:top;color:var(--soft)}
+article tr:last-child td,.frontmatter tr:last-child td{border-bottom:0}
+article tbody tr:hover td,.frontmatter tbody tr:hover td{background:#faf8f1}
+.frontmatter table td:first-child{color:var(--accent);font-weight:600;white-space:nowrap}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+footer{max-width:748px;margin:80px auto 0;padding-top:26px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);line-height:1.9}
+footer strong{color:var(--soft)}
+
+#totop{position:fixed;right:28px;bottom:28px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:18px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(35,38,43,.08);opacity:0;pointer-events:none;transition:all .2s;z-index:20}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--accent-soft)}
+#menuBtn{display:none}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 26px}
+  main,article,.frontmatter,.intro,.thesis{max-width:100%}
+  .hero-inner{padding:66px 26px 56px}
+  #menuBtn{display:block;position:sticky;top:0;z-index:30;width:100%;margin:0;
+    padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:rgba(251,250,247,.95);
+    backdrop-filter:blur(8px);color:var(--accent);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .toc{display:none;position:static;max-height:none;padding:16px 0 8px;
+    border-bottom:1px solid var(--line)}
+  .toc.open{display:block}
+  .toc a{padding:6px 10px}
+  .frontmatter{padding-top:34px}
+  article h2{margin-top:64px;font-size:25px}
+  body{font-size:16px}
+}
+@media (max-width:560px){
+  .eyebrow{font-size:10px;letter-spacing:.11em}
+  .hero-inner{padding:52px 20px 44px}
+  .wrap{padding:0 20px}
+  .intro{padding:28px 22px 22px}
+  .thesis{padding:24px 8px}
+  .thesis blockquote{font-size:17px}
+  article blockquote.quote{padding:18px 20px;font-size:16px}
+  article h2{font-size:22px;gap:10px}
+  .ch-num{font-size:10px;padding:6px 7px}
+}
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:11.5pt;line-height:1.75}
+  #progress,#totop,#menuBtn,.toc,.hero-wave,footer{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  main,article,.frontmatter{max-width:none}
+  .hero{background:none;border-bottom:1px solid #ddd}
+  .hero-inner{padding:0 0 22px}
+  .hero h1{font-size:34pt}
+  .subtitle{font-size:14pt}
+  .eyebrow,.hero-meta{margin-bottom:14px}
+  .frontmatter{padding-top:24px}
+  .intro{box-shadow:none;border:1px solid #e2e2e2;break-inside:avoid}
+  article h2{font-size:19pt;margin:36px 0 18px;padding-top:18px;break-after:avoid}
+  article h3{font-size:14pt;break-after:avoid}
+  article p{orphans:3;widows:3}
+  article blockquote.quote,article table,.frontmatter table{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="menuBtn" type="button">☰　目录</button>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Reader's Edition · 精读版</div>
+    <h1>用《广义相对论》建立投资世界观</h1>
+    <p class="subtitle">参照系、时空弯曲、观测者：把物理直觉搬进投资框架</p>
+    <div class="hero-meta">
+      <span>6 章 + 4 篇附录</span>
+      <span>整理重写版 · 非逐字稿</span><span>约 25 分钟阅读</span>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 620 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-20 168 C 90 96, 170 232, 280 160 S 470 88, 640 152" stroke="#1e594f" stroke-width="1.2" opacity=".55"/>
+    <path d="M-20 190 C 90 118, 170 254, 280 182 S 470 110, 640 174" stroke="#1e594f" stroke-width="1" opacity=".4"/>
+    <path d="M-20 212 C 90 140, 170 276, 280 204 S 470 132, 640 196" stroke="#a8783a" stroke-width="1" opacity=".35"/>
+    <path d="M-20 234 C 90 162, 170 298, 280 226 S 470 154, 640 218" stroke="#1e594f" stroke-width=".8" opacity=".25"/>
+    <circle cx="470" cy="74" r="46" stroke="#1e594f" stroke-width="1" opacity=".22"/>
+    <circle cx="470" cy="74" r="72" stroke="#1e594f" stroke-width=".8" opacity=".14"/>
+  </svg>
+</header>
+<div class="wrap">
+  <aside class="toc" id="toc">
+    <a href="#ch1" data-target="ch1"><span class="toc-num">01</span>两种世界观</a>
+<a href="#ch2" data-target="ch2"><span class="toc-num">02</span>能源</a>
+<a href="#ch3" data-target="ch3"><span class="toc-num">03</span>观测者</a>
+<a href="#ch4" data-target="ch4"><span class="toc-num">04</span>降维陷阱</a>
+<a href="#ch5" data-target="ch5"><span class="toc-num">05</span>微观管理的底色</a>
+<a href="#ch6" data-target="ch6"><span class="toc-num">06</span>面对无常</a>
+<a href="#ch7" data-target="ch7"><span class="toc-num">附录 A</span>金句集</a>
+<a href="#ch8" data-target="ch8"><span class="toc-num">附录 B</span>概念对照</a>
+<a href="#ch9" data-target="ch9"><span class="toc-num">附录 C</span>物理概念 → 投资含义速查</a>
+<a href="#ch10" data-target="ch10"><span class="toc-num">附录 D</span>整理说明</a>
+  </aside>
+  <main>
+    <section class="frontmatter">
+      <div class="intro"><blockquote>
+<p>这是一期约 12 分钟的单人讲述。讲者 Joy 是美国私人股权（PE）项目的合伙人，日常接触大量项目与投资人。她的问题很直接：<strong>为什么把经济学学得再明白，也不一定能成为好的投资人？</strong>她的答案不在知识量上，而在「思维的灵活度」上——并借爱因斯坦（Albert Einstein）从经典力学（<code>classical mechanics</code>）走向广义相对论（<code>general relativity</code>）的路子打比方：经济学活在一个欧几里得几何（<code>Euclidean geometry</code>）式的、坐标绝对、空间固定的世界里；投资却要活在一个空间会被能量压弯、而且存在观测者（<code>observer</code>）的世界里。</p><p><strong>本文是整理重写版，不是逐字稿。</strong> 原稿为 whisper 逐句转写（未做删改，仅去除时间戳），口语句碎、同音误识集中在专有名词与物理术语上；本版补足标点、把碎句连成通顺段落，按「两种世界观 → 能源弯曲空间 → 观测者 → 降维陷阱 → 恐惧心态 → 面对无常」的逻辑重排为 6 章，保留第一人称、讲者语气、全部案例与数字。只纠正能凭上下文确定的误识，无法确证的专名与数字列入附录 D，<strong>未做外部补充</strong>。原稿未改动。文中涉及的物理类比、产业判断与投资表述，均为讲者个人观点，未经外部核实，不构成投资建议。</p>
+</blockquote></div>
+      <div class="thesis"><blockquote>
+<p>经济学把世界压成两组数据之间的局部关系；投资要看的，是整个经济空间被能源压成什么形状，以及你自己站在哪个观测点上。</p>
+</blockquote></div>
+      <h3 class="overview-title">访谈速览</h3>
+      <table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式 / 时长</td>
+<td>单人讲述，约 12 分 3 秒（转写 242 段）</td>
+</tr>
+<tr>
+<td>讲者</td>
+<td>Joy，美国私人股权（PE）项目合伙人</td>
+</tr>
+<tr>
+<td>主线</td>
+<td>① 经济学＝欧几里得式的局部关系，投资＝会弯曲的四维结构 ② 投资人的角色是观测者，位置决定时间流速与结论 ③ 越往微观钻，世界观越会从四维掉回二维</td>
+</tr>
+<tr>
+<td>核心框架</td>
+<td>欧几里得几何 ↔ 广义相对论的类比；生产端—消费端圆形光谱；能源＝弯曲经济空间的「物质和能量」；观测者与「时间流速」；降维</td>
+</tr>
+<tr>
+<td>关键数字</td>
+<td>AI 要维持现有发展速度，能源生产量至少需现在的 2–3 倍、甚至 4 倍；能源更迭周期以几十年到上百年计、相关基建要十几年到几十年；消费品 / 科技 / 社交媒体的变化以几年甚至几个月计；二级市场交易以毫秒计；人生走向至少九成取决于对事情的反应</td>
+</tr>
+</tbody>
+</table>
+    </section>
+    <article><h2 id="ch1"><span class="ch-num">01</span><span class="ch-title">两种世界观：经济学在纸上，投资在结构里</span></h2>
+<p>大家好，我是 Joy，在美国做私人股权（PE）项目的合伙人。这一期我想解释一件我在项目里反复看到的事：<strong>为什么把经济学学得再明白，也不一定能成为好的投资人。</strong></p>
+<p>在我接触项目和很多投资人的过程中，我发现那些普遍很优秀的投资人，和大多数投资者之间有一个挺明显的区别，就在<strong>思维的灵活度</strong>上面。而这一点，<strong>是经济学怎么学都弥补不了的</strong>。</p>
+<p>同样的思路，也是爱因斯坦当年走通的路：<strong>他是从经典力学的概念出发，最后建立了我们后来所熟知的相对论的这个世界观。</strong></p>
+<h3>经济学讨论的，是「两两之间的关系」</h3>
+<p>要看清这个区别，先要说清楚经济学是在什么样的世界观里工作的。</p>
+<p>经济学很多时候讨论的，是<strong>不同参考数据之间的关系</strong>。举几个大家熟悉的例子：货币供应量和时间之间的关系、供给和需求之间的关系、GDP 和债务之间的关系、价格和时间之间的关系。也就是说，<strong>经济分析基本上是两两一组数据之间的关系。</strong></p>
+<p>这不是因为经济学的数据少——恰恰相反，经济学有非常多的数据。但在分析的时候，<strong>这些非常复杂的信息，最终都会被压缩成两组数据之间的关系</strong>，反映在纸面上，就是你会在经济学术报告或者新闻里看到的那种<strong>函数图</strong>。</p>
+<p>而函数图本质上描述的，只是<strong>一个经济体系中的局部关系</strong>。</p>
+<h3>这种世界观的地基，是欧几里得几何</h3>
+<p>讲到这里，很多人可能会说：等等，欧几里得几何是个什么东西，我要懵了。我相信只要上过初中，这个概念都是可以理解的——<strong>欧几里得几何的世界观，讨论的是点、线、面以及它们之间的关系。</strong></p>
+<p>在经济学里，这三样正好一样一样对得上：</p>
+<ol>
+<li><strong>点</strong> = 一个数据点；</li>
+<li><strong>线</strong> = 数据变化形成的趋势；</li>
+<li><strong>面</strong> = 两个数据之间叠加形成的区域。</li>
+</ol>
+<p>我们平时看见的很多经济函数图，都是以欧几里得几何为基础的。<strong>牛顿的经典力学，其实也是基于欧几里得这个世界观的。</strong> 在这样一个世界里，<strong>数据之间是可以进行线性比较的，所有的关系都会发生在一个很固定不变的空间里面</strong>——也就是说，<strong>这个坐标是绝对的，空间是固定的，变化也可以用来直接对比。</strong></p>
+<table>
+<thead>
+<tr>
+<th>欧几里得世界观</th>
+<th>在经济学里的对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点</td>
+<td>一个数据点</td>
+</tr>
+<tr>
+<td>线</td>
+<td>数据变化形成的趋势</td>
+</tr>
+<tr>
+<td>面</td>
+<td>两个数据叠加形成的区域</td>
+</tr>
+<tr>
+<td>坐标绝对、空间固定</td>
+<td>变量之间的关系可以直接对比</td>
+</tr>
+<tr>
+<td>能得到的结论</td>
+<td>一个经济体系中的<strong>局部关系</strong></td>
+</tr>
+</tbody>
+</table>
+<p>经济学确实特别擅长研究变量之间的关系。<strong>但如果从投资的世界观去思考经济，我们就会发现，经济学里面默认的这几个前提，其实并不完全适用于投资的世界观。</strong></p>
+<h3>换成投资，空间并不是固定的</h3>
+<p>在投资的世界观里面，<strong>空间可并不是固定的</strong>。</p>
+<p>投资考虑的<strong>不仅仅是哪一个变量会上升、哪一个变量会下降</strong>；投资真正应该关心的是——<strong>整个经济空间本身正在形成一个什么样的形态。</strong></p>
+<p>这句话还是有点抽象。讲者随后给了一个非常具体的图景，这也是全篇类比的核心，下一章展开。</p>
+<hr>
+<h2 id="ch2"><span class="ch-num">02</span><span class="ch-title">能源：能压弯经济空间的那股力量</span></h2>
+<h3>从俯瞰到侧看：光谱中间凹下去</h3>
+<p>我在之前一期节目里讲到过：从投资的角度去看经济，<strong>我们不应该把它按照行业去划分，更应该把它按照生产端和消费端去划分</strong>，这就形成了一个<strong>圆形的光谱</strong>——<strong>光谱的核心是生产端，边缘是消费端。</strong></p>
+<p>现在假设这张图是我们<strong>俯瞰</strong>一个经济结构。接着，我们再换一个视角，<strong>从侧面</strong>去看这个光谱，它应该是什么样的呢？</p>
+<p>答案是：<strong>在中间生产端的位置上，其实是应该有一个深度的。</strong> 这个深度，代表的是<strong>能源的开发技术和开采量</strong>。<strong>能源的开采技术越发达、开采量越大，中间的这个部分就会随着下沉，随之也会改变整个的经济结构。</strong></p>
+<p>有些朋友看到这里应该已经看出来了：<strong>这张图，就是爱因斯坦广义相对论的图解。</strong></p>
+<h3>物理概念怎么对上投资含义</h3>
+<p>讲者说，她刚才那句「生产端的本质是能源」，<strong>在广义相对论里面其实也是适用的</strong>——因为在广义相对论里面，<strong>能够改变空间的，就是一个物质的能量。</strong></p>
+<p>把这层类比完整摊开，它其实是一条非常干净的对应关系：</p>
+<table>
+<thead>
+<tr>
+<th>广义相对论里的元素</th>
+<th>它平常是什么意思</th>
+<th>讲者对应的投资含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平直、固定的空间</td>
+<td>欧几里得式的世界：坐标绝对、空间不动</td>
+<td>经济学默认的坐标系：变量之间可以线性比较</td>
+</tr>
+<tr>
+<td>物质和能量</td>
+<td>能让空间发生形变的东西</td>
+<td><strong>生产端的本质：能源</strong></td>
+</tr>
+<tr>
+<td>空间被压出一个凹陷</td>
+<td>有能量在，原本平的空间就沉下去</td>
+<td>能源开发技术与开采量，让经济结构中间下沉</td>
+</tr>
+<tr>
+<td>弯曲之后整体形成的形态</td>
+<td>要看的是整片时空长什么样，而不是某一处的高低</td>
+<td>要看的是<strong>整个经济结构正在形成什么形态</strong>，而不是某个变量涨跌</td>
+</tr>
+</tbody>
+</table>
+<p>换句话说，<strong>经济学问的是「哪两个数字之间是什么关系」，投资问的是「这片空间被压成了什么形状」。</strong> 前者是一张纸上的局部，后者是整个结构。</p>
+<h3>历史早就演示过一遍</h3>
+<p>听到这里，有些朋友会觉得这个思路有点离谱。但讲者说她也不是第一个说这个概念的人——<strong>黄仁勋也说过类似的概念。</strong></p>
+<p>也就是说，<strong>能源的开采技术和开采量的变化，是能够影响整个经济结构的。</strong> 这不是推演，历史已经演示过一遍：</p>
+<ul>
+<li>很久以前，我们用的蜡烛是<strong>鲸鱼油</strong>制成的，这促进了<strong>捕鲸业</strong>的发展；</li>
+<li><strong>煤炭</strong>的广泛使用推动了<strong>蒸汽动力</strong>的发展，这也是<strong>第一次工业革命</strong>能够发生的主要原因——第一次工业革命带动的整个经济结构改变，这就不用细说了，我们上学的时候都学过；</li>
+<li>同样是因为煤炭的广泛使用，<strong>鲸鱼油被替代了，捕鲸业就开始衰落。</strong></li>
+</ul>
+<p>能源换一次，整个经济结构的形状就跟着换一次。</p>
+<h3>当下：AI 的胃口</h3>
+<p>到了今天，<strong>AI 的科技发展也是非常非常依赖能源开发的。</strong></p>
+<p>讲者说，根据她自己得到的大概数据：</p>
+<blockquote class="quote">
+<p>AI 照着现在这个发展速度，如果想一直照这个速度发展下去，那我们必须要有能够实现现在能源生产量的至少两倍到三倍，甚至可能是四倍那么多，才可以维持现在 AI 的这个发展速度。</p>
+</blockquote>
+<p><strong>不然的话，这个技术哪怕是达到了，实际应用其实是没有办法落地的。</strong> 比如数据中心的运转，本身就非常依赖能源；而 <strong>AI 的发展又非常依赖数据中心作为基础设施</strong>。</p>
+<p>（这组「2–3 倍、甚至 4 倍」是讲者本人转述的粗略数据，未给出来源，正文只照实转述，见附录 D。）</p>
+<hr>
+<h2 id="ch3"><span class="ch-num">03</span><span class="ch-title">观测者：位置不同，时间流速就不同</span></h2>
+<h3>广义相对论里，多了一个「观测者」</h3>
+<p>在爱因斯坦这个相对论的世界观里面，<strong>除了空间弯曲以外，还有一个跟欧几里得几何世界观有很大区别的地方</strong>：<strong>在广义相对论里面，存在着这么一个观测者。</strong></p>
+<p>而<strong>投资人，就应该站在这个观测者的角色上。</strong></p>
+<p>为什么？因为<strong>投资人在经济结构里面的位置不一样，看到的这个经济的变化、最终得到的结论，其实都应该是不一样的。</strong></p>
+<h3>离能源核心越近，时间走得越慢</h3>
+<p>比如一个投资人<strong>站在离能源这个核心很近的地方</strong>，他的位置上<strong>时间流速是非常慢的</strong>。</p>
+<p>这不是感觉上的慢，而是能源这个领域本身的变化节奏就慢：</p>
+<ul>
+<li>人类发展那么几千年，<strong>能源的种类其实并不是很多</strong>；</li>
+<li>能源被替代的周期其实也很长，<strong>基本上每一种主要的能源都能够支撑几十年，甚至上百年</strong>的人类发展；</li>
+<li>而相关能源的一些基础设施，<strong>也需要十几年甚至几十年的时间才可以建立完善</strong>。</li>
+</ul>
+<h3>离消费越近，时间走得越快</h3>
+<p>反过来看<strong>消费品、科技发展、社交媒体</strong>这些东西，<strong>相对来讲时间就要快得多了</strong>：<strong>几年甚至几个月</strong>，就会有很明显的发展。</p>
+<p>同一张光谱上，不同区段的时间尺度可以差出一两个数量级：</p>
+<table>
+<thead>
+<tr>
+<th>观测位置</th>
+<th>讲者给出的变化节奏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能源核心</td>
+<td>几十年到上百年更迭一次；相关基建要十几年到几十年才建得完善</td>
+</tr>
+<tr>
+<td>消费品 / 科技 / 社交媒体</td>
+<td>几年甚至几个月就有明显发展</td>
+</tr>
+<tr>
+<td>一级市场</td>
+<td>有谈判、有合同，这些东西都需要时间</td>
+</tr>
+<tr>
+<td>二级市场</td>
+<td>恨不得是毫秒级别的交易速度</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一级市场和二级市场相比，看到的市场变化也是非常不一样的</strong>：一级市场里面有谈判、有合同，这些都需要时间；这跟二级市场里面恨不得毫秒级别的交易速度比，<strong>差别就很大了。</strong></p>
+<h3>投资人是观测者，不是微观分析师</h3>
+<p>所以讲者的结论是：<strong>投资人是需要确定好自己作为「经济结构变化的观测者和宏观决策者」的位置的，而不是一个微观层面的分析师。</strong></p>
+<p>原因在下一章：<strong>因为越进入微观层面，你的世界观就会非常自然地，从一个广义相对论的四维空间里面，下降到欧几里得的二维世界观里面。</strong></p>
+<hr>
+<h2 id="ch4"><span class="ch-num">04</span><span class="ch-title">降维陷阱：越微观，世界观越掉回二维</span></h2>
+<h3>该懂的还是要懂</h3>
+<p>先说清楚，这<strong>不是说不让你了解细节上的事</strong>——你还是需要对很多领域有一定了解的：</p>
+<ol>
+<li><strong>基本的经济学原理和经济学常识</strong>：这样分析师讲一些数据的时候，你才可以听得懂；</li>
+<li><strong>税务系统是怎么建立的、原理是什么</strong>：这样你才可以更准确地去跟专业人士表达自己的需求；</li>
+<li><strong>相似的逻辑</strong>也适用于法律，以及一些商业原理。</li>
+</ol>
+<h3>但「每一项都要精通」，就是一种微观心态</h3>
+<p>但对投资人来说，<strong>并不是每一项都需要非常精通</strong>——这个本身也是需要时间积累的。</p>
+<p>关键在于：<strong>一旦有了「想要精通」的这个心理，他就进入了一种微观心态</strong>，而这<strong>不是一个投资人作为宏观决策者应该去做的事情。</strong></p>
+<blockquote class="quote">
+<p>越进入微观层面，世界观就会越自然地，从广义相对论的四维空间，下降到欧几里得的二维世界观里。</p>
+</blockquote>
+<hr>
+<h2 id="ch5"><span class="ch-num">05</span><span class="ch-title">微观管理的底色：是恐惧，不是分析</span></h2>
+<h3>微观管理，更像恐惧做出来的选择</h3>
+<p><strong>如果一个人经常进入微观管理的这个状态</strong>——不管是投资人也好，还是平时我们生活中也好——<strong>就是想把每一个细节都想得特别特别的明白，反反复复地确认它是不是对的、会不会给自己带来不好的结果</strong>……</p>
+<p>与其说他是一种分析型的思维，<strong>更多的时候我们仔细想想，他是一种从恐惧心态出发做出的选择。</strong></p>
+<p>如果我们从宏观的角度、从更现实的角度去想一下的话：<strong>我们不可能把人生的每一个细节都抓得特别的精确。</strong></p>
+<h3>越想控制结果，结果越可能是负面的</h3>
+<p>而<strong>一旦我们有了这种恐惧的心态，那不管是做人生的选择也好，还是做投资也好，一定会出现错误</strong>。因为<strong>跟自己的预期不是百分之百相符</strong>这种情况，<strong>那是一定会发生的。</strong></p>
+<ul>
+<li><strong>越想控制这个结果，那么这个结果是负面的可能性其实是越大的；</strong></li>
+<li>而且<strong>想要控制每一步的走向，讲者也认为是一种挺自负的行为。</strong></li>
+</ul>
+<blockquote class="quote">
+<p>这个世界唯一确定的事儿，就是没有什么东西是确定的。想要去抓住任何事情的确定性，都是在尝试去做只有神才能做到的事儿。</p>
+</blockquote>
+<hr>
+<h2 id="ch6"><span class="ch-num">06</span><span class="ch-title">面对无常：学习不是控制走向，是为判断做铺垫</span></h2>
+<h3>学知识，不是为了控制走向</h3>
+<p>讲者个人的理解是：<strong>我们学习过很多经济学的知识也好，或者说投资的思路也好，都不是在去控制一件事情的走向，都只是在为我们自己能够做出更好的判断做一个铺垫。</strong></p>
+<h3>人生至少九成，取决于你对事情的反应</h3>
+<p><strong>我们的人生走向，至少有九成是基于我们对于发生在我们自己身上的事情的反应</strong>——也就是说，<strong>我们对于「世事无常」这个概念的接受程度有多高。</strong></p>
+<p>被批评就是最小的一个例子。同一句批评，冷静两秒之后的三种走法，结局完全不同：</p>
+<table>
+<thead>
+<tr>
+<th>冷静两秒之后的判断</th>
+<th>接下来的动作</th>
+<th>最终状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这只是纯纯的情绪发泄</td>
+<td>不接：他今天心情不好，看谁都想骂两句，这事跟我没关系</td>
+<td>不被拖走</td>
+</tr>
+<tr>
+<td>他说的好像很有道理，而且能马上改</td>
+<td>尽快去改正这个错误</td>
+<td>问题解决</td>
+</tr>
+<tr>
+<td>他说得有道理，但一时改不了</td>
+<td>给自己设置一个时间限：什么时候能做出这个改正</td>
+<td>从情绪升级转为解决问题</td>
+</tr>
+</tbody>
+</table>
+<p>如果我不停地在想「为什么这个人会批评我、我到底是哪做错了、我是不是真的个人价值有一些问题、有一些缺陷」，那我可能这一整天就会越来越痛苦、越来越委屈。</p>
+<p>而<strong>冷静两秒之后</strong>，我或者发现这事跟我没关系，或者发现自己有个错误要改——<strong>这样我就从一个负面情绪不断升级的状态，变成了要面对一个问题、要解决这个问题的一个状态。</strong></p>
+<h3>投资人的三件事</h3>
+<p>讲者说这段说得稍微有点远，但她想表达的概念是：<strong>很多时候投资人不是再去想要精准计算一个什么结果——没有任何一个事件的过程和结果，是完全可以被预测出来的。</strong></p>
+<p>投资人的角色是三件事：</p>
+<ol>
+<li><strong>观察结构的变化</strong>；</li>
+<li><strong>找到适合自己的观测点</strong>；</li>
+<li><strong>然后做出适合自己的判断和选择。</strong></li>
+</ol>
+<p>而且要经常提醒一下自己：<strong>要从二维的微观管理心态里面拉出来，进入到这种四维的世界里面。</strong></p>
+<blockquote class="quote">
+<p>我相信这样的话，至少可以解决一下大家的焦虑的问题。</p>
+</blockquote>
+<hr>
+<h2 id="ch7"><span class="ch-num">附录 A</span><span class="ch-title">金句集</span></h2>
+<ol>
+<li>经济学学得再明白，也不一定能成为好的投资人——差别在思维的灵活度，这是经济学怎么学都弥补不了的。</li>
+<li>经济分析最终都会把非常复杂的信息，压缩成两组数据之间的关系，反映在纸面上就是函数图。</li>
+<li>函数图本质上描述的，只是一个经济体系中的局部关系。</li>
+<li>欧几里得的世界观里，坐标是绝对的、空间是固定的，变化也可以用来直接对比。</li>
+<li>经济学默认的前提，并不完全适用于投资的世界观——在投资里，空间可并不是固定的。</li>
+<li>投资考虑的不仅仅是哪一个变量会上升、哪一个变量会下降；真正应该关心的是整个经济空间本身正在形成什么形态。</li>
+<li>光谱中间生产端的位置上应该有一个深度，这个深度代表能源的开发技术和开采量。</li>
+<li>在广义相对论里面，能够改变空间的就是物质的能量；对应到经济里，生产端的本质就是能源。</li>
+<li>能源的开采技术和开采量的变化，是能够影响整个经济结构的。</li>
+<li>AI 想一直照着现在这个速度发展下去，能源生产量至少要有现在的两到三倍，甚至四倍；不然技术哪怕达到了，实际应用也没有办法落地。</li>
+<li>投资人就是经济结构里的那个观测者——位置不一样，看到的变化和最终得到的结论都应该不一样。</li>
+<li>离能源核心越近，时间流速越慢；消费品、科技、社交媒体的时间流速就要快得多。</li>
+<li>一级市场有谈判、有合同，都需要时间；二级市场是毫秒级别的交易速度，差别很大。</li>
+<li>投资人要确定自己是经济结构变化的观测者和宏观决策者，而不是一个微观层面的分析师。</li>
+<li>越进入微观层面，世界观就会越自然地，从广义相对论的四维空间下降到欧几里得的二维世界观里。</li>
+<li>对投资人来说并不是每一项都需要精通；一旦想要精通，就进入了微观心态。</li>
+<li>微观管理，与其说是一种分析型的思维，更多的时候是一种从恐惧心态出发做出的选择。</li>
+<li>越想控制结果，结果是负面的可能性越大；想控制每一步的走向，是一种挺自负的行为。</li>
+<li>这个世界唯一确定的事儿，就是没有什么东西是确定的；想抓住任何事情的确定性，都是在尝试做只有神才能做到的事。</li>
+<li>学习经济学知识和投资思路，不是去控制一件事情的走向，只是为自己能做出更好的判断做一个铺垫。</li>
+<li>人生走向至少有九成，是基于我们对发生在我们自己身上的事情的反应。</li>
+<li>投资人的角色是：观察结构的变化，找到适合自己的观测点，做出适合自己的判断和选择。</li>
+</ol>
+<hr>
+<h2 id="ch8"><span class="ch-num">附录 B</span><span class="ch-title">概念对照</span></h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义（按讲者口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界观</td>
+<td>看经济时默认的「空间是什么样的」，决定了你会问什么问题</td>
+</tr>
+<tr>
+<td>欧几里得几何 <code>Euclidean geometry</code></td>
+<td>讨论点、线、面及其关系的世界观；对应经济学里的数据点、趋势、叠加区域</td>
+</tr>
+<tr>
+<td>经典力学 <code>classical mechanics</code></td>
+<td>牛顿的体系，同样建立在欧几里得式「坐标绝对、空间固定」的世界观上</td>
+</tr>
+<tr>
+<td>广义相对论 <code>general relativity</code></td>
+<td>空间不再固定、会被能量改变的世界观；讲者用它类比投资</td>
+</tr>
+<tr>
+<td>函数图</td>
+<td>把复杂经济信息压缩成两组数据关系后画出来的图，描述的只是局部关系</td>
+</tr>
+<tr>
+<td>线性比较</td>
+<td>在固定空间里，变量变化可以直接拿来对比</td>
+</tr>
+<tr>
+<td>生产端 / 消费端</td>
+<td>讲者主张的划分法：圆形光谱的核心是生产端，边缘是消费端</td>
+</tr>
+<tr>
+<td>圆形光谱</td>
+<td>把经济结构看成以生产端为核心、消费端为外缘的同心结构</td>
+</tr>
+<tr>
+<td>时空弯曲（空间弯曲）</td>
+<td>原本平直的空间被能量压出凹陷；经济里对应经济结构中间下沉</td>
+</tr>
+<tr>
+<td>物质的能量</td>
+<td>广义相对论里能改变空间的东西；讲者对应到经济里的能源</td>
+</tr>
+<tr>
+<td>观测者 <code>observer</code></td>
+<td>广义相对论里与欧几里得世界观最大的区别之一；讲者对应到投资人</td>
+</tr>
+<tr>
+<td>时间流速</td>
+<td>同一结构里不同位置的变化节奏：靠能源核心极慢，靠消费 / 科技极快</td>
+</tr>
+<tr>
+<td>降维</td>
+<td>越钻微观，世界观越自然地从四维回落到欧几里得的二维</td>
+</tr>
+<tr>
+<td>微观管理</td>
+<td>想把每个细节都想明白、反复确认对不对；讲者视为恐惧心态的产物</td>
+</tr>
+<tr>
+<td>宏观决策者</td>
+<td>投资人应有的定位：观察结构变化、找观测点、做选择，而不是算结果</td>
+</tr>
+<tr>
+<td>一级市场 <code>primary market</code></td>
+<td>有谈判、有合同，需要时间，时间流速慢</td>
+</tr>
+<tr>
+<td>二级市场 <code>secondary market</code></td>
+<td>交易速度快到毫秒级别，时间流速快</td>
+</tr>
+<tr>
+<td>世事无常</td>
+<td>没有事件的过程和结果可以被完全预测；人生九成走向取决于对它的接受程度</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch9"><span class="ch-num">附录 C</span><span class="ch-title">物理概念 → 投资含义速查</span></h2>
+<table>
+<thead>
+<tr>
+<th>物理概念（讲者的用法）</th>
+<th>一句话解释</th>
+<th>对应到投资</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>欧几里得几何</td>
+<td>点、线、面，坐标绝对、空间固定</td>
+<td>经济学研究两两数据关系，得到的只是局部关系</td>
+</tr>
+<tr>
+<td>经典力学</td>
+<td>同样建立在固定空间里，变化可直接对比</td>
+<td>把变量涨跌当成全部答案的那种思维</td>
+</tr>
+<tr>
+<td>广义相对论</td>
+<td>空间不固定，会被物质和能量改变</td>
+<td>投资要看整个经济空间正在形成什么形态</td>
+</tr>
+<tr>
+<td>物质和能量</td>
+<td>广义相对论里改变空间的东西</td>
+<td>生产端的本质是能源：开发技术与开采量</td>
+</tr>
+<tr>
+<td>时空弯曲</td>
+<td>能量让空间凹陷下去</td>
+<td>能源越发达、开采量越大，经济结构中间越下沉</td>
+</tr>
+<tr>
+<td>观测者</td>
+<td>谁在看，决定看到什么</td>
+<td>投资人在结构里的位置不同，看到的结论就该不同</td>
+</tr>
+<tr>
+<td>时间流速</td>
+<td>不同位置的时间尺度不同</td>
+<td>靠能源核心以几十年计，靠消费 / 科技以几个月计</td>
+</tr>
+<tr>
+<td>降维</td>
+<td>从四维回到二维</td>
+<td>越钻微观细节，越容易丢掉结构视角</td>
+</tr>
+<tr>
+<td>参照系</td>
+<td>你以什么为基准去比较</td>
+<td>用「生产端 / 消费端」而不是「行业」当坐标系</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch10"><span class="ch-num">附录 D</span><span class="ch-title">整理说明</span></h2>
+<p><strong>做了什么</strong>：以 <code>原稿.md</code>（whisper 逐句转写、已去时间戳、未做删改）为唯一依据。补足标点，把每句一行的口语碎片连成通顺段落，按「两种世界观 → 能源弯曲空间 → 观测者 → 降维陷阱 → 恐惧心态 → 面对无常」的逻辑重排为 6 章，并补上章节标题、导语、速览表与 4 篇附录。保留第一人称、讲者的口语语气、全部案例与数字。同目录的 <code>拆解_全部价值点.md</code> 只用来辅助定位知识点，未从中引入原稿之外的背景事实。原稿及同目录其他文件均未改动。</p>
+<p><strong>纠错原则</strong>：只改能凭上下文确定的识别错误：</p>
+<ul>
+<li>「阿音斯坦」→「爱因斯坦」</li>
+<li>「欧基里德」「欧阶里德」→「欧几里得」；「几合」→「几何」</li>
+<li>「寒术图」→「函数图」（同段后文已正确出现「函数图」）</li>
+<li>「两两亿组」→「两两一组」</li>
+<li>「现行比较」→「线性比较」</li>
+<li>「作标」→「坐标」</li>
+<li>「空间湾区」→「空间弯曲」</li>
+<li>「金鱼油」→「鲸鱼油」；「补鲸液」→「捕鲸业」；「古经业」→「捕鲸业」</li>
+<li>「事事无常」→「世事无常」</li>
+<li>「神线」→「神」（「去做神线才能做到的事儿」→「去做只有神才能做到的事儿」）</li>
+<li>「交易素的」→「交易速度」</li>
+<li>「微观管理的这个状态」一处补作「微观管理」，「宏观决策者」一处补作「宏观决策者」（原文语音已可辨）</li>
+<li>「黄云勋」→「黄仁勋」（依据同目录拆解文件，见存疑）</li>
+<li>「之前我不是有一期影片里面就说到了」→「我在之前一期节目里讲到过」（去掉搬运口播感，语义不变）</li>
+</ul>
+<p><strong>存疑、未擅自坐实的地方</strong>：</p>
+<ul>
+<li><strong>黄仁勋</strong>：原稿音近「黄云勋」，正文按同目录 <code>拆解_全部价值点.md</code> 的写法作「黄仁勋」。此还原无法从语音独立确证，若需严格，可读作「一位科技界人士」。本版未补充其任何具体说法。</li>
+<li><strong>AI 能源需求 2–3 倍、甚至 4 倍</strong>：讲者原话是「根据我自己得到的大概的数据」，未给来源，本版只照实转述并保留「大概的数据」这一限定，未做外部核实。</li>
+<li><strong>「通过经典力学建立相对论世界观」</strong>：原稿的这句表述本身可能不严谨（相对论通常被视作对经典力学的突破），但为保留原意，本版只做通顺化处理，未改写其物理含义。</li>
+<li><strong>「时间流速」的物理对应</strong>（如 <code>time dilation</code> 时间膨胀）：这一英文对应来自同目录拆解文件的术语表，讲者原话只说「时间流速」，本版正文未把它当作物理结论使用。</li>
+<li><strong>第一次工业革命与煤炭、鲸鱼油与捕鲸业兴衰的因果</strong>：为讲者概述，未补充史料，也未核实。</li>
+<li><strong>讲者身份</strong>（美国私人股权 PE 项目合伙人）：来自讲者自述，并经同目录 <code>说明.md</code> 一致记载。</li>
+<li><strong>「之前一期节目」所指内容</strong>不在本目录，本版只作回指，未展开。</li>
+</ul>
+<p><strong>口径提醒</strong>：全文为讲者个人观点，其中的物理类比是讲者的比喻用法，不是物理结论；涉及的产业判断、数据与投资表述均未经外部核实，不构成投资建议。</p>
+<p><strong>与其他文件的关系</strong>：<code>拆解_全部价值点.md</code> 是要点清单（含金句与术语表）；本文件是可从头读到尾的成稿，另配网页版与一页纸重点（<code>广义相对论建立投资世界观_重点提炼.md</code>）。</p></article>
+    <footer><strong>用《广义相对论》建立投资世界观 · 清晰精读版</strong>　｜　依据同目录 <code>广义相对论建立投资世界观_清晰精读版.md</code>（逐句转写）整理重写，原稿未改动。
+      纠错原则与存疑清单见文末「附录 D　整理说明」。</footer>
+  </main>
+</div>
+<button id="totop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var bar=document.getElementById('progress'), top=document.getElementById('totop');
+  var heads=[].slice.call(document.querySelectorAll('article h2'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    top.classList.toggle('show',h.scrollTop>600);
+    var cur=heads[0];
+    for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<160) cur=heads[i]; }
+    links.forEach(function(a){ a.classList.toggle('active',!!cur&&a.dataset.target===cur.id); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(location.hash){
+    var target=document.querySelector(location.hash);
+    if(target) setTimeout(function(){
+      window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-24); onScroll();
+    },80);
+  }
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('table').forEach(function(t){
+    if(t.parentElement.classList.contains('table-wrap'))return;
+    var w=document.createElement('div'); w.className='table-wrap';
+    t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+  var btn=document.getElementById('menuBtn'), toc=document.getElementById('toc');
+  btn.addEventListener('click',function(){toc.classList.toggle('open');});
+  links.forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');});});
+})();
+</script>
+</body>
+</html>

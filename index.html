@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>知识精华 · 文稿</title>
-<meta name="description" content="把长访谈、长视频读薄的文稿集：每篇配一份清晰精读版与一页纸重点。">
+<meta name="description" content="把长访谈、长视频读薄的文稿集：每期配一份清晰精读版与一页纸重点。">
 <style>
 :root{--paper:#fffefa;--desk:#efeee8;--ink:#23262b;--soft:#454b4c;--muted:#79807f;
   --line:#e4e1d7;--accent:#1e594f;--accent-bg:#e9f1ec;--gold:#a8783a;
@@ -13,9 +13,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;padding:34px 14px 60px}
-.wrap{max-width:860px;margin:0 auto}
+.wrap{max-width:880px;margin:0 auto}
 .hero{background:var(--paper);border-radius:10px;padding:30px 32px 26px;position:relative;
-  box-shadow:0 8px 40px rgba(30,40,38,.12);overflow:hidden;margin-bottom:22px}
+  box-shadow:0 8px 40px rgba(30,40,38,.12);overflow:hidden;margin-bottom:26px}
 .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
   background:linear-gradient(90deg,var(--accent),var(--gold))}
 .eyebrow{font:600 9.5px/1 var(--sans);letter-spacing:.24em;color:var(--accent);margin-bottom:13px}
@@ -25,14 +25,20 @@ h1{font-family:var(--serif);font-size:30px;line-height:1.2;margin:0 0 8px;letter
 .lede{font-family:var(--serif);font-size:15px;line-height:1.7;color:#22463e;margin:0;
   background:var(--accent-bg);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0}
 .count{font-size:12px;color:var(--muted);margin:14px 0 0;letter-spacing:.04em}
-.topic{background:var(--paper);border-radius:10px;padding:22px 26px 20px;margin-bottom:16px;
-  box-shadow:0 4px 22px rgba(30,40,38,.08);border-top:3px solid transparent;
-  transition:box-shadow .18s ease,transform .18s ease}
+.cat{margin-bottom:30px}
+.cat-head{display:flex;align-items:baseline;gap:11px;margin:0 4px 12px}
+.cat-num{font:700 10px/1 var(--sans);color:#fff;background:var(--accent);
+  padding:5px 8px;border-radius:4px;letter-spacing:.06em}
+.cat-head h2{font-family:var(--serif);font-size:17px;margin:0;color:#1f3b35;letter-spacing:.06em}
+.cat-line{flex:1;height:1px;background:#d9d5c9}
+.cat-count{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+.topic{background:var(--paper);border-radius:10px;padding:22px 26px 20px;margin-bottom:14px;
+  box-shadow:0 4px 22px rgba(30,40,38,.08);transition:box-shadow .18s ease,transform .18s ease}
 .topic:hover{box-shadow:0 10px 30px rgba(30,40,38,.14);transform:translateY(-1px)}
 .t-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
 .t-num{font:700 11px/1 var(--sans);color:var(--accent);background:var(--accent-bg);
   padding:5px 8px;border-radius:4px;flex:none;letter-spacing:.04em}
-.topic h2{font-family:var(--serif);font-size:21px;line-height:1.35;margin:0;color:#1f3b35;letter-spacing:.02em}
+.topic h3{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0;color:#1f3b35;letter-spacing:.02em}
 .t-meta{font-size:11.5px;color:var(--gold);margin:0 0 9px;letter-spacing:.06em;font-weight:600}
 .t-desc{margin:0 0 15px;font-size:13.5px;line-height:1.72;color:var(--soft);text-align:justify}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -42,14 +48,14 @@ h1{font-family:var(--serif);font-size:30px;line-height:1.2;margin:0 0 8px;letter
 .links a:hover{background:var(--accent-bg);border-color:#c9dcd3}
 .links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .links a.primary:hover{background:#17463e;border-color:#17463e}
-.foot{max-width:860px;margin:26px auto 0;font-size:11.5px;color:#9a9d97;text-align:center;
+.foot{max-width:880px;margin:26px auto 0;font-size:11.5px;color:#9a9d97;text-align:center;
   line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
 @media screen and (max-width:640px){
   body{padding:16px 10px 40px}
   .hero{padding:24px 20px 22px;border-radius:8px}
   h1{font-size:24px}
   .topic{padding:18px 18px 16px;border-radius:8px}
-  .topic h2{font-size:18px}
+  .topic h3{font-size:17px}
   .links a{flex:1;justify-content:center}
 }
 </style>
@@ -61,48 +67,138 @@ h1{font-family:var(--serif);font-size:30px;line-height:1.2;margin:0 0 8px;letter
     <div class="eyebrow">KNOWLEDGE NOTES</div>
     <h1>知识精华 · 文稿</h1>
     <p class="lede">把长访谈、长视频读薄：每一期都配一份<strong>清晰精读版</strong>——把话还原成逻辑；再配一张<strong>一页纸重点</strong>——只留能用得上的判断。</p>
-    <p class="count">3 个主题 · 7 篇文稿 · 建议在电脑上阅读，手机端同样适配</p>
+    <p class="count">4 个主题方向 · 8 期 · 17 篇文稿 · 手机端同样适配</p>
   </header>
 
+  <section class="cat">
+    <div class="cat-head">
+      <span class="cat-num">01</span>
+      <h2>投资认知与方法论</h2>
+      <span class="cat-line"></span>
+      <span class="cat-count">3 期</span>
+    </div>
   <article class="topic">
     <div class="t-head">
       <span class="t-num">01</span>
-      <h2>对话吴碧瑄：30 家独角兽、前 Tesla 中国总裁</h2>
+      <h3>给我 13 分钟，你将拥有 Top 1% 的投资大脑</h3>
     </div>
-    <p class="t-meta">约 98 分钟深访 · 精读版 + 一页纸 + 禾式改写</p>
-    <p class="t-desc">一位数学出身的工业工程师，先后走过麦肯锡、摩托罗拉、苹果、特斯拉中国、中科招商与硅谷 VC。这期访谈从「马斯克那 45 分钟面试到底聊了什么」开始，一路谈到渠道之争、AngelList、独角兽的幂律、指数曲线与生物制造。除了精读版和一页纸，另有一篇不列提纲、只写感受的改写稿。</p>
+    <p class="t-meta">约 13 分 41 秒，单人讲述（约 400 段转写） · 6 章 + 4 篇附录</p>
+    <p class="t-desc">财富积累跟技术没有关系，靠的是你观察世界的角度。三个问题——国家需要什么、税法怎么写、你在市场里站哪个位置——把财富积累的底层逻辑讲清楚。</p>
     <div class="links">
-      <a class="primary" href="wubi-xuan-jingdu.html">清晰精读版</a>
-      <a href="wubi-xuan-yaodian.html">一页纸重点</a>
-      <a href="wubi-xuan-gaixie.html">禾式改写版</a>
+      <a class="primary" href="top1-danao-jingdu.html">清晰精读版</a>
+<a href="top1-danao-yaodian.html">一页纸重点</a>
     </div>
   </article>
-
   <article class="topic">
     <div class="t-head">
       <span class="t-num">02</span>
-      <h2>给我 13 分钟，你将拥有 Top 1% 的投资大脑</h2>
+      <h3>如何利用《广义相对论》建立投资世界观</h3>
     </div>
-    <p class="t-meta">约 13 分钟讲述 · 精读版 + 一页纸</p>
-    <p class="t-desc">讲者是美国私人股权（PE）项目合伙人。她的主张很直接：财富积累跟技术没有关系，靠的全部是你观察世界的角度。全篇围绕生产端与消费端的分野展开，最后落到三个可以立刻用上的问题。</p>
+    <p class="t-meta">约 12 分钟讲述</p>
+    <p class="t-desc">经济学把世界压成两组数据之间的局部关系；投资要看的，是整个经济空间被能源压成什么形状，以及你自己站在哪个观测点上。</p>
     <div class="links">
-      <a class="primary" href="top1-danao-jingdu.html">清晰精读版</a>
-      <a href="top1-danao-yaodian.html">一页纸重点</a>
+      <a class="primary" href="relativity-investing-jingdu.html">清晰精读版</a>
+<a href="relativity-investing-yaodian.html">一页纸重点</a>
     </div>
   </article>
-
   <article class="topic">
     <div class="t-head">
       <span class="t-num">03</span>
-      <h2>如何获得不平等优势：4 种方式</h2>
+      <h3>为什么这个时代的大多数人注定无法成为好的投资人</h3>
     </div>
-    <p class="t-meta">约 20 分钟讲述 · 精读版 + 一页纸</p>
-    <p class="t-desc">与第二篇出自同一位讲者，是上一期的延伸：把「观察世界的角度」拆成四种可以练的获取方式。一页纸里收了 7 个判断、4 个动作，适合先看重点再回读全文。</p>
+    <p class="t-meta">单人讲述，约 15 分 54 秒（转写约 441 段） · 9 章 + 4 篇附录</p>
+    <p class="t-desc">投资不是可以「学」来的技巧，而是「了解事物运行规律 + 了解你自己」的能力；把钱当目标的人追着钱跑，成熟的投资人先想清楚自己要活成什么样，钱只是那道菜里的一味配料。</p>
     <div class="links">
-      <a class="primary" href="bu-pingdeng-youshi-jingdu.html">清晰精读版</a>
-      <a href="bu-pingdeng-youshi-yaodian.html">一页纸重点</a>
+      <a class="primary" href="why-not-good-investor-jingdu.html">清晰精读版</a>
+<a href="why-not-good-investor-yaodian.html">一页纸重点</a>
     </div>
   </article>
+  </section>
+  <section class="cat">
+    <div class="cat-head">
+      <span class="cat-num">02</span>
+      <h2>宏观经济与能源</h2>
+      <span class="cat-line"></span>
+      <span class="cat-count">2 期</span>
+    </div>
+  <article class="topic">
+    <div class="t-head">
+      <span class="t-num">01</span>
+      <h3>「川普一点都没在考虑通货膨胀」· Russell Gray</h3>
+    </div>
+    <p class="t-meta">对谈，约 54 分 51 秒（转写约 1400 段） · 9 章 + 4 篇附录</p>
+    <p class="t-desc">衰退与通胀都是「现象」不是「原因」，真正决定通胀的是生产效率与交易速度，川普动的正是生产端。</p>
+    <div class="links">
+      <a class="primary" href="russell-gray-jingdu.html">清晰精读版</a>
+<a href="russell-gray-yaodian.html">一页纸重点</a>
+    </div>
+  </article>
+  <article class="topic">
+    <div class="t-head">
+      <span class="t-num">02</span>
+      <h3>历史再次重现：新大基建时代</h3>
+    </div>
+    <p class="t-meta">单人讲述，约 26 分钟（转写约 767 段） · 8 章 + 4 篇附录</p>
+    <p class="t-desc">我们正处在美国带头开启的「新大基建时代」早期——它改的不是修桥修路，而是人的生存方式；用「房子」模型看，AI 只是软装，能源才是地基，而今天扮演当年通用电气那个角色的，不是一家公司，是一个集群。</p>
+    <div class="links">
+      <a class="primary" href="new-infra-era-jingdu.html">清晰精读版</a>
+<a href="new-infra-era-yaodian.html">一页纸重点</a>
+    </div>
+  </article>
+  </section>
+  <section class="cat">
+    <div class="cat-head">
+      <span class="cat-num">03</span>
+      <h2>商业与创业战略</h2>
+      <span class="cat-line"></span>
+      <span class="cat-count">2 期</span>
+    </div>
+  <article class="topic">
+    <div class="t-head">
+      <span class="t-num">01</span>
+      <h3>对话吴碧瑄：30+ 家独角兽 VC、前 Tesla 中国总裁</h3>
+    </div>
+    <p class="t-meta">约 98 分钟深访 · 精读版 + 一页纸 + 禾式改写</p>
+    <p class="t-desc">一位数学出身的工业工程师，走过麦肯锡、摩托罗拉、苹果、特斯拉中国、中科招商与硅谷 VC。约 98 分钟深访：马斯克那 45 分钟面试、渠道之争、AngelList、独角兽的幂律、指数曲线与生物制造。</p>
+    <div class="links">
+      <a class="primary" href="wubi-xuan-jingdu.html">清晰精读版</a>
+<a href="wubi-xuan-yaodian.html">一页纸重点</a>
+<a href="wubi-xuan-gaixie.html">禾式改写版</a>
+    </div>
+  </article>
+  <article class="topic">
+    <div class="t-head">
+      <span class="t-num">02</span>
+      <h3>硅谷教父如何制造商业寡头</h3>
+    </div>
+    <p class="t-meta">单人讲述，约 28 分 54 秒（转写约 726 段） · 8 章 + 4 篇附录</p>
+    <p class="t-desc">垄断者会刻意隐瞒垄断、夸大并不存在的竞争；真正的功夫是抓住行业里那个绕不过去的环节——当年是铁路，如今是默认搜索位、上太空的通道和金融合规牌照。</p>
+    <div class="links">
+      <a class="primary" href="silicon-godfather-jingdu.html">清晰精读版</a>
+<a href="silicon-godfather-yaodian.html">一页纸重点</a>
+    </div>
+  </article>
+  </section>
+  <section class="cat">
+    <div class="cat-head">
+      <span class="cat-num">04</span>
+      <h2>个人成长与优势</h2>
+      <span class="cat-line"></span>
+      <span class="cat-count">1 期</span>
+    </div>
+  <article class="topic">
+    <div class="t-head">
+      <span class="t-num">01</span>
+      <h3>如何获得不平等优势：4 种有效的方式</h3>
+    </div>
+    <p class="t-meta">约 20 分钟讲述 · 精读版 + 一页纸</p>
+    <p class="t-desc">真正的不平等优势不靠意志力硬撑，而是主动改写身份认同的框架——改变身份、稳住对自己的认可、管住多巴胺来源，再用未来的自己定义现在。</p>
+    <div class="links">
+      <a class="primary" href="bu-pingdeng-youshi-jingdu.html">清晰精读版</a>
+<a href="bu-pingdeng-youshi-yaodian.html">一页纸重点</a>
+    </div>
+  </article>
+  </section>
 
 </div>
 
