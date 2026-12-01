@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话吴碧瑄 · 禾式改写版</title>
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffdf7; --ink:#2a2622; --soft:#4d4741;
+  --muted:#847c70; --line:#e6dfd1; --accent:#8c2b22; --accent-soft:#f3e9e5;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:18px;line-height:1.98;-webkit-font-smoothing:antialiased}
+::selection{background:#e7d8cf;color:#4a1710}
+.hero{background:linear-gradient(180deg,#f6f1e6 0%,var(--paper) 100%);
+  border-bottom:1px solid var(--line)}
+.hero-inner{max-width:760px;margin:0 auto;padding:80px 30px 56px;text-align:center}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.28em;color:var(--accent);margin-bottom:26px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.3;margin:0 0 18px;letter-spacing:.03em;color:#241d18}
+.subtitle{font-size:clamp(15px,2.2vw,18px);color:var(--soft);margin:0;line-height:1.9}
+.hero-meta{margin-top:26px;font-family:var(--sans);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.orn{color:var(--accent);letter-spacing:1em;margin:26px 0 0;font-size:.8rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 30px;display:grid;
+  grid-template-columns:210px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:26px;padding:44px 0 40px;max-height:calc(100vh - 52px);overflow-y:auto}
+.toc-label{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 16px 10px}
+.toc a{display:block;padding:6px 10px;margin:1px 0;color:var(--muted);text-decoration:none;
+  font-family:var(--sans);font-size:13px;line-height:1.5;border-left:2px solid transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 4px 4px 0}
+.toc a:hover,.toc a.active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent)}
+main{min-width:0;padding-bottom:90px}
+article{max-width:720px;margin:0 auto;padding-top:40px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:30px 30px 22px;margin:0 0 20px;position:relative;box-shadow:0 2px 16px rgba(42,38,34,.03)}
+.intro::before{content:"引子";position:absolute;top:-11px;left:26px;background:var(--accent);
+  color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:4px}
+.intro p{margin:0 0 14px;color:var(--soft);font-size:16px}
+.intro p:last-child{margin-bottom:0}
+article h2{font-size:27px;line-height:1.45;margin:78px 0 26px;padding-top:28px;
+  border-top:1px solid var(--line);scroll-margin-top:20px;color:#241d18;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+article h2:first-of-type{margin-top:52px;border-top:0;padding-top:0}
+.ch-num{flex:none;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);background:var(--accent-soft);padding:7px 10px;border-radius:5px}
+article p{margin:0 0 18px;color:#332e29}
+article strong{font-weight:700;color:#4a1710}
+article em{font-style:italic;color:#8a5f28}
+article blockquote{margin:24px 0;padding:16px 22px;background:#f4efe4;
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:#3a332c;font-size:17px}
+article blockquote p{margin:0;color:inherit}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 30px}
+article table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px;
+  line-height:1.7;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+article th{background:#f1ece0;color:#4a4038;font-weight:600;text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);white-space:nowrap}
+article td{padding:10px 13px;border-bottom:1px solid #efe9dc;vertical-align:top;color:var(--soft)}
+article tr:last-child td{border-bottom:0}
+article tbody tr:hover td{background:#faf6ed}
+hr{border:0;height:1px;background:var(--line);margin:56px 0}
+.foot{max-width:720px;margin:70px auto 0;padding-top:24px;border-top:1px solid var(--line);
+  font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.9}
+#totop{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:18px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(42,38,34,.08);opacity:0;pointer-events:none;transition:all .2s;z-index:20}
+#totop.show{opacity:1;pointer-events:auto}
+#menuBtn{display:none}
+@media (max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 22px}
+  #menuBtn{display:block;position:sticky;top:0;z-index:30;width:100%;margin:0;padding:11px 18px;
+    border:0;border-bottom:1px solid var(--line);background:rgba(251,248,241,.96);
+    backdrop-filter:blur(8px);color:var(--accent);font-family:var(--sans);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .toc{display:none;position:static;max-height:none;padding:14px 0 8px;border-bottom:1px solid var(--line)}
+  .toc.open{display:block}
+  article h2{margin-top:60px;font-size:24px}
+  .hero-inner{padding:56px 22px 44px}
+  body{font-size:17px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .hero-inner{padding:44px 18px 36px}
+  article h2{font-size:22px}
+}
+@media print{body{background:#fff}.toc,#totop,#menuBtn{display:none}.wrap{display:block;max-width:none}.hero{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">禾 式 改 写 版</div>
+    <h1>对话吴碧瑄</h1>
+    <p class="subtitle">我把这场访谈当唠嗑听了一遍，回头记下几件忘不掉的小事</p>
+    <div class="orn">❖ ❖ ❖</div>
+    <div class="hero-meta">前 Tesla 中国总裁 · 前 Apple 中国企业市场总经理 · 硅谷 VC</div>
+  </div>
+</header>
+
+<button id="menuBtn">目录 ▾ 点击展开</button>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <p class="toc-label">目录</p>
+    <a href="#ch1"><span>01</span> 那四十五分钟，其实就问一件事</a>
+    <a href="#ch2"><span>02</span> 那篇一千五百字</a>
+    <a href="#ch3"><span>03</span> 直营还是渠道</a>
+    <a href="#ch4"><span>04</span> 四个人，四种使劲的方式</a>
+    <a href="#ch5"><span>05</span> 一个分析师，投了三百多家</a>
+    <a href="#ch6"><span>06</span> 一切都是指数曲线</a>
+    <a href="#ch7"><span>07</span> 为什么押生物制造</a>
+    <a href="#ch8"><span>08</span> 跟地球搭伙</a>
+    <a href="#ch9"><span>09</span> 四十岁以后</a>
+    <a href="#appb"><span>附</span> 术语与路径</a>
+  </nav>
+
+  <main>
+  <article>
+    <div class="intro">
+      <p>这篇不是逐字稿，也不是要点清单。是我把吴碧瑄那场访谈当背景音听，听到半夜，回头拿笔记下的一点东西。</p>
+      <p>她说的不少是投资和产业，我一个外行听得半懂。可有些话，像在菜市场被人从背后拍了下肩膀，愣是记到了现在。我就按我记住的顺序写，可能不周全，您凑合看。</p>
+    </div>
+
+    <h2 id="ch1"><span class="ch-num">01</span>那四十五分钟，其实就问一件事</h2>
+    <p>开头我记得清楚。主持人问她，那四十五分钟到底聊了啥，怎么能聊那么久。</p>
+    <p>她说，前面大半时间，马斯克就问一句：你为什么每回都换工作。不是问简历上写了啥，是问每一次换的时候，你脑子里在打什么算盘。从做学术，到麦肯锡，到摩托罗拉，再到苹果，一回一回地讲。</p>
+    <p>她讲着讲着自己也顺出来了：她在乎的其实是同一样东西，我做的事，别人看不看得见。</p>
+    <p>她举了个我一下就懂的账。她在学界给半导体产线做优化，一台光刻设备一百万美金。产能利用率哪怕往上提百分之一，折下来都是一大笔钱。厂子当然肯付。可这活儿麻烦在，它离普通人太远，你没法跟人说明白我在干嘛，更别说让人看见它的好。她说自己是个 engineer 的底子，学数学，可真正让她上心的，是数学能拿去解决真问题，不是天天做 proof。</p>
+    <p>我听到这儿想，难怪她一路都在挑「看得见的活」干。</p>
+    <p>聊到苹果，她说自己进苹果那年乔布斯还在，等面试马斯克的时候，人已经走了。她跟马斯克说，乔布斯在的时候，和 Tim Cook 在的时候，是两个苹果。</p>
+    <p>这话我本来以为就是随口一说，哪想她后面讲得挺实。</p>
+    <p>她说进苹果前，在弗里蒙特头一回试驾 Model S，一坐进去、一开起来，脑子里蹦出来就一句：this is the future。那股劲儿她记了很久。回头再看苹果，她说那会儿的苹果，已经没什么真创新了。</p>
+    <p>提 Tim Cook，她一点没贬，说他是 operational genius，是真的。跟他做运营复盘，屋里人人都怕。有一回她们的材料改到第 120 版，因为数字必须一个不差地对齐。你给他一本二十页全是数的册子，他能直接点出第几页哪个数是错的。她对这份对数字的敏感，是服气的。</p>
+    <p>可话锋一转，她说能让她被 inspire 的，不是这种风格。苹果能长到今天，靠的是运营和 scale；再说现在苹果硬件销售都不到一半了，更多是 App Store、iTunes 这类内容和服务，这恰恰最吃运营。她说乔布斯那种「造东西」的劲儿，某种程度上在他走后也停了，后面更像 maintain。末了她撂一句我记了很久的话：我失去的是对产品的 passion，不是对这家公司的评价。</p>
+    <p>她还跟马斯克讲过：Tim is great, but he is not a product person。马斯克点头，俩人还就这个聊了一阵。</p>
+    <p>顺带她提了 SpaceX，说印象也深。整个办公区全开着，没有独立办公室，马斯克自己也占一个大 corner 工位，看着跟旁人一样。她说那是故意 create 出来的感觉，不让人有高低，什么事大家都看得见。</p>
+
+    <h2 id="ch2"><span class="ch-num">02</span>那篇一千五百字，她说进中国先想三件事</h2>
+    <p>面试前马斯克给她留了作业，不超过一千五百字，题目直白：你讲讲，我进中国该干什么，你的策略是什么。</p>
+    <p>她写了三点。她说后来回头看，第二点成了俩人长期别扭的起点。</p>
+    <p><strong>第一，品牌得重新定位。</strong>十万美金往上的车，中国买它的人和美国人不是一拨。她那会儿看，主要是受过好教育、有点家底、多半在外企干的那批人。他们认国外技术和牌子，也懂这车好在哪；可本地市场对特斯拉那点技术积累还不熟，更不会天然崇拜马斯克这个人。这些人对服务的要求也不一样。中国豪华车的售后，你走进一家 dealership，那本身就当一次 luxury experience。可她刚进中国那阵，服务网点、充电，样样不成，做不到美国那个水平。所以她主张话得说在前头：你买的不只是一辆车，早期你得愿意忍一些不方便。一句话，先弄清对象是谁，再决定说什么。</p>
+    <p><strong>第二，用渠道，别硬做直营。</strong>她短文里写得很直：在中国，该考虑跟经销商合作。理由也具体。好些美国公司在中国都走过同一条路。Dell 死磕直销，磨到九十年代末、两千年前后才 finally give in，改走渠道，业务一下就起来了。苹果那时候在中国九成九靠渠道，Apple Retail 是 2008、2009 年才进来的，在那之前根本没自己的直销队伍。再说直销在中国不光难，风险还多，早期服务、充电、交付都不齐，样样得自己扛。</p>
+    <p><strong>第三，政府关系是三层，不是一层。</strong>她跟马斯克说，中国政府和美国不一样，对外企尤其要紧。马斯克说美国也有啊，她说不一样：中国是中央、省、市三级，每一级有每一级的算盘，得一层层 navigate。中央那层一定得处好，没国家级支持，寸步难行。美国是联邦制，你多半跟各州谈，州跟州之间还抢生意。</p>
+    <p>她也承认他有些顺风。电动车那会儿正好是中国在推的方向，是个好 tailwind。马斯克也跟她倒过苦水，说德州最难，为了护着本地经销商，他又不肯让别人卖车，最后自己跑去弄了张 distribution license，成了唯一一个他亲自卖车的州。</p>
+    <p>短文最后她就写了一句结论：you need to be adaptable。她引达尔文，说适者生存那个「适者」，不是最强的，也不是最聪明的，是 most adaptable to change，最能跟着环境变的。你要按中国的环境去适应中国，不能老抱着原来那套。主持人接了句「所以要 be water」，她说对，就是道家那个意思。坚持和适应得一块儿有，顺着环境走，可还得能 navigate、能过去。</p>
+
+    <h2 id="ch3"><span class="ch-num">03</span>直营还是渠道，俩人谁也没说服谁</h2>
+    <p>主持人问他打一开始为什么死磕直销。她说她后来琢磨过，有几个原因，有几个还挺 make sense。</p>
+    <p>头一个，车本身还不成熟。她 2014 年进去，全球一年产量也就一万台上下，2013 年全年才四五千。生产、品控都离后来的水准差得远，车到中国毛病一堆，得扑上去一堆事才交得了车。跟 GM 那种老厂比，品控差得不是一星半点。这种时候交给经销商，等于让人家把你这车的毛病看得清清楚楚。用她的话，家丑不外扬。这里头既有质量数据的把控，也沾点知识产权、品牌控制的意思。</p>
+    <p>第二个，他要完全拿住 brand experience。这个她理解，直营确实能把体验做齐。</p>
+    <p>可她还是推渠道，因为账算得过来。</p>
+    <p><strong>占的现金少。</strong>那会儿特斯拉现金紧，后来还几次出现流失。用经销商的钱，等于让别人先替你垫上。</p>
+    <p><strong>地方关系让别人去打。</strong>中国有句话，强龙难压地头蛇。经销商在当地本来就有关系，地方上的事他们摆平，总部只管盯中央。</p>
+    <p><strong>效率差一个量级。</strong>她自己做直营那阵，一个城市一个城市地跑、去建市场，政府关系团队一座城一座城地照应，连张执照都难办。苹果在中国做到二百五十亿美元，九成五靠渠道，整个渠道销售团队不到五百人；零售是人力活，几千人都不算多。</p>
+    <p>所以她说四两拨千斤，用尽量少的 resource 办最大的事。她是做运筹的、industrial engineer，本能就问怎么更 efficient。直营那种一城一城硬啃，在她眼里是硬碰硬，太耗。主持人那句「杀敌一万自伤八千」，就是这个意思。</p>
+    <p>那天马斯克没怎么激烈反驳，大意是「慢慢你会改主意」。结果俩人谁也没改。</p>
+    <p>她也认，他有他的道。现在特斯拉在中国做得挺好，一百多家店，中国区总经理 Alan 王还是她从苹果带过去的。所以她有时候也犯嘀咕，自己当年到底是对是错。</p>
+    <p>可那种累是真的。店都是自己的，人到处跑，团队到现在跟她通电话还说辛苦、从没停过，永远要 150%，长时间没得歇。这种强度她扛不住。不是不想把事做好，是她得要一点 balance，还老琢磨：同样的效果，能不能别这么累地做到。</p>
+    <p>这世上永远不是只有一条道。他有他的道，而且他做成了。她回头看，觉得这里头可能真有点文化上的差别：一边是顺势、无为、不去争不去抢；一边是把自己的路咬到底，用极大的强度做成。两条都成立，只是她更适合前一条。</p>
+
+    <h2 id="ch4"><span class="ch-num">04</span>四个人，四种使劲的方式</h2>
+    <p>主持人问她，Steve Jobs 到底什么感觉，他、Elon、Naval 三个人差在哪。</p>
+    <p>她说头一回也是最后一回见 Steve，是进苹果第一年的一次 sales 会。他那天三句话，她记了一辈子。</p>
+    <p><strong>头一句，反 80/20。</strong>世上很多公司做 80/20，花两成力气，办八成的事。苹果是唯一一家做「另外那个 80/20」的：we put 80% more effort to make the last 20% perfect。他是极致的完美主义者。后来她常跟人解释苹果为什么不 pre-announce 产品：不是策略，也不是吊胃口，是 Steve 自己也不知道产品啥时候能做到他满意，得满意了才肯 announce，he doesn't want to show people bad stuff。这点跟 Elon 几乎正相反，Elon 是还没做好就先 announce。</p>
+    <p><strong>第二句，归零。</strong>We're only as good as our next product。他借的是迪士尼那句「我们只跟下一部片子一样好」。过去的都过去了，要紧的是你下面做的那个。他自己三十多岁被公司踢出去过，太懂这话了。那么成功的时候还能说出这么 down to earth 的话，她觉得难得。外人容易当成傲慢，其实不是，他只是 can't accept poor average。</p>
+    <p><strong>第三句，专注。</strong>I'm as proud of the things I said no to as the things I said yes to。他说被他否掉的那些不是不好，they're good ideas, they're just not what I want to do。正因为对九百九十件事说了 no，才能把这一件做到极好。他一辈子真正 care 的就是苹果，Pixar 更像是被赶出去后不得不走的一段岔路，虽然也做成了。</p>
+    <p>他话少，你问一句，他一句话回你，可一针见血，有 wisdom。Steve 身上有种 artistic、idealistic 的情结。入职那张卡片写着：we're swimming in the deep end, doing something that matters, welcome to Apple。是愿意 sacrifice、要做点有意义的事那种情结。Elon 呢，是破釜沉舟、要改变世界那种雄心。两种情结，不一样。她说能把那么复杂的东西 distill 成极简单一句话，本身就有道家那味儿。三个人里，Steve 对她影响最大。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>人物</th><th>一句话</th><th>产品观</th><th>做事方式</th></tr></thead>
+        <tbody>
+          <tr><td>Steve Jobs</td><td>精益求精的艺术家</td><td>做到完美才发布</td><td>靠说不来专注、话少而准、idealistic</td></tr>
+          <tr><td>Tim Cook</td><td>运营天才</td><td>重心转向服务与内容</td><td>对数字极敏感、能 scale、not a product person</td></tr>
+          <tr><td>Elon Musk</td><td>破釜沉舟的斗士</td><td>没做好就先发布</td><td>硬碰硬、坚持自己的道、150% 无 balance</td></tr>
+          <tr><td>Naval Ravikant</td><td>像水一样的企业家</td><td>善变、会找价值最大处</td><td>佛系、软、极聪明、很会谈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Naval 是很聪明、也很会变的人，佛系、软、very water，跟 Elon 简直像两种人类。可做生意他一点不含糊：知道什么时候该谈、怎么谈、哪里能 create 最多的价值。她说这也是一种智慧，很不容易。</p>
+
+    <h2 id="ch5"><span class="ch-num">05</span>一个分析师，投了三百多家</h2>
+    <p>主持人问她，离开特斯拉转头去硅谷跟 Naval 做事，那天差地别的感觉怎么来的。她说时间点好，也确实幸运。要讲清楚，得先讲当时那个「缺口」。</p>
+    <p>那几年硅谷有一批连续创业者，operator angel，像 Elad Gil、Jason Calacanis 这些人，后来都出名了，当时还不算。他们自己创过业，身边有好项目。创业公司请他们当 advisor，红杉、a16z、Benchmark 这些基金投了公司，也盼着他们来搭把手。</p>
+    <p>红杉大概 2013、2014 年弄了个 scout program：给这些公认厉害的 operator 一笔钱，一百万美金这个量级，让他们自己去投五万、十万。因为这些人那会儿手头也没那么多现金。逻辑是，他们真能摸到有意思的 deal，基金想买的是这份 deal intelligence。</p>
+    <p>于是就出来一个 gap：这些人手里有好的 deal flow，也看得懂，就是钱不够。而公司那时候往往还能再吃一点钱。</p>
+    <p>Naval 自己也是 entrepreneur，他懂这个疼。AngelList 最早真就是个 email list，字面意思的 list。他认识些有钱人和 VC，就发封邮件说「我们有这些 deal，谁愿意投」，人慢慢多起来，才想着做成平台。差不多同时 JOBS Act 出来了：以前只有 accredited investor 能投 venture，现在 anybody can invest in venture。他看见了监管上的 disruption：private investment 在整个资产管理里可能不到 10%，venture 又只占里头不到 5%，是极小的 asset class；要是谁都能进，说不定就能做大。</p>
+    <p>可平台卡在摩擦上。零售投资人能放的也就两千、五千，甚至几百块。早期 venture 的 deal 好坏根本看不出来，本质就是赌。一个好 syndicate lead 想凑五万美金，得跟上百人谈，最后可能就一成的人投。这些人还大多不懂行，沟通成本高得吓人。</p>
+    <p>Naval 真正要的，是一个机构基金能写十万到二十万的 check：跟一个人谈就够，替平台上的 lead 省下大把时间。可机构投资人早投了 a16z、红杉，手上要 deploy 的是几十亿上百亿，你让他写张十万的支票，没半点吸引力。</p>
+    <p>他们正好卡进这个缺口。中科招商那会儿很想进硅谷的 ecosystem，手里两亿美元。不像软银能晚点进、付两三倍估值也无所谓，因为有几十亿好烧。他们只有两个亿，必须找条不一样的路。最后谈成的结构是：她做 AngelList 平台上第一支 institutional fund，同时必须让她占平台的股份，后来大概成了 AngelList 最大的外部投资人，比早期投过它的基金持股还多。</p>
+    <p>这模式后来显出几个好处，都指向一个词，efficient。平台把 closing、legal 全 standardized 了，每笔的 valuation 都能 track，不用为此养人；deal flow 直接平台上拿；基金这层只要一个 part-time 的人做整体估值，每个 SPV 的估值 AngelList 那边管。结果他们只用一个 analyst，投了三百多家公司，最后抓到三十多家独角兽。斯坦福商学院后来算的是三十二个，她自己觉得还不止。</p>
+    <p>而且这活儿非常 light touch。这些公司的 lead 是红杉、AngelList 或 Lightspeed，上头有人管，他们不做投后，只当资方、只在前端挑。她说她当时要的其实就一样：hack into Silicon Valley 的 top deal flow。</p>
+    <p>真正让这笔账成立的，是那些关系带来的后续。很多 operator 有 pro-rata rights，本身还是公司的 advisor，公司后面 growth round 他们照样能进。所以 Stripe 在五十亿估值时他们进去了；一家基因检测公司，四亿估值时投五百万，后来又加五百万，上市时三十五亿，三年半差不多七倍，受访时已经约一百五十亿。早期处下的关系，让他们后期能放五百万、一千万这种大一点的 check，liquidity 也快得多。</p>
+    <p>有人嫌付 carry 太贵。她的看法是，赚钱的时候别老盯着付了多少，quality, you have to pay a premium for it。想进硅谷最好的项目流，总得付 premium。软银付的是两三倍估值，他们付的是 20%，it's so worth it。他们没在硅谷待过二十年，光凭自己是进不去的。</p>
+    <p>他们自己建模，算能 capture 十到十五个独角兽。跟美国机构投资人讲，大多不信。Aileen Lee 2011、2012 年写那篇 unicorn paper 时，历史上总共才六十几个；到 2015 年也不到一百个。你说一个基金要抓十几个，那不是占了很大一块。她给两个理由。一是 the speed at which we're minting unicorns is accelerating，独角兽的诞生本身就是指数曲线，今天全球都上千个了，三十个放进去比例其实合理。二是更根本的：VC 是唯一一个均值高于中位数的行业。八成基金不赚钱，只有一成到两成赚很多，头部十家拿走行业九成利润。你要不在 top deal flow 里，you might as well not do it，因为你 you're gonna lose money for sure，比去拉斯维加斯还差。他们钱不多，只能做早期，那 deal flow 的 quality 恰恰就是最该花钱的地方。</p>
+    <p>她也问过很多麦肯锡老同事和做 VC 的朋友，答案几乎一致：no way。最好的欧洲 venture firm 进硅谷基本全军覆没，因为你没法跟本地那些老牌基金抢 deal flow，最好的 deal 一定先被他们拿走。想拿传统 venture firm 的路子进去，肯定做不成。</p>
+    <p>所以必须 create 一个新模式。转机来自一次跟麦肯锡老同事（当时在淡马锡）聊天。他说 AngelList 正在找愿意做这支机构基金的人，因为 Naval 也发现，老这么凑小额，operator 会嫌太费时间走人，整个体系的 friction 会把它拖散；平台那时烧钱也不轻，既缺钱，也要 prove 这个模式。淡马锡投了红杉和 a16z，没必要再做这事，但他觉得，对一个新玩家来说，这可能是进硅谷一个挺有意思的 entry。</p>
+    <p>后来通过叶惠明牵线，他们一次访美见着 Naval，中科招商的董事长拍板说 this makes sense。五月初谈，七月签约，两三个月就办完，Naval 还专程到中国来签。</p>
+    <p>他当时也在跟欧洲、印度、南美的 family office 谈。她起初以为那只是卖方造 FOMO 的话术。几年后在硅谷一个会上真碰到当年帮他做欧洲家族办公室的人，对方说：You moved too fast for us. You got the deal。家族办公室没 urgency，一个还没被证明的模型，他们要想、要研究；他们这边，中科招商急着进硅谷，她私心也想借这国际业务的位子回美国，两边都急，所以 we moved really fast on it。现在回头看，那时间点也确实好：好项目已经出来了，可大部分人还不知道有这条道；现在做的人太多，反倒更难分清谁好谁坏。</p>
+
+    <h2 id="ch6"><span class="ch-num">06</span>一切都是指数曲线，就看拐点到没到</h2>
+    <p>主持人问她，从摩托罗拉到苹果，从苹果到特斯拉，再到硅谷起飞，她好像总能踩在点上。现在做工业生物技术，也不是新东西，为什么偏偏是现在。</p>
+    <p>她说因为什么事都得积累。</p>
+    <p>拿互联网说。美国国防部开始用那个 network 是五十年代；到九十年代末有了 browser，还在 dial-up；两千年泡沫破了，慢慢缓过来；2004、2005 年 Amazon 的 cloud 出来；一直到 2010 年前后，其实都还在打基础。然后 Google 起来，这条 curve 才 inflect。前面三四十年，你根本看不见它。</p>
+    <blockquote><p>她管这叫 exponential curve：短期，事情永远比人想的慢；长期，又永远超出人的预期。in the short term always lower than people expect, in the long term always exceed people's expectation。</p></blockquote>
+    <p>问题出在人身上。人脑是 linear 的。她学数学，对这事敏感，可大部分人不是。前头太慢，他就认定这东西没戏。IBM 的 Watson 说过「未来世界只要五台电脑」，现在看很 stupid，因为他只看当下，没看发展。所以她喜欢《易经》，讲的就是 change，change is the only constant。</p>
+    <p>真要看，别盯着它过去的表现，看几个更底层的点。头一个，它的 ecosystem、它的发育成不成熟；不是看表象，要看表象底下的 driver。顺着再问三句：什么会让它成，什么时候它会没有，什么才值得。</p>
+    <p>她当年离开摩托罗拉去苹果，很大程度不是看见苹果会多好，而是她看见摩托罗拉肯定没未来。那会儿它还是全球第二大手机厂，RAZR 最风光的时候，她 gut feel 就是这公司没戏了。苹果呢，电脑份额 0.1%，手机还没有，谁也不知道能做成啥样。可她总觉得，一张白纸比较好画画，比一个已经定型的摊子好。九十年代末她回中国，也是正好踩在中国的 inflection point 上。</p>
+    <p>从 biology 看，她现在闻到的是一种熟悉的味道。测序五十年代就有，到 Illumina 那种测序仪真正把这行 revolutionize，中间隔了几十年。2006 年到她 2021 年关注它，cost of sequencing dropped a million times：头一个全基因组测序花上亿美元、十几个月；现在测一个 full DNA 只要五到一百块、几分钟。</p>
+    <p>背后是 computing。同样的故事软件行业演过一遍。2000 年初有个 ASP 模式，思路跟 SaaS 几乎一样，应用搁远端大家共享，不用各装各的。可那会儿没 cloud，每家公司得自己建，动辄几千万，成本压不下来，就失败了。等 cloud 有了，incremental cost 趋近零、能无限 scale，SaaS 才真起来。AI 也一样：今天这些 model 二十年前就有，可那时候跑这样的 computing，it's astronomical, nobody would do that。是成本降下来才 make it possible。</p>
+    <p>所以她判断 AI、判断任何技术，问的都是同一件事：哪个环节的成本到了拐点。biology 站在 computing 肩膀上，成本降得比摩尔定律还快；biology 的 data 又比 consumer data 大不知道多少倍。到某个程度，it actually starts to unlock；再往前，就 unlock 得越来越快。可人类对 biology 的了解还不到万分之一，这意味着往后能解锁的价值极高，会是未来二三十年、甚至五十年一直展开的主线。她说到这儿，觉得 it's worth to consider。</p>
+
+    <h2 id="ch7"><span class="ch-num">07</span>为什么押生物制造：三个理由，一个比一个根子深</h2>
+    <p>头一个是上一章的技术拐点，另外两个关乎人怎么活下去。</p>
+    <p><strong>一，我们八成东西指着同一种原料。</strong>地球自己的方式是 circular，产出来、被用掉、再回去。人现在不是。今天要用的东西，很大一部分靠一种 feedstock，石油基。没它，好多日常的东西压根不存在。可这 feedstock 是有限的，上百万年才攒出来，我们烧得比它生成快得多，照现在的用法，大概两三百年就用完。更麻烦的是，她学运筹、做系统，系统里 you don't want ever one single point of failure。把东西全压在一种原料上，是非常 fragile 的 system。对人更好的结构，得有多种 feedstock、多种 resource，把它们转成每天要用的东西。</p>
+    <p><strong>二，健康意识已经变成需求。</strong>上个世纪，人均寿命差不多翻倍，从四十岁到八十岁，仗也少打了很多，现在最大的死因是病。于是人最 care 的，不再只是「有没有得吃、会不会被抢」，是健康，而且不只是治好病，是 quality of life，最好少得病，别让八十年里有二十年躺床上。年轻人酒喝得少、烟也少，开始动起来，health supplement 是个在长的大市场。同时，石油基那些化合物 toxicity 的数据越来越多，大家慢慢意识到 actually this is not a healthy way。她先生自己就有健康问题，这也让她更直接地觉得，我们需要一个不一样的 alternative。</p>
+    <p><strong>三，别再打补丁了。</strong>像加州那样禁塑料、要求分类回收，她认为都是 patch work，在现有系统上一块布丁叠一块布丁，doesn't fix the problem, just creates more problems。真要改的是制造方式本身：what we need to change is use a different manufacturing process。生物制造，是最可能从根上解决的那条路。</p>
+    <p>生物制造到底怎么做，用啤酒和红酒最好懂，它们靠 yeast 做 fermentation。生物工程做的是同一件事，只不过用的是 engineered yeast，把细胞设计成专门产你要的那个 specific chemical，不是酒精。流程其实是成熟的，难点在两头：能不能 engineer 出这样的菌株，以及能不能把成本控到跟 petrochemical cost effective 地拼。她觉得一定成，而且已经很近了。</p>
+    <p>其实它早发生了，只是没人注意。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>已发生的替代</th><th>原来怎么做</th><th>现在怎么做</th><th>好在哪</th></tr></thead>
+        <tbody>
+          <tr><td>胰岛素 insulin</td><td>从猪胰腺提取</td><td>用细胞生产</td><td>成本更低、资源更少</td></tr>
+          <tr><td>疫苗 vaccine</td><td>传统工艺</td><td>生物制造（如新冠疫苗）</td><td>更快、可规模化</td></tr>
+          <tr><td>玫瑰油 / 香精</td><td>大量玫瑰才提一盎司</td><td>细胞生产</td><td>成本低、不用等花开、on demand</td></tr>
+          <tr><td>洗涤酶 enzyme</td><td>化学添加</td><td>生物工程产的酶</td><td>冷水也能洗得更干净</td></tr>
+          <tr><td>食用色素 food dye</td><td>石油基合成</td><td>生物合成</td><td>更健康；美国已禁用部分石油基色素</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>还有一个反直觉的好处：从自然里提取，反而没那么干净。环境已经被污染，植物提取里可能带 pesticides 和各种不好的 chemical；用生物直接产，原料只是 sugar 或 waste，it's pure, it's 100% pure，成本还更好。</p>
+    <p>落到投资上，她只看两条。主持人问她更关心技术还是制造端，她说是制造端，技术这么多年已经不是主要问题了，关键能不能真量产。判断就两条：<strong>成本</strong>，得有真实的成本优势，或者至少接近持平，大部分 consumer 不会为理念多掏很多钱；<strong>同价但更好</strong>，要是成本一样，还更健康、更纯、没毒性，那所有人都会换，没道理不换，why would I keep using something toxic at the same price。</p>
+    <p>所以她投得比较多的，是那些成本已经接近、又天然适合生物制造的品类：营养保健品，比如褪黑素 melatonin；个人护理里的 active ingredient，用量不大但单价高，成本控得住；食品配料和风味；香水。这些市场本来就在，里头不少产品已经是 bio-produced 了，只是大部分人不知道，就像大部分人也不知道玉米是怎么种出来的。</p>
+
+    <h2 id="ch8"><span class="ch-num">08</span>丰饶经济：从 DNA 存储到跟地球搭伙</h2>
+    <p>说到将来能走到哪，她说往远了有点 sci-fi，但已经有人在做研究。</p>
+    <p><strong>DNA 存储。</strong>已经知道能用 DNA 的 structure 存数据，容量、效率都比现在的 storage 高得多；卡住的是 read，还不知道怎么高效把数据取出来。这件事一解决，数据存储的体量会大大缩。</p>
+    <p><strong>Bio chips。</strong>人脑本身就是一台电脑。主持人提到 Neuralink 那路子，但要往脑子里放一个非生物制造的芯片，排斥、跟细胞互动的问题一直在；也许将来是用一种 bio 的方式，embed 一个 cell 进去。这不是十年内的事，可能二三十年、甚至百年之后，it's possible。</p>
+    <p><strong>丰饶经济。</strong>what you can see, what you can touch, what you use, everything can be made from biology。biology 最大的好处是 resource 无处不在，厨余、树、植物，都能拿来 convert，我们不缺 resource。所以那天他们聊到一个远景：将来每家有个装置，把 waste 放进去，它就能 produce something for you。也许还要五十年，但 that's what's possible。</p>
+    <p>跟 Elon 的分野，他想去 Mars、想离开地球；她想的是怎么让我们跟地球共处、活得更久。她一直在讲，I'll save the planet 是个错的前提。地球存在几十亿年了，它不用你来 save，actually it's people we need to save。人存在的时间短得可怜：要是把地球的历史压成一年，人只是最后一秒。</p>
+    <p>我们要做的，是跟这个 planet 形成真正的 symbiotic relationship：用它的 resource，还能还回去，它再重新产给我们。形成这种共生，我们才算 part of earth。而 biology，就是让这件事成得了的东西。</p>
+    <p>主持人接了个很妙的梗：反过来看，也许不是我们在吃食物，是食物拿它自己来 raise 人类，人走了变成土，再去 raise 这个 planet，到底谁在用谁，还不好说。她说对，就是个视角。我们太以自己为中心，就以为世界是因我们才在；搞不好我们的存在，只是在给自然界别的东西做 support。是 ignorance，因为大家不去看、不去这么想。</p>
+    <p>所以佛家道家都讲利他。只盯着自己，你的世界会非常小。把关注点从自己身上挪开，才做得到更大、更有意义的事。意义从来不是 self focus，永远是往外看。网上那些「我要这样算计，对方才会怎样」的说法，她看着只觉得，你这样活真的不累吗。有意思的是，Jobs、Elon、Naval 三个人那么不一样，底层却是同一种思路：我要做什么，能 benefit others。</p>
+
+    <h2 id="ch9"><span class="ch-num">09</span>四十岁以后：修行、心经，和「运气是心态」</h2>
+    <p>有朋友跟她说，你根本不用再干了，完全可以在自己的 resort 里开开心心养老、遛狗。主持人问她为什么还选这件事。她说，到了一定的积累，it gives you freedom to think about what you really here for。大家现在讲 legacy，讲你到底为什么在这儿。</p>
+    <p>她四十岁那年，算的那个数到了。她进苹果时它是三百亿美元的公司，离开时是六千亿；她四十岁时大约两千亿，涨了将近十倍，加上入职时谈了很好的 equity package，非常幸运。她是学数学的，很早就有朋友跟她说，你该算一个数，到那个数就可以 retire，她真算了。四十岁发现那数到了，然后就是一句：what am I gonna do? why do I live?</p>
+    <p>之后大概一两年，她认真去了解佛教，更深地进到道教，去印度（班加罗尔一带）待过一周的 silence、闭关、meditation。也没想得多清楚，但慢慢学会了 follow your heart。Steve 说这话，不是说你真能得到什么，而是 you really find that to be something meaningful that you want to do。</p>
+    <p>那段时间让她重新读懂了很多中文里本来就有的智慧。比如「修行」，以前对她只是个词，后来才明白，修行就是修改行为，而且是自己修，不是别人替你修。「觉悟」也一样：先有觉知，中间是修行，最后才有领悟，你没有觉知就不会领悟。老师让她背《心经》，她每天早上背。有一天背到「色即是空，空即是色」，突然像五千年历史在眼前掠过，一下懂了：没有任何东西是 permanent。眼前这些，一百年前不是这样，一百年后也不是。所以「色即是空」；而「空即是色」，是这片空将来也可能生出东西。重点不是看它现在的色相，是去看 what actually causes it，去看 underlying driver，那才让你看明白，什么时候它会变成东西，什么时候会没有，什么才 worth it。后来她真正跟着自己的热情做事，不为生活、不为成长，做的时候就不觉得是在工作。别人说她是工作狂，其实 I'm having fun，工作就是 fun。</p>
+    <p>很多人做成一件事，会觉得我好 lucky。她觉得不全是。那个 luck 来自自己心态的变化：心态一变，很多小事就不再是阻碍，只是一个需要解决的问题，或者根本无所谓，不会再 bother 到你心里。你只看得见那个 luck，最后就归结成运气好。所以佛教讲发愿，先有一个愿，它会自然影响你的选择；所谓修行实践，就是你改了自己的行为，every action there is a reaction，你 change 你的 action，周围的环境跟着变，进而影响你未来的选择。</p>
+    <p>她一直觉得，所有东西都是 relationship：每一个细胞、分子、原子、质子、中子，都以关系的形式连着。我跟你的关系、我跟我的狗的关系、我家里的风格，都是在建不同的关系。关系建好了，生活不会差，这挺难的，但就是这样。everybody is connected, and everybody is one。不管那个人对你好不好，they're so part of you，everything is part of you。很多宗教讲大爱，大爱就是因为你知道它本来就是你自己、是你的一部分。说到底，我们是一个大的 consciousness，在世间呈现成不同样子而已。</p>
+    <p>主持人说，这是个很好的收尾。她说，那我们去吃饭了。</p>
+
+    <h2 id="appb"><span class="ch-num">附</span>术语与路径</h2>
+    <h3 style="font-size:19px;margin:30px 0 8px;color:#4a1710">几张要用的英文</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>英文</th><th>中文</th><th>英文</th><th>中文</th></tr></thead>
+        <tbody>
+          <tr><td>deal flow / top deal flow</td><td>项目流 / 顶级项目流</td><td>premium</td><td>溢价</td></tr>
+          <tr><td>carry</td><td>业绩分成</td><td>check</td><td>投资额、支票</td></tr>
+          <tr><td>pro-rata rights</td><td>按比例跟投权</td><td>SPV</td><td>特殊目的载体</td></tr>
+          <tr><td>institutional fund</td><td>机构基金</td><td>operator angel</td><td>创业者出身的天使</td></tr>
+          <tr><td>syndicate lead</td><td>联合投资牵头人</td><td>scout program</td><td>红杉的侦察兵计划</td></tr>
+          <tr><td>accredited investor</td><td>合格投资者</td><td>exponential curve</td><td>指数曲线</td></tr>
+          <tr><td>inflection point</td><td>拐点</td><td>driver</td><td>驱动力 / 底层驱动</td></tr>
+          <tr><td>ecosystem</td><td>生态</td><td>scale</td><td>规模化</td></tr>
+          <tr><td>ASP / SaaS</td><td>应用服务商 / 软件即服务</td><td>cost of sequencing</td><td>测序成本</td></tr>
+          <tr><td>unlock</td><td>解锁</td><td>fermentation</td><td>发酵</td></tr>
+          <tr><td>engineered yeast</td><td>工程化酵母</td><td>feedstock</td><td>原料</td></tr>
+          <tr><td>single point of failure</td><td>单点故障</td><td>circular</td><td>循环的</td></tr>
+          <tr><td>nutraceutical</td><td>营养保健品</td><td>active ingredient</td><td>活性成分</td></tr>
+          <tr><td>abundance economy</td><td>丰饶经济</td><td>symbiotic relationship</td><td>共生关系</td></tr>
+          <tr><td>patch work</td><td>打补丁</td><td>operational genius</td><td>运营天才</td></tr>
+          <tr><td>awareness / enlightenment</td><td>觉知 / 领悟</td><td>permanent</td><td>永恒的</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="font-size:19px;margin:38px 0 8px;color:#4a1710">她这一路，关键就几步</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>阶段</th><th>关键选择</th><th>当时怎么想的</th></tr></thead>
+        <tbody>
+          <tr><td>学术 / 本科</td><td>数学 → 运筹学</td><td>第一次发现数学能解决真问题，不是只做 proof</td></tr>
+          <tr><td>学术界</td><td>给半导体产线做优化</td><td>经济价值明确，可「别人看不见」，想找能落地的影响</td></tr>
+          <tr><td>麦肯锡 → 摩托罗拉</td><td>进产业</td><td>—</td></tr>
+          <tr><td>九十年代回中国</td><td>踩在中国的拐点上</td><td>—</td></tr>
+          <tr><td>苹果</td><td>乔布斯还在；走是因为「摩托罗拉肯定没未来」</td><td>苹果份额 0.1%、还没手机，一张白纸好画画</td></tr>
+          <tr><td>特斯拉中国总裁</td><td>面试前一千五百字；头回试驾 Model S</td><td>this is the future；渠道上始终没谈拢</td></tr>
+          <tr><td>中科招商国际业务</td><td>想进硅谷，也私心想回美国</td><td>传统 VC 进不去，必须换个打法</td></tr>
+          <tr><td>硅谷 VC / AngelList</td><td>第一支机构基金、最大外部投资人</td><td>一个分析师、三百多家公司、三十多家独角兽</td></tr>
+          <tr><td>四十岁之后</td><td>财务自由 → 佛道、印度闭关</td><td>why do I live → follow your heart</td></tr>
+          <tr><td>现在</td><td>工业生物技术 / 生物制造</td><td>技术拐点 + 系统脆弱 + 健康需求，未来二三十年主线</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+    <p style="color:#847c70;font-size:15.5px">最后还是那句。我听完这些，没觉得她多神，倒觉得她这一路挑挑拣拣，专门挑那些「别人看得见、自己又不太累」的活干，挑着挑着，就挑成了一条路。我呢，关掉音频，第二天还得早起上班。</p>
+  </article>
+  </main>
+</div>
+
+<button id="totop" title="回到顶部">↑</button>
+<script>
+const tocs=[...document.querySelectorAll('.toc a')];
+const secs=tocs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const btn=document.getElementById('totop');
+const menu=document.getElementById('menuBtn');
+const toc=document.getElementById('toc');
+window.addEventListener('scroll',()=>{
+  let cur=0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<=120) cur=i; });
+  tocs.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  btn.classList.toggle('show',window.scrollY>600);
+});
+btn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+if(menu){menu.onclick=()=>toc.classList.toggle('open');}
+</script>
+</body>
+</html>
