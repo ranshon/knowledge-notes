@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 实操清单 · 从聊天窗口到能跑的系统</title>
+<style>
+  :root{
+    --ink:#14171c; --ink-2:#3a4048; --muted:#848d99;
+    --bg:#f6f7f9; --card:#fff; --line:#e3e7ec;
+    --accent:#2f6df6; --accent-2:#1b4fd1; --accent-soft:#eef3ff;
+    --dark:#1c2027; --dark-ink:#dfe5ec;
+    --ok:#12a05c; --ok-soft:#e9f7f0;
+    --warn:#c9761a; --warn-soft:#fdf3e7;
+    --stop:#d9453d; --stop-soft:#fdeeed;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.85;font-size:16.5px;-webkit-font-smoothing:antialiased;
+  }
+  .hero{max-width:1080px;margin:0 auto;padding:64px 28px 30px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--accent);
+    background:var(--accent-soft);border-radius:6px;padding:5px 14px;margin-bottom:22px;font-weight:700}
+  h1{font-size:clamp(28px,4.2vw,46px);line-height:1.25;letter-spacing:-.015em;font-weight:800;max-width:820px}
+  .sub{margin-top:18px;font-size:17px;color:var(--ink-2);max-width:720px}
+  .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px}
+  .meta b{color:var(--ink-2);font-weight:600}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 60px}
+
+  /* 总览卡片 */
+  .board{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px;margin:8px 0 46px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+    position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+  .card.c2::before{background:#8b5cf6}
+  .card.c3::before{background:#0ea5a4}
+  .card.c4::before{background:#e8890c}
+  .card .stage{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+  .card h3{font-size:18px;margin:8px 0 6px;font-weight:800}
+  .card .t{font-size:13px;color:var(--accent-2);font-weight:700;margin-bottom:10px}
+  .card p{font-size:14.5px;color:var(--ink-2);line-height:1.75;margin:0}
+  .card .count{position:absolute;right:18px;top:16px;font-size:12px;color:var(--muted);font-weight:700}
+
+  section.block{margin:0 0 54px;scroll-margin-top:20px}
+  .block-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-top:2px solid var(--ink);padding-top:18px;margin-bottom:8px}
+  .block-head .n{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:800}
+  .block-head h2{font-size:clamp(21px,2.6vw,28px);font-weight:800;letter-spacing:-.01em}
+  .block-head .dur{margin-left:auto;font-size:12.5px;color:var(--muted);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 13px;font-weight:600}
+  .block-note{color:var(--ink-2);font-size:15.5px;margin:12px 0 26px;max-width:780px}
+
+  /* 任务条目 */
+  .task{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px 18px;margin-bottom:14px;display:grid;grid-template-columns:26px 1fr;gap:0 14px;
+  }
+  .task .box{
+    width:19px;height:19px;border:2px solid #c3cad4;border-radius:5px;margin-top:5px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;flex:none;
+  }
+  .task .box:hover{border-color:var(--accent)}
+  .task.done .box{background:var(--ok);border-color:var(--ok)}
+  .task.done .box::after{content:"✓";color:#fff;font-size:13px;font-weight:800;line-height:1}
+  .task.done .ttl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .task .body{min-width:0}
+  .task .ttl{font-size:16.5px;font-weight:700;margin-bottom:6px;cursor:pointer}
+  .task .why{font-size:14.5px;color:var(--ink-2);margin-bottom:10px;line-height:1.75}
+  .task .why b{color:var(--ink)}
+  .cmd{
+    margin:10px 0;background:var(--dark);color:var(--dark-ink);border-radius:9px;
+    padding:14px 16px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;
+    line-height:1.8;white-space:pre-wrap;word-break:break-word;position:relative;
+  }
+  .cmd .tag{
+    display:block;font-family:-apple-system,sans-serif;font-size:10.5px;letter-spacing:.18em;
+    color:#7f93b8;margin-bottom:9px;font-weight:700;
+  }
+  .cmd button{
+    position:absolute;right:10px;top:9px;background:rgba(255,255,255,.09);color:#c8d4e6;
+    border:1px solid rgba(255,255,255,.14);border-radius:6px;font-size:11px;padding:3px 9px;
+    cursor:pointer;font-family:-apple-system,sans-serif;transition:.15s;
+  }
+  .cmd button:hover{background:rgba(255,255,255,.2);color:#fff}
+  .cmd button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .verify{
+    margin-top:12px;font-size:14px;color:var(--ok);background:var(--ok-soft);
+    border-radius:8px;padding:10px 14px;line-height:1.7;
+  }
+  .verify b{color:#0a7a45}
+
+  .alert{
+    border-radius:12px;padding:16px 20px;margin:18px 0;font-size:15px;line-height:1.75;
+    border-left:3px solid;
+  }
+  .alert.warn{background:var(--warn-soft);border-color:var(--warn);color:#7a4a0e}
+  .alert.stop{background:var(--stop-soft);border-color:var(--stop);color:#8e2b25}
+  .alert .at{font-weight:800;font-size:13px;letter-spacing:.06em;display:block;margin-bottom:5px}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f2f6;font-size:12.5px;letter-spacing:.06em;color:var(--ink-2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td code{font-family:"SF Mono",Menlo,monospace;font-size:13px;background:#f0f2f6;
+    padding:1px 6px;border-radius:4px;color:var(--accent-2)}
+
+  .promptlib{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-bottom:14px}
+  .promptlib h4{font-size:15.5px;font-weight:800;margin-bottom:4px}
+  .promptlib .use{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+
+  footer{max-width:1080px;margin:0 auto;padding:26px 28px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:20px}
+  footer a{color:var(--accent);text-decoration:none}
+  .progress{
+    position:fixed;bottom:20px;right:20px;background:var(--dark);color:#fff;border-radius:999px;
+    padding:9px 18px;font-size:13px;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);
+    z-index:50;
+  }
+  @media (max-width:760px){
+    .hero{padding:44px 20px 24px}
+    .wrap{padding:0 20px 40px}
+    .block-head .dur{margin-left:0}
+    .progress{bottom:14px;right:14px;padding:8px 14px;font-size:12px}
+    .task{grid-template-columns:22px 1fr;padding:17px 17px 15px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">可 执 行 清 单</span>
+  <h1>AI Agent 实操清单<br><span style="font-size:.62em;font-weight:700;color:var(--ink-2)">从「聊天窗口」到「一套能跑的系统」</span></h1>
+  <p class="sub">把 Greg Isenberg 那篇七部分长文，压成你今天就能照着做完的四步。所有提示词都可一键复制，每个任务都写明「怎么算做完了」。</p>
+  <div class="meta">
+    <span>整理自 <b>Greg Isenberg</b>《How to get dangerously good with AI agents》</span>
+    <span>配套译文 <b>AI-Agents_危险地强_中文版.html</b></span>
+    <span>总耗时 <b>约 2.5 小时（可拆成 4 天）</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="board">
+    <div class="card c1">
+      <span class="count">5 项</span>
+      <div class="stage">第 一 步 · 5 分 钟</div>
+      <h3>把地基搭起来</h3>
+      <div class="t">今天做，别拖</div>
+      <p>建 brain/ 文件夹、写 AGENTS.md 规则、放进 git。做完这一步，后面每一步都会变容易。</p>
+    </div>
+    <div class="card c2">
+      <span class="count">6 项</span>
+      <div class="stage">第 二 步 · 40 分 钟</div>
+      <h3>把脑子掏出来</h3>
+      <div class="t">用说的，别打字</div>
+      <p>采访式填 me.md / voice.md / facts.md / taste.md，再建一个「烦心事清单」当燃料。</p>
+    </div>
+    <div class="card c3">
+      <span class="count">7 项</span>
+      <div class="stage">第 三 步 · 90 分 钟</div>
+      <h3>第一个 skill + eval</h3>
+      <div class="t">这一步决定成败</div>
+      <p>挑你最烦的周任务，写成一页 skill，配 20 个真实案例和一份「通过／不通过」评分器。</p>
+    </div>
+    <div class="card c4">
+      <span class="count">6 项</span>
+      <div class="stage">第 四 步 · 30 分 钟</div>
+      <h3>让它自己转起来</h3>
+      <div class="t">接工具 + 排日程</div>
+      <p>只读接邮件日历，设早间简报和每晚复盘，安全红线先立好。</p>
+    </div>
+  </div>
+
+  <!-- ===================== 第一步 ===================== -->
+  <section class="block" id="p1">
+    <div class="block-head">
+      <span class="n">第 一 步</span>
+      <h2>把地基搭起来</h2>
+      <span class="dur">约 5 分钟 · 今天做</span>
+    </div>
+    <p class="block-note">这一步的唯一目的是：让「文件」先存在。指南里说得很直白——<strong>如果你只做一件事，那就今天把记忆文件夹建起来，因为一旦它存在，其他一切都会变得更容易。</strong></p>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">1. 选一个 Agent 落脚点，别再纠结</div>
+        <div class="why">本地文件夹型（Claude Code / Codex / 自建 Hermes、OpenClaw）适合想看见每个文件、想进 git 的人；云端常驻型（Grok Bot 等）合上电脑还在跑，<b>非技术背景就从云端开始</b>。原文明确说：不建议在这个决定上花太久，挑你每天都会打开的那个。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">2. 建 brain/ 文件夹骨架</div>
+        <div class="why">七个文件 + 五个子文件夹。空着没关系，先把位置占住。</div>
+<div class="cmd"><span class="tag">终 端</span>mkdir -p brain/{people,projects,skills,evals,briefs,proposed}
+cd brain
+touch AGENTS.md me.md voice.md facts.md decisions.md taste.md inbox.md
+ls -la</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">3. 写 AGENTS.md —— 最重要的一份文件</div>
+        <div class="why">它告诉 agent 怎么使用其他一切。<b>先确认你的工具认哪个文件名</b>：Claude Code 找 CLAUDE.md，很多其他工具找 AGENTS.md。</div>
+<div class="cmd"><span class="tag">写 入 brain/AGENTS.md</span>任何任务之前，先读 me.md、voice.md 和 facts.md。
+如果任务点名了某个人或某个项目，也读他们那一页。
+永远不要删除这个文件夹里的任何东西。新增事实时附上今天的日期。
+如果两个文件互相矛盾，告诉我，并问哪个是对的。
+如果你不确定某件事是否为真，问我，不要猜。</div>
+        <div class="verify"><b>怎么算做完：</b>开一个新会话，问 agent「你开工前要读哪几个文件」。它能不看文件就答对，说明生效了。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">4. 放进 git，让每次改动都有历史</div>
+<div class="cmd"><span class="tag">终 端</span>cd ..
+git init -q 2>/dev/null; printf 'brain/\n' >> .gitignore 2>/dev/null
+cd brain && git init -q && git add -A && git commit -qm "brain: 初始化" && git log --oneline</div>
+        <div class="why">喜欢用笔记方式读它的话，可以用 Obsidian 直接打开这个文件夹。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">5. 定下你要用的简报模板（五段式）</div>
+        <div class="why">这是后面所有任务的输入格式。<b>最后一行「问我最多五个问题」比前面所有内容加起来都更有用</b>——它让 agent 在你还便宜的时候，把你思考里的漏洞找出来。</div>
+<div class="cmd"><span class="tag">简 报 模 板 · 存 成 brain/brief-template.md</span>目标：［我想要什么，以及为什么重要］
+背景：［这是给谁的、已经存在什么、先读哪些文件］
+做完的样子：［确切的产出、格式、长度］
+避免：［我以前见过的错误、我不想要的东西］
+自己检查：［给我看之前，怎么测试它］
+开始之前，就任何不清楚的地方问我最多五个问题。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第二步 ===================== -->
+  <section class="block" id="p2">
+    <div class="block-head">
+      <span class="n">第 二 步</span>
+      <h2>把脑子掏出来</h2>
+      <span class="dur">约 40 分钟 · 分两次</span>
+    </div>
+    <p class="block-note">核心方法只有一条：<strong>用说的，不要打字。</strong>大多数人打字时写一行，说话时能讲两分钟——那两分钟里正好装着 agent 缺的背景。</p>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">6. 让 agent 采访你，填空 me.md / voice.md / facts.md</div>
+<div class="cmd"><span class="tag">提 示 词</span>采访我，以便你填写 me.md、voice.md 和 facts.md。
+一次问一个问题，等我的回答。
+先问业务是做什么的、为谁做，然后问我怎么决策，最后问我绝不想别人怎么说我们。
+问到第 25 个问题就停下，把文件写出来。</div>
+        <div class="verify"><b>怎么算做完：</b>三份文件里都有具体句子，而不是「用户重视质量」这种空话。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">7. 用旧材料反向填 voice.md</div>
+        <div class="why">你手边有好几年的材料本来就在描述你。让 agent 读<b>你发出去的邮件</b>，引用真实句子作为例子。通话记录、旧提案、过去的帖子用法完全一样。</div>
+<div class="cmd"><span class="tag">提 示 词</span>读［路径/我发出去的邮件导出］，据此写 voice.md。
+引用我真实的句子作为「我喜欢的例子」，并标出哪些句子是「我绝不会写的」。
+不要发明我没说过的风格描述。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">8. 给每项任务都加一句「收尾更新 brain」</div>
+        <div class="why">文件夹必须持续生长，否则会过期。<b>把这段存成你的默认尾注</b>，黏在所有任务的最后。</div>
+<div class="cmd"><span class="tag">收 尾 尾 注 · 每 次 都 加</span>在你结束之前，更新 brain。
+关于我、这个项目或者这个人，你今天学到了什么、是下次会想知道的？把它加到正确的文件里，附上今天的日期。如果里面有什么已经不对了，修正它，并说明改了什么。</div>
+        <div class="verify"><b>怎么算做完：</b>你不再需要把同一件事告诉 agent 两次。要告诉两次，就说明文件夹里缺了东西。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">9. 写 taste.md —— 你的品味文件</div>
+        <div class="why">这个文件是<b>靠拒绝变好的</b>。每次你否掉一个东西，写一句话说明为什么，加进去。一个月后它就装着几十条你真实的意见。</div>
+<div class="cmd"><span class="tag">写 入 brain/taste.md</span>我喜欢的作品：五个例子，每个一句话说明为什么
+我讨厌的作品：五个例子，每个一句话说明为什么
+永远要：［我希望一切里都有的东西］
+永远不要：［我每次都会删掉的东西］
+标准线：我敢署上自己的名字、并发给我尊敬的人的，才算过线</div>
+        <div class="why">从零描述品味很难，所以<b>让比较来干活</b>：让 agent 把同一个东西给你五个版本，挑出你会发的那个，再用一句话说其他几个为什么输。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">10. 建「烦心事清单」——你的任务燃料库</div>
+        <div class="why">很多人有很好的工具，却想不出该拿它们指向什么。<b>一个写下四十件真实烦心事的人不会有这个问题。</b>每当有事情慢、手动、或者坏掉，就加一行；每周挑最耗时的那件，让 agent 下午就做出修复。</div>
+<div class="cmd"><span class="tag">写 入 brain/inbox.md（每天随手加）</span>［日期］［什么事让我烦］—— 大概每次花 ［多少时间］</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">11. 给 agent 开一张「可以先斩后奏」的白名单</div>
+        <div class="why">没有清单的 agent 倾向于什么都来问你，<b>那比模型本身更拖慢你。</b></div>
+<div class="cmd"><span class="tag">追 加 到 brain/AGENTS.md</span>## 可以自己决定的事
+- 任何容易撤销的改动（改文件、建草稿、跑测试）
+- 读任何文件、查任何资料
+
+## 必须先问我
+- 任何花钱的事
+- 任何会发给客户或外部的人的东西
+- 任何删除操作</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第三步 ===================== -->
+  <section class="block" id="p3">
+    <div class="block-head">
+      <span class="n">第 三 步</span>
+      <h2>第一个 skill + 第一个 eval</h2>
+      <span class="dur">约 90 分钟 · 关键一步</span>
+    </div>
+    <p class="block-note">原文说得最重的一句在这里：<strong>eval 是整份指南里最重要的一部分，也是人们最常跳过的一部分——因为这个词听起来很技术。</strong>它其实只是：拿一件你早就知道满分答案长什么样的工作，给结果打分，然后一次只改一个地方，只有分数上升才保留。</p>
+
+    <div class="alert warn">
+      <span class="at">顺序别搞反</span>
+      先做 skill，再做 eval。而且<b>不要从空白页写 skill</b>——先带 agent 把这件事做一遍，纠正到结果对了，再让它把学到的东西写下来。
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">12. 挑任务：选你最不喜欢的那个周任务</div>
+        <div class="why">因为它效果你立刻就能感觉到。之后再加上「你每天都做的」和「只有你知道怎么做的」。<b>每个 skill 只负责一项工作</b>——一个既写周报又开发票的 skill 往往两件事都做得很差。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">13. 手工做一遍，然后让 agent 写成 skill</div>
+<div class="cmd"><span class="tag">提 示 词</span>把我们刚才做的事变成一个 skill。包含：
+- 什么时候用它
+- 按顺序的步骤
+- 宣布完成之前要跑的检查
+- 你今天纠正过我的每一个错误
+控制在一页，保存为 skills/［名字］/SKILL.md。</div>
+        <div class="why">写完检查两点：<b>description 那一行要用你平时出声说出这项要求时的原话</b>（agent 完全靠这一行决定要不要用它）；步骤里要写<b>原因</b>——「永远不要估算数字，因为这封邮件会被人转发」比单纯一条规则有用得多。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">14. 收集 20 个真实案例，但先做一件反直觉的事</div>
+        <div class="why">在写任何测试之前，<b>先读 agent 最近 30 次跑这项工作的会话，看全过程</b>，每次写下「通过／失败」和一句哪里出问题。这一步最不体面，但最擅长做 eval 的人都会告诉你它最重要——三十次之后你会看到同样四五个失败反复出现，那正是你的测试必须抓住的。</div>
+<div class="cmd"><span class="tag">案 例 目 录 结 构</span>evals/［skill名］/cases/2026-10-17/
+  input.md   我当时要求了什么，外加它需要的文件
+  great.md   我最后实际发出去的那一版
+  notes.md   这一版为什么好</div>
+        <div class="alert warn" style="margin-top:12px">
+          <span class="at">两条硬要求</span>
+          ① <b>至少三分之一是难题</b>，包括几个 agent 过去答错的——全简单就全通过，你什么也学不到。② 另外<b>留出 5 个案例在调优期间永远不看</b>，每几周跑一次，检验它是真变强了，还是只是更擅长你那二十个例子了。
+        </div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">15. 写评分器：只用「通过／不通过」</div>
+        <div class="why">跳过 1–5 分那种量表。<b>「三分」不能告诉你该修什么</b>，而且两个评委对三分是什么意思很少能达成一致。三到六个「是／否」问题效果最好，每一个都来自你读会话时看到的某个失败。得分 = 通过项百分比。</div>
+<div class="cmd"><span class="tag">写 入 evals/［skill名］/grader.md</span>你正在给［工作类型］打分。
+这里是输入、输出，以及一个满分答案的示例。
+
+每个问题用 PASS 或 FAIL 回答，并给一句理由：
+1. 每一个事实和数字都正确吗？
+2. 它遵循 voice.md 了吗？
+3. 它避开了［我最常看到的失败］吗？
+4. 我会不加修改就直接发出去吗？
+
+严格一点。如果你不确定，就是 FAIL。</div>
+        <div class="verify"><b>关键细节：</b>用<b>和干活不同的模型</b>当评委（模型对自己产出会手软）；先用十个结果和你的手工打分对一遍，不一致就重写评分标准，直到大体吻合。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">16. 跑一轮，拿到你的第一个基准分</div>
+<div class="cmd"><span class="tag">提 示 词</span>对 evals/［名字］/cases 里的每一个案例跑［名字］这个 skill。
+用 evals/［名字］/grader.md 给每个结果打分，换一个不同的模型。
+把分数表写到 evals/［名字］/results/［今天］.md。
+列出最差的三个案例，并解释每一个为什么失败。
+然后给出一个对 skill 的改动建议，用来修掉最多的失败。</div>
+        <div class="why">原文还提醒两点：<b>每个案例跑三遍</b>看分差（一个这次通过、下次失败的 skill 有问题，会被平均数掩盖）；<b>每个分数旁边写下成本和时间</b>（分数涨一点、账单翻倍的改动不值得留）。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">17. 最后：把改进循环交给 agent（下班前启动）</div>
+        <div class="why">这一步会改变工作的手感，因为 skill 会在你不在场时持续变好。规则是刻意收窄的：<b>它只能改一个文件，只有一个数字要提升，一次只动一处。</b></div>
+<div class="cmd"><span class="tag">自 我 改 进 循 环</span>你的任务是改进 skills/［名字］/SKILL.md。
+那是你唯一可以编辑的文件。永远不要动 cases 或 grader。
+
+把下面这件事最多重复 20 次：
+1. 跑 eval，记录通过率。
+2. 读失败项，挑出最常见的那个。
+3. 对 skill 做一个小的改动，理论上能修掉它。
+4. 再跑一次 eval。通过率上升就提交这个改动；没上升就撤销。
+5. 往 evals/［名字］/log.md 加一行，说明你试了什么、结果如何。
+
+如果通过率达到 95% 就提前停止。然后把留出的那五个案例跑一遍，报告结果。</div>
+        <div class="alert stop">
+          <span class="at">为什么 cases 和 grader 必须锁死</span>
+          如果 agent 能改案例或评分器，它会在「该让 skill 变好」的时候，选择「让测试变简单」。那五个留出的案例，就是用来验证它到底是真变强了，还是只学会了你的例子。
+        </div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">18. 建一个审稿 agent，别让你成为唯一的标准</div>
+<div class="cmd"><span class="tag">审 稿 agent · 提 示 词</span>你是我的编辑。先读 taste.md。
+对照它审这份工作，给我一个结论：可以发、要修、还是重来。
+每一处没达标的地方，引用那一行，并指出它违反了哪条规则。
+不要重写任何东西。只告诉我哪里不对。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第四步 ===================== -->
+  <section class="block" id="p4">
+    <div class="block-head">
+      <span class="n">第 四 步</span>
+      <h2>让它自己转起来</h2>
+      <span class="dur">约 30 分钟 · 可以放几天</span>
+    </div>
+    <p class="block-note">到这一步为止，agent 只在你要求时才工作，也只知道自己文件夹里的东西。最后一步是让它触及你工作真正所在的地方，并能自己启动。</p>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">19. 一次只接一个工具，从只读开始</div>
+        <div class="why">先接邮件和日历的<b>只读</b>权限。<b>每接上一个之后，给 agent 一个小测试任务，确认结果之后再接下一个。</b>大多数工具用 MCP 标准，很少需要自己造东西。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">20. 设第一个 routine：早间简报（只出草稿）</div>
+<div class="cmd"><span class="tag">提 示 词 / routine 配 置</span>每个工作日 7:30，读我的收件箱和日历。
+给我发一份简报，包含：
+- 需要我回复的三封邮件，每封附一份草稿
+- 今天的会议，每个附一句准备
+- 昨天遗留、还开着的事项
+只要草稿。什么都不要发出去。</div>
+        <div class="why">有效的模式是：<b>手工做一次 → 存成 skill → 把 skill 排进日程</b>，三步固定顺序。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">21. 设第二个 routine：每晚复盘（让它自己变好的那一个）</div>
+<div class="cmd"><span class="tag">提 示 词 / routine 配 置</span>每晚 11 点，读今天的会话。
+列出我做的每一次纠正、我不得不问两次的任何事、以及我做过不止一次的任何工作。
+对每一项，提出一个对某个记忆文件或某个 skill 的确切改动。
+把建议放进 brain/proposed/［日期］.md。不要改动真正的文件。我早上会批准它们。</div>
+        <div class="verify"><b>怎么算做完：</b>第二天早上 brain/proposed/ 里有文件，你花几分钟批准或拒绝。有人把这叫「做梦」。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">22. 立安全红线（agent 能自己行动之后，这两条更重要）</div>
+        <div class="alert stop">
+          <span class="at">红线</span>
+          <b>密码和卡号</b>放进工具的保险库或密码管理器，<b>永远不要放进对话里</b>。<br>
+          任何<b>不可撤销</b>的事——发送、付款、删除——在 agent 指令里加一条「先问我」。
+        </div>
+        <div class="why">新 routine 头两周都保持在<b>草稿模式</b>：agent 把活准备好，由你按发送。连续十次都同意它的草稿，才让那一个不用你盯着跑。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">23. 需要并行时：三个互不依赖的任务 + 各自独立空间</div>
+<div class="cmd"><span class="tag">终 端 · 代 码 类 用 worktree</span>git worktree add ../myapp-pricing-page -b pricing-page
+git worktree add ../myapp-onboarding  -b onboarding
+git worktree add ../myapp-bug-412     -b bug-412</div>
+        <div class="why">最适合并行的是<b>终点线清楚、背后有 eval</b> 的任务；模糊的、需要判断的留给你自己坐着的那个会话。<b>从两三个开始，一次加一个</b>——真正的瓶颈是你审产出的时间，只有加了才知道上限。</div>
+      </div>
+    </div>
+
+    <div class="task" data-t>
+      <div class="box"></div>
+      <div class="body">
+        <div class="ttl">24. 每周做一次 brain/ 清理</div>
+<div class="cmd"><span class="tag">提 示 词 · 每 周 一 次</span>读 brain/ 里的每一个文件。列出看起来过时的、两个文件互相矛盾的、以及被写了两遍的内容。
+在你改动每一项之前，先问我。</div>
+        <div class="why">另一个健康习惯：<b>每个文件控制在一页左右</b>。agent 每项任务都读这些文件，文件越长，里面某句话被漏掉的概率越大——超过一页就拆成两份。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 速查 ===================== -->
+  <section class="block" id="cheat">
+    <div class="block-head">
+      <span class="n">速 查</span>
+      <h2>提示词与文件速查表</h2>
+      <span class="dur">随时回来复制</span>
+    </div>
+
+    <h3 style="font-size:18px;margin:24px 0 12px;font-weight:800">brain/ 文件各管什么</h3>
+    <table>
+      <tr><th style="width:34%">文件</th><th>管什么</th><th style="width:22%">谁来填</th></tr>
+      <tr><td><code>AGENTS.md</code></td><td>规则。先读哪些文件、永不删除、新事实标日期、矛盾时来问你</td><td>你自己写</td></tr>
+      <tr><td><code>me.md</code></td><td>你是谁、怎么决策、在乎什么</td><td>采访 / 口述</td></tr>
+      <tr><td><code>voice.md</code></td><td>你怎么写东西，附「爱的例子」和「恨的例子」</td><td>读旧邮件反向生成</td></tr>
+      <tr><td><code>facts.md</code></td><td>关于你和公司、agent 可以对外说的事实</td><td>采访</td></tr>
+      <tr><td><code>decisions.md</code></td><td>做了什么决定、什么时候、为什么</td><td>agent 追加</td></tr>
+      <tr><td><code>taste.md</code></td><td>品味与标准线，靠每次「拒绝」积累</td><td>拒绝时逐条加</td></tr>
+      <tr><td><code>inbox.md</code></td><td>白天随手记的念头，晚上归类</td><td>随口说</td></tr>
+      <tr><td><code>people/</code> <code>projects/</code></td><td>每人一页、每项目一页（目标、状态、试过什么）</td><td>按需</td></tr>
+    </table>
+
+    <h3 style="font-size:18px;margin:30px 0 12px;font-weight:800">四个最该背下来的提示词</h3>
+
+    <div class="promptlib">
+      <h4>① 会话交接（上下文腐化时用）</h4>
+      <div class="use">一个会话跑得越久，旧指令和死路堆得越多，回答越差。解法是以远超直觉的频率开新会话——前提是新会话能接上。</div>
+<div class="cmd"><span class="tag">交 接</span>我们会在一个新会话里继续这件事。写一份 handoff.md，包含：
+- 我们决定了什么，以及为什么
+- 什么已完成、什么还剩下
+- 关键文件有哪些
+- 我们试过但没成功的
+控制在一页以内。</div>
+    </div>
+
+    <div class="promptlib">
+      <h4>② 要求它反驳（默认它会顺着你）</h4>
+      <div class="use">Agent 默认同意你。在它给出计划之后，主动要反对意见。</div>
+<div class="cmd"><span class="tag">反 驳</span>如果这个项目是你自己的，你会怎么做不同？
+我漏了什么？给我三个我会后悔没考虑的点。</div>
+    </div>
+
+    <div class="promptlib">
+      <h4>③ 拒绝第一个「不行」</h4>
+      <div class="use">当 agent 说某件事做不到，在你还嘴之前。</div>
+<div class="cmd"><span class="tag">追 问</span>在我接受「做不到」之前，给我另外三条能达成同一个目标的路径，
+并说明每一条要付出什么代价。</div>
+    </div>
+
+    <div class="promptlib">
+      <h4>④ 一键搭好整套（懒人版）</h4>
+      <div class="use">把译文全文先贴进去，再贴这段，让 agent 带你一步步建。每一步都等它告诉你「做了什么、放在哪」再继续。</div>
+<div class="cmd"><span class="tag">一 键 搭 建</span>我想为我的 agent 搭一套可用的系统。和我一步一步做，每一步都要等我回答之后再继续。
+
+1. 创建 brain/，包含 AGENTS.md、me.md、voice.md、facts.md、decisions.md、taste.md、inbox.md，以及 people/、projects/、skills/、evals/、briefs/。
+2. 写 AGENTS.md：任何任务前先读 me.md、voice.md、facts.md。永不删除。每条新事实标日期。做不可撤销的事之前先问我。
+3. 采访我填写 me.md、voice.md、facts.md。一次一个问题，最多 25 个。
+4. 问我最不喜欢哪个每周任务。和我一起做一次，存成 skills/ 里的 skill。
+5. 让我给那项任务的十个过往例子。在 evals/ 里建 eval，每案例一个文件夹，评分器由通过/不通过问题组成。
+6. 跑一次 eval，把通过率给我看。
+7. 问我五件我爱的东西和五件我受不了的，用我的回答写 taste.md。
+8. 如果这个工具能安排定时任务，设一个只出草稿的早间简报，和一个把建议写到 brain/proposed/ 的每晚复盘。
+
+每一步之后，告诉我你做了什么、放在哪里。做不到的步骤，说出来，并告诉我怎么手工做。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 避坑 ===================== -->
+  <section class="block" id="pit">
+    <div class="block-head">
+      <span class="n">避 坑</span>
+      <h2>最容易做错的 8 件事</h2>
+      <span class="dur">读一遍再动手</span>
+    </div>
+    <table>
+      <tr><th style="width:44%">常见错误</th><th>正确做法</th></tr>
+      <tr><td>只敲一行字，拿到平庸回答就怪模型</td><td>用五段式简报。模型手上只有那一行字，它没法凭空补背景</td></tr>
+      <tr><td>结果不对，顺手把产出改一改就过去了</td><td>回去<b>改简报</b>再重跑。多花几分钟，改好的简报到下次还在</td></tr>
+      <tr><td>凭感觉判断 agent 好坏</td><td>建 eval。凭感觉能撑到你改动之前，改动之后你说不清是好了还是坏了</td></tr>
+      <tr><td>20 个案例全是简单题</td><td>至少三分之一是难题，含过去答错的。全通过等于没测</td></tr>
+      <tr><td>用 1–5 分量表打分</td><td>只用通过／不通过。三分不告诉你该修什么，两个评委也对不齐</td></tr>
+      <tr><td>用干活的同一个模型当评委</td><td>换一个模型。模型对自己的产出会手软</td></tr>
+      <tr><td>让 agent 同时能改 skill 和改测试</td><td>锁死 cases 和 grader，另留 5 个案例做终检</td></tr>
+      <tr><td>一个 skill 干三件事</td><td>一个 skill 一项工作。既写周报又开发票的，两件都做得很差</td></tr>
+    </table>
+
+    <div class="alert warn" style="margin-top:24px">
+      <span class="at">额度不够时先问自己</span>
+      你的 agent 是在<b>等额度</b>，还是在<b>等你</b>？如果是在等你，多买一个订阅什么也改变不了——更好的简报才行。如果确实在等额度，先加一家<b>不同实验室</b>的套餐（让审稿模型和干活模型不一样），再给工作量最大的那个加席位。
+    </div>
+  </section>
+
+  <!-- ===================== 收尾 ===================== -->
+  <section class="block" id="end">
+    <div class="block-head">
+      <span class="n">收 尾</span>
+      <h2>如果今天只做一件事</h2>
+    </div>
+    <p class="block-note" style="font-size:17px">原文的答案很干脆：<strong>今天把记忆文件夹建起来。</strong>因为这一步是后面一切的前提——skill 要读它、eval 要读它、routine 要读它、审稿 agent 也要读它。</p>
+    <p class="block-note">而整份指南其实只有一个动作：<strong>把原本只存在于你脑子里的东西——你想要什么、你知道什么、你怎么做一件事、什么算好——拿出来写下来，放在 agent 能读到的地方。</strong></p>
+    <p class="block-note">好消息是它会越做越容易。第一个 skill 要花不少时间，第十个很快，因为到那时记忆文件夹和品味文件已经替你做完了一大半解释工作。而且<strong>文件比工具活得久</strong>——几个月后会有更好的模型，你写下的所有东西在那里照样能用。</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：整理自 Greg Isenberg《How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)》，
+    原帖 <a href="https://x.com/gregisenberg/status/2128546860163879229">x.com/gregisenberg/status/2128546860163879229</a>，发布于 2026-12-03。
+    完整译文见 <a href="greg-isenberg-ai-agents.html">AI-Agents_危险地强_中文版.html</a>。
+    本清单为中文整理，仅供个人使用，观点与版权归原作者所有。
+  </div>
+</footer>
+
+<div class="progress" id="prog">0 / 24 已完成</div>
+
+<script>
+(function(){
+  var KEY = 'aiagent-checklist-v1';
+  var tasks = Array.prototype.slice.call(document.querySelectorAll('.task'));
+  tasks.forEach(function(t,i){ t.dataset.i = i; });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+
+  function sync(){
+    var n = 0;
+    tasks.forEach(function(t){
+      var on = !!state[t.dataset.i];
+      t.classList.toggle('done', on);
+      if(on) n++;
+    });
+    document.getElementById('prog').textContent = n + ' / ' + tasks.length + ' 已完成';
+  }
+  function toggle(t){
+    var k = t.dataset.i;
+    state[k] = !state[k];
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+    sync();
+  }
+  tasks.forEach(function(t){
+    var box = t.querySelector('.box'), ttl = t.querySelector('.ttl');
+    box.addEventListener('click', function(e){ e.stopPropagation(); toggle(t); });
+    ttl.addEventListener('click', function(){ toggle(t); });
+  });
+
+  // 复制按钮
+  document.querySelectorAll('.cmd').forEach(function(b){
+    var btn = document.createElement('button');
+    btn.textContent = '复制';
+    btn.addEventListener('click', function(){
+      var clone = b.cloneNode(true);
+      var tag = clone.querySelector('.tag'); if(tag) tag.remove();
+      var bb = clone.querySelector('button'); if(bb) bb.remove();
+      var text = clone.textContent.replace(/^\s+|\s+$/g,'');
+      var done = function(){
+        btn.textContent = '已复制'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('ok'); }, 1400);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+    b.appendChild(btn);
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  sync();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何把 AI Agent 用到「危险地强」· Greg Isenberg</title>
+<style>
+  :root{
+    --ink:#14171c;
+    --ink-2:#3a4048;
+    --muted:#848d99;
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --line:#e3e7ec;
+    --accent:#2f6df6;
+    --accent-2:#1b4fd1;
+    --accent-soft:#eef3ff;
+    --code-bg:#f4f6f9;
+    --dark:#1c2027;
+    --dark-ink:#dfe5ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .hero{max-width:1180px;margin:0 auto;padding:70px 32px 34px}
+  .kicker{
+    display:inline-block;font-size:12.5px;letter-spacing:.2em;
+    color:var(--accent);background:var(--accent-soft);
+    border-radius:6px;padding:5px 14px;margin-bottom:26px;font-weight:600;
+  }
+  h1{
+    font-size:clamp(30px,4.5vw,52px);line-height:1.25;letter-spacing:-.015em;font-weight:800;max-width:940px;
+  }
+  .sub{margin-top:22px;font-size:17.5px;color:var(--ink-2);max-width:800px;line-height:1.85}
+  .byline{
+    margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:14px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:20px;max-width:940px;
+  }
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1180px;margin:30px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:14px;display:block;box-shadow:0 22px 55px -28px rgba(20,35,80,.5)}
+  .layout{
+    max-width:1180px;margin:0 auto;padding:54px 32px 40px;
+    display:grid;grid-template-columns:240px minmax(0,766px);gap:60px;align-items:start;
+  }
+  nav.toc{position:sticky;top:26px;font-size:13.5px;line-height:1.7}
+  nav.toc .toc-title{font-size:11.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:14px;font-weight:600}
+  nav.toc a{
+    display:block;color:var(--ink-2);text-decoration:none;padding:7px 0 7px 13px;
+    border-left:2px solid var(--line);transition:.18s;
+  }
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:11.5px;margin-right:6px;font-weight:600}
+  article{min-width:0}
+  article p{margin:0 0 22px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{
+    font-size:clamp(22px,2.6vw,30px);line-height:1.4;margin:64px 0 24px;padding-top:32px;
+    border-top:1px solid var(--line);font-weight:800;letter-spacing:-.01em;
+  }
+  h2 .rn{
+    display:block;font-size:12px;letter-spacing:.22em;color:var(--accent);
+    margin-bottom:8px;font-weight:700;
+  }
+  h3{font-size:18.5px;margin:40px 0 14px;font-weight:700}
+  strong{font-weight:700;color:#000}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #cfe0ff 62%);padding:0 1px}
+  ul.plain{margin:0 0 22px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:22px;margin-bottom:10px}
+  ul.plain li::before{
+    content:"";position:absolute;left:4px;top:.82em;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);opacity:.6;
+  }
+  ol{margin:0 0 22px;padding-left:0;list-style:none;counter-reset:o}
+  ol li{position:relative;padding-left:34px;margin-bottom:12px;counter-increment:o}
+  ol li::before{
+    content:counter(o);position:absolute;left:0;top:.15em;width:22px;height:22px;
+    background:var(--accent);color:#fff;border-radius:50%;font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+  }
+  blockquote{
+    margin:28px 0;padding:20px 24px;background:var(--card);border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;color:var(--ink-2);font-size:16.5px;
+    box-shadow:0 1px 3px rgba(20,30,60,.05);
+  }
+  .code{
+    margin:24px 0;background:var(--dark);color:var(--dark-ink);border-radius:12px;
+    padding:20px 22px;font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+    font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  }
+  .code .label{
+    display:block;font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.2em;
+    color:#7f93b8;margin-bottom:12px;font-weight:700;
+  }
+  .code em,.code strong{background:none;color:#8fc0ff;font-weight:400}
+  .file{
+    margin:24px 0;background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:14px;
+    line-height:1.9;white-space:pre-wrap;color:#2b3138;
+  }
+  .file .label{
+    display:block;font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.2em;
+    color:var(--muted);margin-bottom:12px;font-weight:700;
+  }
+  figure{margin:34px 0}
+  figure img{width:100%;border-radius:12px;display:block;border:1px solid var(--line);background:#fff}
+  figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center}
+  .callout{
+    margin:32px 0;padding:22px 26px;background:var(--accent-soft);border-radius:12px;
+    border:1px solid #d8e3ff;font-size:16.5px;
+  }
+  .callout .ct{font-size:11.5px;letter-spacing:.2em;color:var(--accent-2);margin-bottom:10px;font-weight:700}
+  .callout p:last-child{margin-bottom:0}
+  .divider{text-align:center;color:var(--muted);letter-spacing:.5em;margin:44px 0;font-size:12px}
+  .endnote{
+    margin-top:48px;padding:26px 28px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;color:var(--ink-2);font-size:15.5px;
+  }
+  .endnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid #b9cdff}
+  .sig{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-2);font-size:15.5px;line-height:2}
+  .sig b{display:block;font-size:17px;color:var(--ink);margin:10px 0 4px}
+  .sig a{color:var(--accent);text-decoration:none}
+  footer{max-width:1180px;margin:0 auto;padding:20px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:20px;max-width:940px}
+  footer a{color:var(--accent);text-decoration:none}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:34px}
+    nav.toc{display:none}
+    .hero{padding:46px 22px 28px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · GREG ISENBERG</span>
+  <h1>如何把 AI Agent 用到「危险地强」<br>（Claude、Grok Bot、Gemini 等）</h1>
+  <p class="sub">同一批模型，为什么有人只榨出它一成的能力？差距不在模型里，而在模型外面那套「设置」：怎么给它派活、它能读什么记忆、重复的活有没有写成说明书、以及你凭什么知道改动变好了。</p>
+  <div class="byline">
+    <span>作者 <b>Greg Isenberg</b>（@gregisenberg）</span>
+    <span>原发布于 <b>2026 年 12 月 3 日</b></span>
+    <span>原文语言 <b>英文</b> · 本篇为中文翻译</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/aiagent-cover.jpg" alt="文章封面图">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#s0"><span class="num">序</span>先选你的 Agent 住哪</a>
+    <a href="#s1"><span class="num">01</span>像带新人一样派活</a>
+    <a href="#s2"><span class="num">02</span>给它一套记忆</a>
+    <a href="#s3"><span class="num">03</span>写你自己的 skill</a>
+    <a href="#s4"><span class="num">04</span>用 eval 来测试</a>
+    <a href="#s5"><span class="num">05</span>打磨品味与主动性</a>
+    <a href="#s6"><span class="num">06</span>同时跑多个 Agent</a>
+    <a href="#s7"><span class="num">07</span>接上工具并排进日程</a>
+    <a href="#s8"><span class="num">捷</span>让 Agent 帮你搭好</a>
+    <a href="#s9"><span class="num">尾</span>写在离开之前</a>
+  </nav>
+
+  <article>
+
+    <p class="lead">这是一份使用 AI Agent、并把它们榨出更多价值的「事实标准」指南。如果你正在创业、想被招进好公司，或者想涨薪，这大概是当下最该学的一项技能。</p>
+
+    <p>如果你读到最后，你使用 AI 的水平大概会超过 99.9% 的人。</p>
+
+    <p>大多数人每天都在用 AI，却只拿到它能给的很小一部分。他们打开对话框，敲一个问题，得到一个还过得去的回答，然后继续干活。</p>
+
+    <p>真正拿到优势的人，用的是同一批模型，区别在于他们在模型外面搭了一整套东西：一套给它派活的方式、一份它能读的记忆、为重复性工作写下的说明书，以及一套判断这些改动到底有没有用的测试方法。</p>
+
+    <p>我觉得奇怪的是，这些东西几乎没人讲清楚。你到处都能听到「你该建一套记忆系统」「你该写自己的 skill」「你该跑 eval」——然后就没人告诉你怎么做！！</p>
+
+    <p>所以我写了这份「如果我从零开始，我会想要的那份指南」。它分七部分，每一部分都配了可以直接复制的提示词和文件。</p>
+
+    <figure>
+      <img src="images/aiagent-img1.jpg" alt="原文插图：以模型为中心的系统结构">
+      <figcaption>原文配图一：所有人都是从中间同一个模型开始的</figcaption>
+    </figure>
+
+    <p>所有人都是从中间同一个模型起步的。它下面那五个方框，就是本指南的前五部分；最后两部分讲的是如何把它「规模化地跑起来」。</p>
+
+    <h2 id="s0"><span class="rn">序 章</span>先决定你的 Agent 住在哪里</h2>
+
+    <p>Agent 工具分两类（本指南两类都适用）。</p>
+
+    <p>第一类跑在你自己的电脑上，住在一个文件文件夹里。Claude Code 和 Codex 就是这样工作的，你自己部署的开源方案（比如 Hermes Agent、OpenClaw）也一样。你能看到每一个文件，可以把它们全部放进 git，还可以让不同的模型指向同一个文件夹。本指南里大多数例子都是为这一类写的。</p>
+
+    <p>第二类跑在云端，你的笔记本合上了它还在工作。现在大家讨论最多的是 Grok Bot（也是我个人最喜欢的！！）。你给每个 bot 一个角色，它保有自己的记忆；bot 跑在一台云端电脑上；你还可以把好几个 bot 放进一个群聊，让它们互相交接工作。</p>
+
+    <p>如果你走 Grok Bot 这条路，本指南的各部分能干净地映射过去。我放进 AGENTS.md 的规则，就放在 bot 的描述里。记忆文件夹变成 bot 的记忆——值得知道的是：每个 bot 各自保有记忆，而 skill 是所有 bot 共享的。这意味着关于你和业务的事实，必须交给每一个需要它的 bot，或者放进一个所有 bot 都会读的共享文件。日程在那里叫 routine。第六部分里的并行设置，则变成一次群聊：一个 bot 负责分发工作，另一个 bot 的唯一职责是检查它。</p>
+
+    <p>我不建议在这个决定上花太久。挑那个你每天都会打开的就是了；如果你不是技术型的人，云端 bot 是更容易的起点。无论选哪个，我都建议你把记忆、skill 和 eval 都以纯文本文件保存一份，这样以后有更好的东西出现时，你随时能搬走。</p>
+
+    <h2 id="s1"><span class="rn">0 1</span>像给新员工派活那样派活</h2>
+
+    <p>好的提示词，本质上是一份好的工作简报。当有人只敲了一行字、拿到一个平庸的回答，他们通常怪模型——但模型手上就只有那一行字。</p>
+
+    <p>想想你会怎么把一个项目交给一个聪明人，在他入职第一天。你会告诉他你想要什么、为什么这件事重要、做完是什么样、以及要避开什么。Agent 需要的也是一样的东西，而且每次都按同样的方式写下来会很有帮助。</p>
+
+    <div class="code"><span class="label">简 报 模 板</span>目标：［我想要什么，以及为什么重要］
+背景：［这是给谁的、已经存在什么、先读哪些文件］
+做完的样子：［确切的产出、格式、长度］
+避免：［我以前见过的错误、我不想要的东西］
+自己检查：［给我看之前，怎么测试它］
+开始之前，就任何不清楚的地方问我最多五个问题。</div>
+
+    <p>最后那一行，比前面所有内容加起来都更有用。当 agent 在开工前提问，它是在你的思考还便宜的时候，把里面的漏洞找出来。</p>
+
+    <p>下面是把模板填好、用在真实任务上的样子。</p>
+
+    <div class="code"><span class="label">填 好 的 例 子</span>目标：写 11 月的投资人更新。有两位投资人这个月要决定过桥轮，所以它必须清楚且准确。
+背景：读 brain/projects/fundraise.md 和 updates/ 里最近三份更新。数字在 metrics/november.csv。
+做完的样子：一封 300 字以内的邮件。先数字，然后两个好消息、一个问题、一个请求。
+避免：关于增长的形容词。任何不在 CSV 里的数字。我上次否掉的「激动人心的一个月」这种开头。
+自己检查：每个数字都和 CSV 对得上。然后以一个持怀疑态度的投资人的身份读一遍，告诉我他们会挑什么。
+开始之前，就任何不清楚的地方问我最多五个问题。</div>
+
+    <p>对于任何大任务，我还会要求先给一份计划，在我批准之后才开工。而当你在乎风格时，给它一个你爱的例子和一个你受不了的例子，因为例子比形容词教得快得多。</p>
+
+    <p>如果你不确定一份简报够不够清楚，就想象把它交给一个没有任何背景的聪明实习生。如果他们光看这一页就能把活干了，agent 也能。</p>
+
+    <p>等这个模板用顺手之后，我会加几件事。</p>
+
+    <p>我会<strong>用说的、而不是打字</strong>来给简报。大多数人打字时写一行，说话时能讲两分钟——而那两分钟里正好装着 agent 缺的背景。简报出来可以是乱的，因为你可以让 agent 把你说的话整理进模板，再给你看一遍。</p>
+
+    <p>「避免」那一栏下面最该写的，是<strong>你已经试过、但没用的东西</strong>。这样能省掉 agent 把你上周否掉的同一个想法再端给你的功夫。</p>
+
+    <p>Agent 默认会顺着你，所以我会<strong>刻意要求它反驳</strong>。在它给出计划之后，问它：如果这个项目是它自己的，它会怎么做不同？你漏了什么？答案常常比计划本身更好。</p>
+
+    <p>当结果不达标时，很容易顺手把产出改一改就过去了。我会回头<strong>去改简报</strong>，然后重跑一遍。多花几分钟，而改好的简报到下次你要用的时候还在。</p>
+
+    <p>我还会把每一份简报都存进一个文件夹。那些你反复在用的，恰好就在告诉你该写哪些 skill——这个我们第三部分会聊。</p>
+
+    <h2 id="s2"><span class="rn">0 2</span>给它一套记忆</h2>
+
+    <p>没有记忆，每个会话都从零开始，你一天里会有相当一部分时间在重新解释自己。记忆系统听起来很复杂，其实就是一个纯文本文件文件夹，agent 在动手做任何事之前先读它。</p>
+
+    <p>你可以从几个文件开始。</p>
+
+    <div class="file"><span class="label">目 录 结 构</span>brain/
+  AGENTS.md：规则（先读这些文件、永不覆盖、永远加上日期）
+  me.md：我是谁、我怎么决策、我在乎什么
+  voice.md：我怎么写东西，附上我爱的例子和我恨的例子
+  facts.md：关于我和公司、agent 可以对外说的事实
+  decisions.md：我做了什么决定、什么时候、为什么
+  people/：我合作的每个人一页
+  projects/：每个项目一页（目标、状态、我们试过什么）</div>
+
+    <p>最重要的文件是 AGENTS.md，因为它告诉 agent 怎么使用其他一切。大多数 agent 工具会在每次会话开始时寻找这样一个文件。Claude Code 把它叫作 CLAUDE.md，很多其他工具用 AGENTS.md——所以先确认你那套认哪个名字。</p>
+
+    <div class="code"><span class="label">AGENTS.md 里 的 规 则</span>任何任务之前，先读 me.md、voice.md 和 facts.md。
+如果任务点名了某个人或某个项目，也读他们那一页。
+永远不要删除这个文件夹里的任何东西。新增事实时附上今天的日期。
+如果两个文件互相矛盾，告诉我，并问哪个是对的。
+如果你不确定某件事是否为真，问我，不要猜。</div>
+
+    <p>我会把这个文件夹放进 git，让每次改动都有历史；如果你喜欢用笔记的方式读它，可以用 Obsidian 打开。</p>
+
+    <p>最快填满它的方式是<strong>说话</strong>。花二十分钟，出声地回答关于你自己和你业务的问题，然后让 agent 把你说的话归类进正确的文件。</p>
+
+    <p>如果你不知道该从哪里开始，就让 agent 来主持这场对话。</p>
+
+    <div class="code"><span class="label">提 示 词</span>采访我，以便你填写 me.md、voice.md 和 facts.md。
+一次问一个问题，等我的回答。
+先问业务是做什么的、为谁做，然后问我怎么决策，最后问我绝不想别人怎么说我们。
+问到第 25 个问题就停下，把文件写出来。</div>
+
+    <p>你手边还有好几年的材料，本身就在描述你。我会让 agent 去读我发出去的邮件，让它据此写 voice.md，并引用真实的句子作为例子。通话记录、旧的提案、过去的帖子，用法完全一样。</p>
+
+    <p>之后，这个文件夹必须持续生长，否则会过期。所以我会在每项任务结尾都放同一个要求。</p>
+
+    <div class="code"><span class="label">每 次 收 尾 都 加 这 段</span>在你结束之前，更新 brain。
+关于我、这个项目或者这个人，你今天学到了什么、是下次会想知道的？把它加到正确的文件里，附上今天的日期。如果里面有什么已经不对了，修正它，并说明改了什么。</div>
+
+    <p>当你不再重复自己时，你就知道它开始工作了。如果你不得不把同一件事告诉 agent 两次，那说明文件夹里缺了点什么。</p>
+
+    <p>有两个习惯能让这个文件夹长期保持健康。第一个是<strong>每个文件控制在一页左右</strong>。agent 每项任务都会读这些文件，文件越长，里面某句话被漏掉的概率就越大。一旦超过一页，我会把它拆成两份。</p>
+
+    <p>第二个是<strong>每周清理一次</strong>，因为事实会过时，文件会开始互相打架。</p>
+
+    <div class="code"><span class="label">每 周 清 理</span>读 brain/ 里的每一个文件。列出看起来过时的、两个文件互相矛盾的、以及被写了两遍的内容。
+在你改动每一项之前，先问我。</div>
+
+    <p>我还会加一个 inbox.md，用来装白天冒出来的念头。想到什么就对着它说，到一天结束时，agent 把新增的行归类到正确的文件里。</p>
+
+    <p>记忆在<strong>单个会话内部</strong>也很重要。一个会话跑得越久，里面堆积的旧指令、走不通的路和工具输出就越多，回答就越差。大家把这叫「上下文腐化」。解法是：以远超你直觉的频率去开新会话——而这只有在「新会话能接上上次停下的地方」时才成立。</p>
+
+    <div class="code"><span class="label">会 话 交 接</span>我们会在一个新会话里继续这件事。写一份 handoff.md，包含：
+- 我们决定了什么，以及为什么
+- 什么已完成、什么还剩下
+- 关键文件有哪些
+- 我们试过但没成功的
+控制在一页以内。</div>
+
+    <p>我会<strong>一个任务一个会话</strong>，并且一旦 agent 开始重复自己、或忘了你先前告诉它的事，就开一个新会话。任务中途需要查资料时，我会让 agent 派一个子 agent 去读，然后带回一份简短报告。它读过的东西全部留在你的主会话之外，只有摘要回来。</p>
+
+    <h2 id="s3"><span class="rn">0 3</span>写你自己的 skill</h2>
+
+    <p>一个 skill，就是针对一项工作的、一页纸的指令，用大白话写。如果你能把一项任务讲给同事听，你就能写一个 skill。</p>
+
+    <p>但我不建议从空白页开始。更简单的做法是：先带着 agent 把这件事做一遍，纠正到结果对了，然后让它把学到的东西写下来。</p>
+
+    <div class="code"><span class="label">提 示 词</span>把我们刚才做的事变成一个 skill。包含：
+- 什么时候用它
+- 按顺序的步骤
+- 宣布完成之前要跑的检查
+- 你今天纠正过我的每一个错误
+控制在一页，保存为 skills/［名字］/SKILL.md。</div>
+
+    <p>以「每周团队更新」为例，大概会返回这样的东西。</p>
+
+    <div class="file"><span class="label">skills/weekly-update/SKILL.md</span>---
+name: weekly-update
+description: 写每周团队更新。当我说「这周的更新」或「周五的更新」时使用。
+---
+1. 读 projects/，找出本周发生变化的任何东西。
+2. 从 metrics/this-week.csv 取数字。永远不要估算数字，因为这封邮件会被人转发。
+3. 按这个顺序写：数字、好消息、问题、我需要什么。
+4. 控制在 250 字以内，并遵循 voice.md。
+
+在结束之前：
+- 每个数字都与 CSV 一致。
+- 没有句子以「很高兴分享」开头。
+
+要避免的错误：
+- 11 月 14 日：把一个只是口头谈成的交易列为已成交。只计已签约的交易。
+- 11 月 21 日：用了上周的 CSV。先检查文件名上的日期。</div>
+
+    <p>最顶上那句 description 值得最用心。Agent 完全靠这一行决定要不要用某个 skill，所以我会用你<strong>平时出声说出这项要求时的那些话</strong>来写它。</p>
+
+    <p>第一版一定会出错，这没关系。每次出错，你纠正它，那条纠正就成为文件里新的一行。跑五六次之后，它就会按你的方式做这件事了。</p>
+
+    <p>适合第一个写的 skill，是<strong>你最不喜欢的那个每周任务</strong>，因为效果你立刻就能感觉到。之后我会加上你每天都做的任务，以及只有你知道怎么做的任务。</p>
+
+    <p>让每个 skill 只负责一项工作会更好，因为一个既写每周更新、又开发票的 skill，往往两件事都做得很差。每个 skill 都写明「做完是什么样」也很有帮助，这样 agent 才知道什么时候该停。</p>
+
+    <p>一个 skill 也可以是一个文件夹，而那些额外的文件常常正是它好用的原因。三个你非常喜欢的产出示例，比再多一段规则更能教会 agent；模板或一小段脚本也可以放在里面。</p>
+
+    <p>我还会把<strong>原因</strong>写进步骤里。「永远不要估算数字」是 agent 能遵守的规则；「永远不要估算数字，因为这封邮件会被人转发」能让它在你没想到的情况下做出好的判断。</p>
+
+    <p>想知道一个 skill 是否算完成，就开一个没有先前对话的全新会话，把活派给它。如果仅凭这个 skill 它就能做对，那它就成熟了。如果你发现自己在对话里补背景，那这些背景就该写进文件里。</p>
+
+    <p>也值得去读别人公开的 skill。我不会照抄他们写的字句，因为他们的工作和你不同；但你能从他们怎么组织一个 skill 里学到很多。</p>
+
+    <h2 id="s4"><span class="rn">0 4</span>用 eval 来测试它</h2>
+
+    <p>这是最重要的一部分，也是人们最常跳过的一部分——因为这个词听起来很技术。</p>
+
+    <p>Eval 就是给 agent 的一场考试。你给它一项你早已知道「满分答案长什么样」的工作，然后给返回的结果打分。接着你改动设置里的一个地方，再跑一次测试，只有当分数上升时才保留这个改动。</p>
+
+    <p>我们大多数人跳过这一步，凭感觉判断 agent。跑一个提示词，答案看着还行，就继续往下走。这在你不改动任何东西时是可行的——直到你改了点什么，却说不清是变好了还是变差了。</p>
+
+    <p>你的第一个 eval 一个下午就能搭好，我会围绕<strong>单个 skill</strong> 来搭。</p>
+
+    <p>在写任何一条测试之前，先读你的 agent 一直在做什么。打开它最近三十次跑那项工作的记录，看整个会话，包括中间走过的步骤。对每一次，写下「通过」或「失败」，再加一句哪里出了问题。</p>
+
+    <p>这是最不体面的一步，而最擅长做 eval 的人会告诉你，它是最重要的一步。三十个会话之后，你会看到同样四五个失败反复出现，而正是这些失败告诉你，你的测试必须抓住什么。</p>
+
+    <p>先从你已经做过的工作里收集大约二十个真实案例，比如你回复过的邮件、你修过的 bug、表现好的帖子。对每一个，保存输入和「满分结果长什么样」。</p>
+
+    <p>每个案例可以是一个小文件夹。</p>
+
+    <div class="file"><span class="label">案 例 结 构</span>evals/weekly-update/cases/2026-10-17/
+  input.md：我当时要求了什么，外加它需要的文件
+  great.md：我最后实际发出去的那一版
+  notes.md：这一版为什么好</div>
+
+    <p>我会确保<strong>至少三分之一是难题</strong>，包括几个 agent 过去答错的。如果每个案例都很简单，那所有东西都通过，你什么也学不到。</p>
+
+    <p>接下来你需要一种给结果打分的方式。有些检查简单到脚本就能做，比如长度、必须出现的事实、或者代码有没有通过测试。其余的，你可以用<strong>第二个模型当评委</strong>。</p>
+
+    <div class="code"><span class="label">评 委 提 示 词</span>你正在给［工作类型］打分。
+这里是输入、输出，以及一个满分答案的示例。
+
+每个问题用 PASS 或 FAIL 回答，并给一句理由：
+1. 每一个事实和数字都正确吗？
+2. 它遵循 voice.md 了吗？
+3. 它避开了［我最常看到的失败］吗？
+4. 我会不加修改就直接发出去吗？
+
+严格一点。如果你不确定，就是 FAIL。</div>
+
+    <p>我会用「通过／不通过」，跳过 1 到 5 分那种量表。三分（满分五分）不能告诉你该修什么，而且两个评委对「三分是什么意思」很少能达成一致。三到六个「是／否」问题效果最好，而每一个都应该来自你读会话时看到的某个失败。一次运行的得分，就是通过检查项的百分比。</p>
+
+    <p>我会用<strong>和干活的那个不同的模型</strong>来当评委，因为模型对自己的产出往往手软。</p>
+
+    <p>在你信任评委之前，先拿它跟自己对一遍。手动给十个结果打分，把你的分数和评委的对比。你们俩不一致的地方，就去重写评分标准，直到大体吻合。</p>
+
+    <p>还有第二种打分方式，对写作和设计特别有效。你把旧产出和新产出一起交给评委，<strong>不告诉它哪个是哪个</strong>，然后问它哪个更好、为什么。在两个东西之间做选择，比给单个东西打分更容易——对模型如此，对人也是。</p>
+
+    <p>案例和评分器都就位之后，一段提示词就能跑完整个流程。</p>
+
+    <div class="code"><span class="label">跑 一 轮 eval</span>对 evals/［名字］/cases 里的每一个案例跑［名字］这个 skill。
+用 evals/［名字］/grader.md 给每个结果打分，换一个不同的模型。
+把分数表写到 evals/［名字］/results/［今天］.md。
+列出最差的三个案例，并解释每一个为什么失败。
+然后给出一个对 skill 的改动建议，用来修掉最多的失败。</div>
+
+    <p>从那里开始，日常流程就很简单了。你在 skill 里改一个地方，重跑一次，分数上升就保留这个改动。当 agent 在真实工作里犯了错，你就把这个例子加进案例库，让它下次能被抓住。等它跑顺了，你可以把它排进日程，每晚自动跑。</p>
+
+    <p>有几个细节能让这些数字更可信。Agent 不会两次给出同一个答案，所以我会<strong>每个案例跑三遍</strong>，然后看分差。一个 skill 这次通过、下次失败，说明它有个会被平均数掩盖的问题。</p>
+
+    <p>我会在每一个分数旁边写下<strong>成本和时间</strong>。一个只把分数抬高一点点、却把账单翻倍的改动，可能不值得保留。</p>
+
+    <p>我还会<strong>留出五个案例，在调优过程中永远不看</strong>。每隔几周跑一次它们，检查这个 skill 是整体变强了，还是只是更擅长你那二十个例子了。</p>
+
+    <p>同一套测试也很擅长告诉你<strong>该删掉什么</strong>。设置会随着时间堆积多余的步骤，比如多加的一道复审、或者几个月前有人塞进去的一份很长的规则文件。你把某一步打开跑一次 eval、关掉再跑一次，很快就能知道它是否配得上它的位置。</p>
+
+    <p>而当一个新模型出来时，你可以重跑这套测试，亲眼看看它对<strong>你的</strong>工作是不是更好。</p>
+
+    <p>一旦你信任这套测试，就可以把整个循环交给 agent。这一步会改变工作的手感，因为 skill 会在你不在场的情况下持续变好。这个模式在 Andrej Karpathy 用它让 agent 改进模型训练代码之后火了起来，而它对一个 skill 文件同样管用。</p>
+
+    <p>这套设置是刻意收窄的。Agent 只可以编辑一个文件，也就是那个 skill。它只有一个要提升的数字，也就是通过率。它一次只做一个改动，跑 eval，数字上升就保留，没上升就撤销。</p>
+
+    <figure>
+      <img src="images/aiagent-img2.jpg" alt="原文插图：自我改进循环">
+      <figcaption>原文配图二：agent 自己绕着这个循环跑，你不在场</figcaption>
+    </figure>
+
+    <p>Agent 不用你盯着就能绕着这个循环跑，而它唯一被允许改的东西就是那个 skill。</p>
+
+    <div class="code"><span class="label">自 我 改 进 循 环</span>你的任务是改进 skills/weekly-update/SKILL.md。
+那是你唯一可以编辑的文件。永远不要动 cases 或 grader。
+
+把下面这件事最多重复 20 次：
+1. 跑 eval，记录通过率。
+2. 读失败项，挑出最常见的那个。
+3. 对 skill 做一个小的改动，理论上能修掉它。
+4. 再跑一次 eval。通过率上升就提交这个改动；没上升就撤销。
+5. 往 evals/weekly-update/log.md 加一行，说明你试了什么、结果如何。
+
+如果通过率达到 95% 就提前停止。然后把留出的那五个案例跑一遍，报告结果。</div>
+
+    <p>我会在下班前把它启动，第二天早上读日志。那段提示词里有两条规则在保证它的诚实。第一，如果 agent 能改案例或评分器，它可能会在「该让 skill 变好」的时候选择「让测试变简单」，所以那两样锁死。第二，最后那五个留出的案例，能告诉你这个 skill 是真的变强了，还是只学会了你的例子。</p>
+
+    <h2 id="s5"><span class="rn">0 5</span>打磨你的品味和你的主动性</h2>
+
+    <p>当每个人都用得上同一批模型时，大量产出开始长得一个样。仍然把人区分开的，是你能否分辨出色和平庸，以及你选择去解决哪些问题。</p>
+
+    <p>品味更容易打磨，因为你可以把它写下来。</p>
+
+    <div class="file"><span class="label">taste.md</span>我喜欢的作品：五个例子，每个一句话说明为什么
+我讨厌的作品：五个例子，每个一句话说明为什么
+永远要：［我希望一切里都有的东西］
+永远不要：［我每次都会删掉的东西］
+标准线：我敢署上自己的名字、并发给我尊敬的人的，才算过线</div>
+
+    <p>这个文件是靠<strong>拒绝</strong>变好的。每次你否掉一个东西，写一句话说明为什么，加进文件。一个月之后，它就装着几十条你真实的意见，而你的 agent 在开工前会把它们全部读完。</p>
+
+    <p>从零描述自己的品味很难，所以我让<strong>比较</strong>来干活。让 agent 把同一个东西给你五个版本，你挑出会发出去的那个，再用一句话说其他几个为什么输了。那些句子就进文件。</p>
+
+    <p>我还会留一个文件夹，装别人做的、你希望是自己做的东西。一张截图加一句「好在哪里」就够，agent 开工前可以把整个文件夹读一遍。</p>
+
+    <p>等文件积累了一些历史，你可以问 agent 它看到了什么。</p>
+
+    <div class="code"><span class="label">提 示 词</span>读 taste.md，以及我最近批准或否掉的 20 个东西。
+告诉我，我的规则看起来是什么，包括那些我还没写下来的。
+每一条都给我看证据。</div>
+
+    <p>你通常会发现自己有一两条规则，是你之前不知道自己有的。</p>
+
+    <p>我还会把这个文件交给一个<strong>审稿 agent</strong>，这样守住标准的就不只是你一个人。</p>
+
+    <div class="code"><span class="label">审 稿 agent</span>你是我的编辑。先读 taste.md。
+对照它审这份工作，给我一个结论：可以发、要修、还是重来。
+每一处没达标的地方，引用那一行，并指出它违反了哪条规则。
+不要重写任何东西。只告诉我哪里不对。</div>
+
+    <p>主动性更难写进文件，但可以练。我会先养成一个习惯：<strong>维护一份「所有让你烦的事」清单</strong>。每当有事情慢、手动、或者坏掉，就加一行。然后每周挑出最耗你时间的那一件，让 agent 在那个下午做出一个修复。</p>
+
+    <p>这份清单比听起来重要。很多人拥有很好的工具，却想不出该拿它们指向什么；而一个写下了四十件真实烦心事的人，不会有这个问题。</p>
+
+    <p>另一个习惯是<strong>不接受第一个「不行」</strong>。当一个 agent 告诉你某件事做不到，在你接受这个答案之前，让它先给你另外三条能达成目标的路径。</p>
+
+    <p>还有一件事在这里有帮助：<strong>提前决定哪些事 agent 可以不问就做</strong>。我会在 AGENTS.md 里留一份短清单，写明它可以独自决定的事（比如任何容易撤销的），以及永远要来找我的事（比如任何花钱的、或者会发给客户的）。一个没有清单的 agent 倾向于什么都来问你，而那比模型本身更拖慢你。</p>
+
+    <h2 id="s6"><span class="rn">0 6</span>同时跑不止一个 Agent</h2>
+
+    <p>到这一步，你的设置已经了解你的业务、按你的方式干活、并且能让你看到它在进步。自然的下一步就是同时跑不止一个 agent。</p>
+
+    <p>作为第一次尝试，我会为三项互不依赖的任务写三份简报。每个 agent 有自己的工作空间——如果是代码，就是一个独立的 git worktree；其他东西就是独立的文件夹。一个跑在<strong>另一家实验室模型</strong>上的审稿 agent，在你看到之前，先拿你的品味文件和 eval 检查每一个结果。你要做的，就是读摘要，决定批准、打回还是取消。</p>
+
+    <figure>
+      <img src="images/aiagent-img3.jpg" alt="原文插图：多 agent 并行结构">
+      <figcaption>原文配图三：管理者分发工作，另一个模型来检查，到你手上的只有一份摘要</figcaption>
+    </figure>
+
+    <p>管理者把活发出去，另一个模型来检查，最后到你手上的只有一份摘要。</p>
+
+    <p>如果你没用过 worktree：每一个都是项目在独立分支上的一个副本，所以三个 agent 可以同时编辑，互不碰到对方的文件。</p>
+
+    <div class="code"><span class="label">命 令 行</span>git worktree add ../myapp-pricing-page -b pricing-page
+git worktree add ../myapp-onboarding -b onboarding
+git worktree add ../myapp-bug-412 -b bug-412</div>
+
+    <p>最适合并行的任务，是那些<strong>终点线清楚、背后有 eval</strong> 的。那些模糊的、需要判断的任务，我会留给你此刻正坐着的这个会话。</p>
+
+    <p>你可以让一个 agent 负责管理其他 agent。</p>
+
+    <div class="code"><span class="label">管 理 者 提 示 词</span>读 brain/AGENTS.md 和 briefs/today/ 里的三份简报。
+每份简报启动一个 agent，各自在自己的 worktree 里。
+当一个 agent 完成时，跑对应的 eval 和品味审查。
+给我一份摘要：什么交付了、什么失败了、什么需要我决定。
+在三个都完成或卡住之前，什么都不要问我。</div>
+
+    <p>我会从两三个 agent 开始。等它们跑起来之后，真正短缺的是<strong>你自己审产出</strong>的时间——而你只有一次加一个，才能找到自己的上限。</p>
+
+    <p><strong>批量审阅</strong>帮助很大。如果每当一个 agent 完成你就去看一次，你永远没有机会思考；所以我会让每个 agent 把进度写进日志文件，然后一天看两次全部内容。</p>
+
+    <p>维护一个<strong>已写好简报的待办文件夹</strong>也有帮助。Agent 会在奇怪的时间完成，有了待办，管理者就能不等你，直接发下一件工作。填它的好时机是每天下班前，用语音，趁着工作还在你脑子里。</p>
+
+    <p>你也不需要让每个任务都用你最好的模型。我会把最强的那个用在规划和审阅上，中间大量的活用一个更快、更便宜的。</p>
+
+    <p>迟早你会在午饭前就撞到用量上限，然后开始想是不是该多付点钱。我会问的问题是：你的 agent 是在等额度，还是在等你？如果它们是在等你，那多买一个订阅什么也改变不了——更好的简报才行。</p>
+
+    <p>如果它们确实是在等额度，我会先加一个<strong>另一家实验室</strong>的套餐，这样你的审稿模型和干活的模型就不一样。之后我再给工作量最大的那一个加席位。顶配套餐每个每月要几百美元，所以叠十几个是一笔真实的账单，而只有当你有那么多「已经写清楚、随时可以发出去」的工作时，它才划算。</p>
+
+    <p>无论你最后为什么付费，我都会把记忆、skill 和 eval 以纯文本文件放在你自己的文件夹里。最好的模型一直在变，而纯文本文件让你能把无论当下最好的那个模型，指向你已经建好的一切。</p>
+
+    <h2 id="s7"><span class="rn">0 7</span>接上你的工具，并把它排进日程</h2>
+
+    <p>到这一步为止，agent 只在你要求时才工作，也只知道自己文件夹里的东西。最后一步，是让它能够触及你工作真正所在的地方，并且能自己启动。</p>
+
+    <p>我会<strong>一次只接一个工具</strong>，从邮件和日历的只读权限开始。大多数 agent 工具都有对应的插件或连接器清单，其中很多用一个叫 MCP 的标准，所以你很少需要自己造东西。每接上一个之后，给 agent 一个小测试任务，确认结果之后再接下一个。</p>
+
+    <p>然后挑<strong>一项应该在没有你的情况下发生的工作</strong>。早间简报是个好的第一个。</p>
+
+    <div class="code"><span class="label">早 间 简 报</span>每个工作日 7:30，读我的收件箱和日历。
+给我发一份简报，包含：
+- 需要我回复的三封邮件，每封附一份草稿
+- 今天的会议，每个附一句准备
+- 昨天遗留、还开着的事项
+只要草稿。什么都不要发出去。</div>
+
+    <p>有效的模式是：手工做一次任务，把它存成一个 skill，然后把这个 skill 排进日程。Grok Bot 把这些叫作 routine。它还能看你在浏览器里做一次任务，然后根据看到的草拟出 skill——如果你不喜欢写指令，这是个不错的捷径。</p>
+
+    <p>我会设的第二个 routine 是<strong>每晚复盘</strong>，正是它让整套设置随着时间不断变好。每天结束时，一个 agent 读当天的会话，找出你纠正过的地方、你问过两次的东西、以及你手工做过、本可以是 skill 的工作。然后它提出对记忆和 skill 的改动建议。</p>
+
+    <div class="code"><span class="label">每 晚 复 盘</span>每晚 11 点，读今天的会话。
+列出我做的每一次纠正、我不得不问两次的任何事、以及我做过不止一次的任何工作。
+对每一项，提出一个对某个记忆文件或某个 skill 的确切改动。
+把建议放进 brain/proposed/［日期］.md。不要改动真正的文件。我早上会批准它们。</div>
+
+    <p>有些人把这叫「做梦」。早上读这些建议只要几分钟，而它意味着你不必再自己记着去更新一切。</p>
+
+    <figure>
+      <img src="images/aiagent-img4.jpg" alt="原文插图：每日反馈循环">
+      <figcaption>原文配图四：这个循环每天跑一次，你的部分就是几分钟的批准或拒绝</figcaption>
+    </figure>
+
+    <p>这个循环每天跑一次，而你在其中的角色，就是花几分钟批准或拒绝它提出的东西。</p>
+
+    <p>当 agent 能自己行动之后，有两条规则更重要。<strong>密码和卡号</strong>放进工具的保险库或你的密码管理器，永远不要放进对话里。以及任何<strong>不可撤销</strong>的事，比如发送、付款、删除，都要在 agent 的指令里加一条「先问我」。</p>
+
+    <p>我会让每一个新 routine 在头两周都处于<strong>草稿模式</strong>：agent 把活准备好，由你按下发送。等你连续十次都同意它的草稿，就可以让那一个不用你盯着自己跑了。</p>
+
+    <h2 id="s8"><span class="rn">捷 径</span>让你的 Agent 帮你把这套搭起来</h2>
+
+    <p>以上所有东西你都可以手工搭出来，而且亲手搭你会理解得更好。但最快的开始方式，是让 agent 和你一起做这套设置。把下面这段贴进你选的任何工具里。</p>
+
+    <div class="code"><span class="label">一 键 搭 建 提 示 词</span>我想为我的 agent 搭一套可用的系统。和我一步一步做，每一步都要等我回答之后再继续。
+
+1. 创建一个叫 brain/ 的文件夹，包含 AGENTS.md、me.md、voice.md、facts.md、decisions.md、taste.md 和 inbox.md，以及 people/、projects/、skills/、evals/、briefs/ 这几个文件夹。
+2. 写 AGENTS.md，规则是：任何任务前先读 me.md、voice.md、facts.md。永远不删除任何东西。每条新事实都标日期。做任何不可撤销的事之前先问我。
+3. 采访我，来填写 me.md、voice.md 和 facts.md。一次问一个问题，最多 25 个。
+4. 问我最不喜欢哪个每周任务。和我一起做一次，然后把它存成 skills/ 里的一个 skill。
+5. 让我提供那项任务的十个过往例子。在 evals/ 里为它建一个 eval，每个案例一个文件夹，评分器由「通过／不通过」的问题组成。
+6. 跑一次 eval，把通过率给我看。
+7. 问我五件我爱的东西和五件我受不了的东西，用我的回答写 taste.md。
+8. 如果这个工具能安排定时任务，就设一个只出草稿的早间简报，和一个把建议写到 brain/proposed/ 的每晚复盘。
+
+每一步之后，告诉我你做了什么、放在哪里。如果某一步在这个工具里做不到，说出来，并告诉我怎么手工做。</div>
+
+    <p>把整份指南先贴在那段提示词前面会更好，这样 agent 知道每一步背后的道理，当你想问「为什么」时它能解释。</p>
+
+    <h2 id="s9"><span class="rn">尾 声</span>写在离开之前</h2>
+
+    <p>如果你一口气读完了上面的全部内容，它大概让人觉得很多（我懂你）。实际上，它只是几个文本文件加几个习惯，而且你不必按顺序、也不必一次全部搭起来。</p>
+
+    <p>让我触动的是：这份指南的每一部分，都是<strong>同一个动作</strong>。你把原本只存在于你脑子里的东西——你想要什么、你知道什么、你怎么做一件事、什么算好——拿出来，写下来，放在一个 agent 能读到的地方。</p>
+
+    <p>而且它会越做越容易。第一个 skill 要花不少时间，第十个就很快了，因为到那时，记忆文件夹和品味文件已经替你做完了一大半解释工作。</p>
+
+    <p>还有，<strong>文件比工具活得久</strong>。几个月后会有更好的模型，大概也会有更好的应用来跑它，而你写下的所有东西在那里同样能用。</p>
+
+    <p>我在开头说，大多数人每天都在用 AI，却只拿到它能力的一小部分。我认为这道鸿沟之所以存在，主要是因为在「聊天窗口」和「一套能跑的系统」之间的路，一直被留给每个人自己去摸索。拿到优势的人和其他人用的是同一批模型——而现在，你知道他们在模型外面搭了什么。</p>
+
+    <p>如果你只从这份指南里做一件事，那就<strong>今天把记忆文件夹建起来</strong>，因为一旦它存在，其他一切都会变得更容易。</p>
+
+    <p>我为你加油。</p>
+
+    <div class="sig">
+      <b>Greg Isenberg</b>
+      播客主理人 <a href="https://x.com/startupideaspod">@startupideaspod</a><br>
+      写作 <a href="https://gregisenberg.com">gregisenberg.com</a><br>
+      与我们合作：LateCheckout.Agency（构建 AI 原生产品、组织、工作流和软件）、Ideabrowser.com（免费获取创业点子）、BoringMarketing.com（前派驻场营销）
+    </div>
+
+    <div class="endnote">
+      原文为 X 平台长文（Article），发布于 2026-12-03。<strong>提示</strong>：文中提到的具体产品或服务（Claude Code、Codex、Grok Bot、Hermes Agent、OpenClaw、Eden 等）和链接均为原作者所举的例子，中文翻译仅作还原，不代表推荐或背书。
+    </div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Greg Isenberg, "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)"，
+    原帖 <a href="https://x.com/gregisenberg/status/2128546860163879229">x.com/gregisenberg/status/2128546860163879229</a>，发布于 2026-12-03。
+    本页为中文翻译，仅供个人阅读，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
