@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如果你兴趣很多，别把接下来两三年浪费掉 · Dan Koe</title>
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --ink-2:#3d3d3d;
+    --muted:#8a8378;
+    --paper:#faf7f2;
+    --card:#ffffff;
+    --line:#e7e0d5;
+    --accent:#b4552d;
+    --accent-soft:#fdf2ec;
+    --quote-bg:#f3efe7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    font-size:17px;
+  }
+  .hero{
+    position:relative;
+    max-width:1180px;
+    margin:0 auto;
+    padding:72px 32px 40px;
+  }
+  .kicker{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:.22em;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:999px;
+    padding:5px 16px;
+    margin-bottom:28px;
+  }
+  h1{
+    font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(30px,4.6vw,54px);
+    line-height:1.28;
+    letter-spacing:-.01em;
+    font-weight:700;
+    max-width:920px;
+  }
+  .sub{
+    margin-top:22px;
+    font-size:17.5px;
+    color:var(--ink-2);
+    max-width:760px;
+    line-height:1.85;
+  }
+  .byline{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-size:14px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    max-width:920px;
+  }
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{
+    max-width:1180px;
+    margin:36px auto 0;
+    padding:0 32px;
+  }
+  .cover img{
+    width:100%;
+    border-radius:14px;
+    display:block;
+    box-shadow:0 18px 50px -24px rgba(60,40,20,.45);
+  }
+  .layout{
+    max-width:1180px;
+    margin:0 auto;
+    padding:56px 32px 40px;
+    display:grid;
+    grid-template-columns:236px minmax(0,760px);
+    gap:64px;
+    align-items:start;
+  }
+  nav.toc{
+    position:sticky;
+    top:28px;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+  nav.toc .toc-title{
+    font-size:11.5px;
+    letter-spacing:.2em;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  nav.toc a{
+    display:block;
+    color:var(--ink-2);
+    text-decoration:none;
+    padding:7px 0 7px 14px;
+    border-left:2px solid var(--line);
+    transition:.18s;
+  }
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:12px;margin-right:6px}
+  article{min-width:0}
+  article p{margin:0 0 22px}
+  article p.lead{
+    font-size:19px;
+    color:var(--ink-2);
+  }
+  h2{
+    font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(22px,2.6vw,30px);
+    line-height:1.4;
+    margin:62px 0 24px;
+    padding-top:30px;
+    border-top:1px solid var(--line);
+    font-weight:700;
+  }
+  h2 .rn{
+    display:block;
+    font-family:Georgia,serif;
+    font-size:13px;
+    letter-spacing:.3em;
+    color:var(--accent);
+    margin-bottom:8px;
+    font-weight:400;
+  }
+  h3{
+    font-size:18.5px;
+    margin:38px 0 14px;
+    font-weight:700;
+  }
+  strong{font-weight:700;color:#111}
+  em{font-style:normal;border-bottom:1px dashed var(--accent);padding-bottom:1px}
+  blockquote{
+    margin:30px 0;
+    padding:22px 26px;
+    background:var(--quote-bg);
+    border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    color:var(--ink-2);
+    font-size:16.5px;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-size:13.5px;
+    color:var(--muted);
+    font-style:normal;
+  }
+  blockquote .quote-cn{display:block}
+  blockquote .quote-en{
+    display:block;
+    margin-top:10px;
+    font-size:13.5px;
+    color:var(--muted);
+    font-family:Georgia,serif;
+    line-height:1.7;
+  }
+  ul.plain{margin:0 0 22px;padding:0;list-style:none}
+  ul.plain li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:10px;
+  }
+  ul.plain li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:.85em;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--accent);
+    opacity:.65;
+  }
+  .fig{margin:34px 0}
+  .fig img{
+    width:100%;
+    border-radius:12px;
+    display:block;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .fig figcaption{
+    margin-top:12px;
+    font-size:13.5px;
+    color:var(--muted);
+    text-align:center;
+  }
+  .callout{
+    margin:34px 0;
+    padding:24px 26px;
+    background:var(--accent-soft);
+    border-radius:12px;
+    border:1px solid #f0d9cc;
+  }
+  .callout .ct{
+    font-size:12.5px;
+    letter-spacing:.18em;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .callout p:last-child{margin-bottom:0}
+  .promptbox{
+    margin:24px 0 30px;
+    background:#2a2724;
+    color:#e8e2d8;
+    border-radius:12px;
+    padding:22px 24px;
+    font-size:15px;
+    line-height:1.85;
+  }
+  .promptbox .pt{
+    font-size:11.5px;
+    letter-spacing:.2em;
+    color:#c9a88f;
+    margin-bottom:12px;
+  }
+  .promptbox code{
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    font-size:14px;
+    color:#f3ede3;
+  }
+  .divider{
+    text-align:center;
+    color:var(--muted);
+    letter-spacing:.5em;
+    margin:46px 0;
+    font-size:12px;
+  }
+  .endnote{
+    margin-top:50px;
+    padding:26px 28px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    color:var(--ink-2);
+    font-size:15.5px;
+  }
+  .endnote a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e0bda9}
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:20px 32px 70px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+  }
+  footer .src{
+    border-top:1px solid var(--line);
+    padding-top:20px;
+    max-width:920px;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:36px}
+    nav.toc{display:none}
+    .hero{padding:48px 22px 30px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · DAN KOE</span>
+  <h1>如果你兴趣很多，别把接下来两三年浪费掉</h1>
+  <p class="sub">社会让你以为「兴趣太多」是一种缺陷。但专业化才是工业时代的遗物——你真正的护城河，是只有你能看见的那个观点。</p>
+  <div class="byline">
+    <span>作者 <b>Dan Koe</b>（@thedankoe）</span>
+    <span>原发布于 <b>2026 年 1 月 10 日</b></span>
+    <span>原文语言 <b>英文</b> · 本篇为中文翻译</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/cover.jpg" alt="文章封面图">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#s0"><span class="num">序</span>被教错的顺序</a>
+    <a href="#s1"><span class="num">Ⅰ</span>个人成功的三个要素</a>
+    <a href="#s2"><span class="num">Ⅱ</span>第二次文艺复兴</a>
+    <a href="#s3"><span class="num">Ⅲ</span>把兴趣变成生活方式</a>
+    <a href="#s4"><span class="num">Ⅳ</span>把自己变成一门生意</a>
+    <a href="#s5"><span class="num">Ⅴ</span>品牌是一个环境</a>
+    <a href="#s6"><span class="num">Ⅵ</span>内容是新颖的视角</a>
+    <a href="#s7"><span class="num">Ⅶ</span>系统就是新产品</a>
+  </nav>
+
+  <article>
+
+    <p class="lead">社会让你以为，兴趣太多是一种弱点。</p>
+
+    <p>去上学。</p>
+    <p>拿个学位。</p>
+    <p>找份工作。</p>
+    <p>到了某个年纪退休。</p>
+
+    <p id="s0">但这个顺序里错的东西实在太多了。</p>
+
+    <p>我们已经不再生活在工业时代。只精通一项技能，几乎等于慢性自杀。我想大家多少都已经意识到：机械式的生活、被隔离在单一领域里的学习，对一个人的心智与灵魂有多危险。人们能感觉到，我们正在经历一场<em>第二次文艺复兴</em>。在今天这个世界里，你的好奇心和学习的热情就是你的优势——但还缺了一样东西。</p>
+
+    <p>有很长一段时间，我一直在学、学、学。我困在「教程地狱」里。有人会把这种状态叫作「闪亮物体综合征」，用来指出你缺乏专注。我从「觉得自己很聪明」里获得多巴胺，但我的生活并没有因此改变多少。老实说，我感觉自己只是在掉队。大学里我试过太多不同的方向。我梦想做自己的事……靠某种有创造性的东西赚到收入……但在「学习」了五年之后，我面对的现实是：我得找到能找到的最好的工作，只为了活下去。</p>
+
+    <p>缺的那一块拼图，是一个<em>容器</em>。</p>
+
+    <p>一个能让我把所有的兴趣都导入其中、汇成一件我能从中赚到体面收入的、有意义的工作的容器。</p>
+
+    <p>如果你曾经因为「选不出一样东西」而愧疚；如果有人告诉过你「要垂直深耕」，而你的大脑想的是扩张；如果你曾怀疑，是否存在一条路，不会通向你在别人眼里看到的那种痛苦——那么现在正是活着的最好时代。</p>
+
+    <p>下面是我能想出的 7 个最有说服力的观点。我们会先理解：为什么在今天的世界上，兴趣多元是一种超能力；然后我会给你可执行的步骤，把它变成你一生的事业。我们要聊的<em>东西很多</em>，希望你愿意陪我走完。</p>
+
+    <h2 id="s1"><span class="rn">Ⅰ</span>个人成功的三个要素，以及专家的消亡</h2>
+
+    <blockquote>
+      <span class="quote-cn">一生只从事几道简单工序的人……通常会变得尽可能地愚蠢和无知。</span>
+      <span class="quote-en">The man whose whole life is spent in performing a few simple operations... generally becomes as stupid and ignorant as it is possible for a human creature to become.</span>
+      <cite>—— 亚当·斯密</cite>
+    </blockquote>
+
+    <p>斯密先生，这话说得挺妙——因为正是你创造了这批人，而我们至今还在收拾后果。</p>
+
+    <p>工业化时期，专业化接管了一切。以制针厂为例：一个工人做完全部工序，一天能做 20 根针；而让每个工人只做一道工序，一天能做 48,000 根。</p>
+
+    <p>于是我们围绕这个模型建起了整个世界。</p>
+
+    <p>人变成了朝九晚五的流水线，因为说白了，政府服务的不是国家利益，而是它自己的利益；企业服务的不是员工的利益，而是它自己的利益。</p>
+
+    <p>学校就是为这个利益设计的。它唯一的目的，是生产准时的、听话的工厂工人。</p>
+
+    <p>但这根本不是人该过的生活。</p>
+
+    <p>如果你想要的「专业知识」，是让你永远无法独立运营一件事——尤其是运营自己的事——那就继续依赖学校给你教育、依赖工作给你工资吧。继续被骗进那个承诺里：专业化让一个人有价值——哪怕事实已经很清楚，这个系统并不需要「你」来执行那项任务。</p>
+
+    <p>区别就在这里。</p>
+
+    <p>如果纯粹的专业化让人变得愚蠢和依赖，那么什么让人变得聪明而自主？</p>
+
+    <p><strong>三个要素：自我教育、自我利益、自给自足。</strong></p>
+
+    <p>自我教育很直白：如果你想得到和传统教育不同的结果，就必须自己主导学习方向。</p>
+
+    <p>「自我利益」这个词会让人警惕。它听起来自私、短视，很多人想都不想就把它当成坏事——但它其实只是「关心自己的利益」而已。因为唯一的另一个选项，是去服务那些构成现有社会的组织的利益，这一点我们已经聊过了。换句话说：跟着你的兴趣走，因为你的兴趣完全可能以一种无私的方式造福他人——取决于你的认知与道德发展水平。哦对了，沉迷短期快感（廉价多巴胺）通常不是你的利益，而是那些靠你心不在焉获利的企业的利益。</p>
+
+    <blockquote>
+      <span class="quote-cn">在安·兰德看来，真正自私的人，是一个自尊、自立的人：他既不牺牲他人来成全自己，也不牺牲自己来成全他人。这同时拒绝了掠夺者和受气包两种角色。</span>
+      <cite>——《The Fountainhead》相关评论</cite>
+    </blockquote>
+
+    <p>自给自足，是拒绝把自己的判断、学习和主主动权外包出去。如果自我教育是引擎、自我利益是罗盘，那么自给自足就是地基——它防止你的人生方向被另一股力量劫持。三者协同，但并不完全依赖彼此。</p>
+
+    <p>通才，就是从这三者的组合中自然生长出来的。</p>
+
+    <p><strong>自我利益</strong>驱动<strong>自我教育</strong>。你学习，是因为它真正服务于你的成长，而不是因为有人布置了作业。</p>
+
+    <p><strong>自我教育</strong>支撑<strong>自给自足</strong>。你只可能对你真正理解的领域拥有主权。</p>
+
+    <p><strong>自给自足</strong>又反过来让<strong>自我利益</strong>更清晰。当你不再依赖别人的解释时，你才能真正看清什么对自己有益。大多数人追求多重兴趣，是为了逃离自己的工作；而当你的兴趣变成你的工作、你一生的事业时，其中大部分兴趣会自然被过滤掉。</p>
+
+    <p>再看看我们真正欣赏的每一位 CEO、创始人或创作者——他们都是通才。</p>
+
+    <p>他们懂营销，懂到足以指挥营销；懂产品，懂到足以构建产品；懂人，懂到足以领导他人。但他们也必须能掌舵，必须在环境变化时学习和适应。</p>
+
+    <p>更重要的是，他们明白：跨领域的思想会彼此补充，形成一种独一无二的世界观，让他们能从虚空中捕捉新的想法，并把它转化为市场价值。</p>
+
+    <p>看看今天的世界——如果你理解当下摆在「个体」面前的机会（不只是领导者），你会发现，作为一个天生的「多才多艺者」，你拥有的选项极其宽广。这应该让你感到巨大的兴奋。</p>
+
+    <h2 id="s2"><span class="rn">Ⅱ</span>你正在经历第二次文艺复兴，请利用它</h2>
+
+    <blockquote>
+      <span class="quote-cn">研究艺术中的科学，研究科学中的艺术。发展你的感官——尤其要学会如何去看。要意识到，万物皆相连。</span>
+      <span class="quote-en">Study the science of art. Study the art of science. Develop your senses—especially learn how to see. Realize that everything connects to everything else.</span>
+      <cite>—— 列奥纳多·达·芬奇</cite>
+    </blockquote>
+
+    <p>在我看来，最终的护城河——最后一个值得为之付费的竞争优势——是<strong>一个观点</strong>。</p>
+
+    <p>一个只有你能看见的视角，因为你独一无二的人生经历造就了它。这或许正是别人唯一无法复制的东西。</p>
+
+    <p>既然一直如此，为什么不现在就开始把它放在第一位？尤其当自动化已经站在门口的时候。</p>
+
+    <p>但你怎么把它放在第一位？怎么发展它？</p>
+
+    <p>靠追求多重兴趣，并用它们去构建某些东西。</p>
+
+    <p>你看，你追求过的每一项兴趣都会留下残留物。每一项兴趣都增加了可以建立的连接数量。每一项兴趣都在扩展并提升你建模、解读现实的复杂度。你对现实的模型越复杂，你能解决的问题就越多，能看见的机会就越多，能创造的价值就越大。<em>专业化会彻底中止这个过程，而你的「闪亮物体综合征」一直在试图告诉你这件事。</em></p>
+
+    <p>从出生到现在，你一直在培养一种别人无法拥有的观察方式。一种 AI 只有在你告诉它该怎么想的时候才能想到的方式。</p>
+
+    <p>一个学过心理学和设计的人，看用户行为的方式不同于纯粹的设计师。一个学过销售和哲学的人，成交的方式不同于纯粹的销售。一个懂健身又懂商业的人，能建立商学院毕业生无法理解的健康公司。</p>
+
+    <p>你的优势更多在于<strong>交叉点</strong>，而非专业度。</p>
+
+    <p>这正是我们在文艺复兴中看到的模式，而它正以更强大的力量重现。</p>
+
+    <p>想想是什么让文艺复兴成为可能……</p>
+
+    <p>印刷术出现之前，知识是稀缺的。</p>
+
+    <p>书籍靠手抄。一本文本可能要花抄写员几个月才能复制出来。图书馆稀有，识字的人更稀有。如果你想学本行以外的东西，要么你能接触到修道院，要么就学不到。</p>
+
+    <p>然后古腾堡改变了一切。</p>
+
+    <p>50 年内，2000 万本书涌入欧洲。曾经需要几代人才能传播的想法，如今几个月就传开。识字率爆炸式增长，知识的成本崩塌。</p>
+
+    <p>史上第一次，一个人可以在有生之年现实地追求<em>多个</em>领域上的精通。</p>
+
+    <p>文艺复兴就是结果。</p>
+
+    <p>达·芬奇没有只挑一样东西。他画画、雕塑、做工程、研究解剖、设计战争机器、绘制人体地图。米开朗基罗是画家、雕塑家、建筑师，也是诗人。</p>
+
+    <p>独特的心灵终于可以自由地按它们本该运行的方式运作。</p>
+
+    <p>它们本该跨越学科、综合连接、让好奇心自由牵引——只是我们大多数人从未意识到这一点。</p>
+
+    <p>印刷机是催化剂，让一种新的人诞生：一个能学任何东西、结合一切、创造出任何专家都造不出来之物的人。</p>
+
+    <div class="divider">· · ·</div>
+
+    <div class="callout">
+      <div class="ct">顺 带 一 提</div>
+      <p>如果你喜欢这些信，我每周会发 1–2 封。<a href="https://letters.thedankoe.com/" style="color:var(--accent)">在这里订阅</a>，这样它们发出时你会收到通知（因为算法大概不会把它们推给你）。</p>
+    </div>
+
+    <h2 id="s3"><span class="rn">Ⅲ</span>如何把多重兴趣变成一种有利可图的生活方式</h2>
+
+    <p>到这里，我们已经知道几件事：</p>
+    <ul class="plain">
+      <li>你有很多兴趣，但感觉不能永远只是学习下去；</li>
+      <li>你热爱以兴趣驱动的自我教育，却只能在职业之外<em>挤</em>时间来做；</li>
+      <li>你明白必须变得自给自足，但觉得目前自己还没有值得别人付费的价值；</li>
+      <li>你需要能<em>快速</em>适应，因为我们并不知道未来的工作长什么样。</li>
+    </ul>
+
+    <p>那么问题就变成：我们怎么把这一切组合成一种<em>生活方式</em>？</p>
+
+    <p>怎么把学习和赚钱结合成一件你能当作工作来做的事？</p>
+
+    <p>我尽量讲得有逻辑一点。</p>
+
+    <p>要靠兴趣赚钱，你需要让别人也对你的兴趣产生兴趣。这部分不难。如果你能对某件事产生兴趣，别人也能——你只需要学会<em>说服</em>。</p>
+
+    <p>其次，你需要一条让他们付钱给你的路径。在这个语境下，通常意味着你得卖一个产品，因为大概不会有一份工作允许你表达自己的兴趣，而投资股票或房地产（到任何有效程度）需要相当多的本金。</p>
+
+    <p>换句话说，你需要<strong>注意力</strong>。</p>
+
+    <p>注意力是最后几道护城河之一。</p>
+
+    <p>因为当任何人都能写任何东西、构建任何软件时，谁能赢？那些被<em>人知道</em>的。你可以拥有世界上最好的产品，但如果没人知道它，那个能捕获并留住注意力的人会把你远远甩在后面。</p>
+
+    <p>顺便说一句——如果你一直关注科技圈：不，我不认为每个人都会去「构建自己的软件」。大多数人连花 20 分钟给自己做顿饭都不愿意，他们宁愿花几块钱叫外卖。而且每个人都有自己的事情要花时间。</p>
+
+    <p>回到重点：</p>
+
+    <p><em>你需要成为一个创造者。</em></p>
+
+    <p>先别皱眉走人——我不完全是指成为一个「内容创作者」（嗯……这事有点复杂）。</p>
+
+    <p>我的意思是：如果你不想再为别人创造（因为你必须靠他们发工资），那么解法就是为自己创造。</p>
+
+    <p>人类天生就是创造者，只是被说服了「当一台机器就能通向美国梦」。我们骨子里是工具制造者，我们在任何细分领域都能茁壮成长，因为我们创造解决问题的方案。把一头狮子放到阿拉斯加，它不会去建庇护所、做衣服，它会死掉。狮子属于它自己的生态位。</p>
+
+    <p>问题是：现在每一门生意都是媒体生意。而且记住，你需要注意力。注意力在哪里？在下一个注意力平台出现之前，大部分在社交媒体上——到那时你就得适应了。所以是的，如果你兴趣很多，成为一个「内容创作者」是明智的；但也许更容易的理解方式是：把社交媒体当成一个机制，把你感兴趣的东西推到别人面前。它只是独立工作这块拼图中的一块。</p>
+
+    <p>而且这样一来，我们所有的需求都被覆盖了。</p>
+
+    <p><strong>你热爱学习？</strong>很好，把它重新定义为「研究」，那它现在字面上就是你的主要工作。我写的大部分东西，都只是我学习自己的兴趣、并把社交媒体当作「公开记笔记」的产物。（你本来就在花时间学习，现在只要把这段时间改成公开地学，砰——你就有了一门生意的基础。）</p>
+
+    <p><strong>你需要变得自给自足？</strong>那你需要一门生意；而每门生意都需要吸引客户，而你可能对投付费广告、做 SEO 或其他任何形式的营销毫无兴趣。这里绊倒很多人，因为他们习惯了在一门生意里只做一项专业化的任务——作为员工。</p>
+
+    <p><strong>你需要快速适应？</strong>太好了，你可以以自己构建的速度，向你的受众发布和上线新产品。我有稳定的受众，如果我下一个产品失败了，也会有人愿意投资、加入团队，或支持下一个产品。你当然可以去做你的小 SaaS 公司，但如果你没有分发渠道，你就要多付出马拉松级别的额外功，去拿资本、找人才、把事情从零启动起来。</p>
+
+    <p>没有任何其他工作或商业模式，能给你如此大的自由度做到这一点。</p>
+
+    <p>但你要怎么真正开始构建它？</p>
+
+    <p>怎么把这一切串起来？</p>
+
+    <h2 id="s4"><span class="rn">Ⅳ</span>如何把自己变成一门生意</h2>
+
+    <figure class="fig">
+      <img src="images/img1.jpg" alt="原文插图：如何把自己变成一门生意">
+      <figcaption>原文配图一（点击可查看原图）</figcaption>
+    </figure>
+
+    <p>很不幸，「创业」和「商业」已经变成了脏词，让人觉得自己没资格走这条路——以至于当机会出现时，他们甚至注意不到它。</p>
+
+    <blockquote>
+      <span class="quote-cn">如果你曾经用自己的兴趣帮过别人，你就有资格开始一门生意。</span>
+    </blockquote>
+
+    <p>它们不再需要前期资本，不再是道德可疑的精英阶层的专属，不只为想赚很多钱的人准备，也不只为有天赋或特别的人准备。</p>
+
+    <p>事实是，创业是我们的天性。它是现代生存方式。我们被设定为创造价值并把它分发给一群志同道合的人。我们被设定为去狩猎、探索未知、追寻新奇、永不停止成长。从心理上说，这是最令人愉悦的生活方式——即使有低谷期，因为正是低谷让（非人造的）高峰得以存在。</p>
+
+    <p>而且，进入门槛已经崩塌了。</p>
+
+    <p>你真正需要的只是一台笔记本电脑和一根网线。</p>
+
+    <p>分发如今是免费的——多亏了社交媒体（好吧，不完全免费，而是基于技能的，这在时间上可能很昂贵）。任何人都可以发一个想法触达几百万人，如果他们有一个产品，这几百万双眼睛就能变成几百万美元——前提是你知道自己在做什么，而这是个很大的前提。大多数人只是热爱在某个兴趣或技能上变得非常擅长，而这件事并不直接影响他们的成功，也许是因为他们害怕它。</p>
+
+    <p>工具和技术现在承担了过去需要一整个团队才能做的事。你可以使用 AI 和一大堆有用的软件。</p>
+
+    <p>现在，你有两条路可以起步。</p>
+
+    <p><strong>路径一）技能导向</strong></p>
+
+    <p>这是长期主导互联网的路径。你「学一项有市场价值的技能」，通过内容教这项技能，然后卖与这项技能相关的产品或服务。</p>
+
+    <p>它的局限就是专业化的局限。它是单维的。你把自己装进一个盒子里。你「垂直深耕」，因为有人告诉你这样更赚钱；而由于你追的是利润而不是兴趣，你往往会把自己建成第二个朝九晚五——为不在乎的人，做不在乎的活。</p>
+
+    <p><strong>路径二）发展导向</strong></p>
+
+    <p>现在赢的创作者，是那些没有一个可以被钉死的「垂直领域」的人。通常，他们聚焦于四个永恒市场之一：健康、财富、关系、幸福。甚至全部四个。严格来说，每个人的垂直领域都是「自我实现」，只不过各自走在无限独特的路径上。</p>
+
+    <ul class="plain">
+      <li>他们追求自己的目标（品牌）。</li>
+      <li>他们教自己学到的东西（内容）。</li>
+      <li>他们帮别人更快达成目标（产品）。</li>
+    </ul>
+
+    <p>对于兴趣多元的人，我显然推荐这条路，因为它更深一层。</p>
+
+    <p>第一，走这条路时，你其实也在走第一条路。因为建立你的品牌、内容和产品，要求你在<em>所有相关的有市场价值的技能上</em>都变得出色——所以即使你失败了，你也已经拥有值得别人付费的东西。你在建立自己的生意，而如果你擅长其中某一部分，你也可以帮别人解决他们生意中的那一部分。</p>
+
+    <p>第二，它把传统模型彻底翻转过来。</p>
+
+    <p>你不是先造一个「客户画像」，然后垂直深耕、只盯着那一类人。你<em>把自己变成那个客户画像</em>。</p>
+
+    <p>这让一切好接受多了。</p>
+
+    <p>你追求自己人生的目标、发展自己 → 你已经验证了将要提供之物的有用性 → 你帮助过去的自己达成同一个目标。</p>
+
+    <p>不要做 YouTube 创作者。</p>
+    <p>不要做个人品牌。</p>
+    <p>不要做网红。</p>
+
+    <p>做你自己。但要处在一个你的作品能被发现、被关注、被支持的地方。现在以及可预见的未来，那个地方在互联网上。</p>
+
+    <p>乔丹·彼得森（或类似的人）并不是一个「内容创作者」，尽管表面上看起来是这样。</p>
+
+    <p>他做巡演、写书、以社交媒体为基地，使用所有<em>可用的工具</em>去<strong>传播他一生的工作</strong>。他不担心最新的内容创意趋势。他的思想胜过任何短视的增长策略。是他想法的质量让他脱颖而出、改变了人们的生活（无论你怎么看待彼得森）。</p>
+
+    <p>基于此，我想就品牌、内容、产品提供一个不同的视角。这样你才能把它当作承载你一生事业的容器。</p>
+
+    <h2 id="s5"><span class="rn">Ⅴ</span>品牌是一个环境</h2>
+
+    <p>别再把品牌想成一张头像加一段简介。</p>
+
+    <p><em>品牌是一个人们前来蜕变的环境。</em></p>
+
+    <p>品牌是你邀请别人走进的那个小世界。</p>
+
+    <p>品牌不是在读者第一次访问你主页时呈现的。</p>
+
+    <p>品牌是关注你 3–6 个月之后，在读者脑中积累起来的那些想法的总和。</p>
+
+    <p>你在每一个触点上呈现你的世界观、你的故事、你的人生哲学。你的横幅、头像、简介、主页链接、落地页设计、置顶内容、帖子、长推、newsletter、视频，以及其他一切。</p>
+
+    <p>换句话说，你的品牌是这样的：</p>
+
+    <figure class="fig">
+      <img src="images/img2.jpg" alt="原文插图：你的品牌就是你的故事">
+      <figcaption>原文配图二：你的品牌就是你的故事</figcaption>
+    </figure>
+
+    <p>你的品牌就是你的故事。</p>
+
+    <p>花一天时间写下你从哪里来、你人生中的「低谷」、你有过的经历和掌握的技能，以及这些东西如何最大程度地帮助了你——这会很有用。</p>
+
+    <p>当你构思想法、内容或产品时，应该用你的故事去过滤它们。这不意味着你必须一直谈论自己，而是意味着你必须让自己的表达彼此一致，使品牌保持连贯。</p>
+
+    <p>最难的部分是意识到：你的故事值得被讲述——即使你觉得它很无聊，或者你从未回顾过自己的成长。</p>
+
+    <p>重点是：</p>
+
+    <p>你的简介和头像并不重要。真有人简介里只有一个词、头像只用一个纯色。</p>
+
+    <p>我的建议：</p>
+    <ul class="plain">
+      <li>列出 5–10 个你在网上尊敬的人；</li>
+      <li>看看他们的头像、简介和内容；</li>
+      <li>在心里记下他们之间的共同模式；</li>
+      <li>开始构思你自己的品牌该怎么做，带上你自己的小小变化。</li>
+    </ul>
+
+    <p>说实话，我不会把这件事搞得太复杂，甚至不必太担心。你的品牌会随着你开始写内容而逐渐成型。我们甚至可以说，品牌<em>就是</em>内容——所以我们必须把内容做对。</p>
+
+    <p>这篇关于<a href="https://letters.thedankoe.com/p/how-to-build-a-world-the-2-hour-content?lli=1" style="color:var(--accent)">构建你自己的内容生态</a>的文章也许有帮助。</p>
+
+    <h2 id="s6"><span class="rn">Ⅵ</span>内容是新颖的视角</h2>
+
+    <p>互联网是一根信息高压水枪。</p>
+
+    <p>AI 只是在增加更多噪音。</p>
+
+    <p>这意味着信任和信号比以往更重要。</p>
+
+    <p>在我看来，你的内容应当遵循的指引是：在一个地方策展最好的想法。<em>你的品牌就是所有你在乎的想法，用你自己的话，汇集在互联网上的一个账号下。</em></p>
+
+    <p>如果你打算做播客或公开演讲，注意一下：最好的演讲者总是有 5–10 个他们最好的论点或想法随时在脑中。他们一遍又一遍地重复这些，这就是他们建立影响力的方式。如果你没有这样一组想法，你就不可能有应有的影响力。写出海量内容，正是你发现这些想法的方式。</p>
+
+    <p>当你的内容「观念密度」随着时间和投入而提高时，那才会造出一个值得关注、值得付费的品牌。</p>
+
+    <p>策展想法、把它们纳入品牌的目标，应该落在两者的交叉点上：</p>
+
+    <ul class="plain">
+      <li><strong>表现力</strong>——这些想法有「跑得好」的潜力。它衡量的是别人会有多在乎。</li>
+      <li><strong>兴奋感</strong>——这些想法让你有兴奋感去写。它衡量的是你有多在乎。</li>
+    </ul>
+
+    <p>艺术与商业。</p>
+
+    <p>数据和表现不应该决定一切，但它们确实有意义。</p>
+
+    <h3>第一步）建一座想法博物馆</h3>
+
+    <p>你喜爱的多数创作者，他们的秘密在于：他们对笔记、想法和灵感来源保持着一种毫不留情的策展。</p>
+
+    <p>换句话说，他们有一个营销人所谓的「素材库」（swipe file）。</p>
+
+    <p>你可以用 Eden（如果你有权限）、Apple Notes、Notion，或任何你想要的东西，但我要把这点说得非常清楚：</p>
+
+    <p><strong>你需要一个地方，在想法一出现时就记下来。</strong></p>
+
+    <p>这是一个关键习惯。</p>
+
+    <p>每当你发现一个有用的想法——无论是现在有用还是不远的将来有用——就写下来。你不需要「内容支柱」或 2–3 个主题方向。你策展的想法只需要对你自己重要。仅这一点就说明它们与一个特定的细分人群相关：你。当然，如果你想要，也可以做一张<a href="https://letters.thedankoe.com/p/the-content-map-how-to-never-run" style="color:var(--accent)">内容地图</a>。</p>
+
+    <p>我不在乎你怎么组织它。它可以是整齐有序的一组文档，也可以是一个凌乱、没有结构的流水笔记。习惯比格式重要。</p>
+
+    <p>你通过瞄一眼点赞、浏览量或整体互动来判断「表现力」，看这个想法是否有共振的潜力。如果一个想法反响平平、表现不如其他内容，那它大概也不会为你跑得好。</p>
+
+    <p>你通过注意「如果不写下来，我会觉得自己在浪费一件有价值的东西」来判断「兴奋感」。</p>
+
+    <h3>第二步）按观念密度来策展</h3>
+
+    <p>你怎么开始填满你的想法博物馆？</p>
+
+    <p>你需要 3–5 个观念密度高的信息源。</p>
+
+    <p>我说的「观念密度」，指的是高信号的想法。</p>
+
+    <p>很难解释如何找到高信号的东西，因为它是主观的。它取决于你的发展水平（什么对你有用）、你受众的发展水平（什么对他们有用），以及你如何从前者转译到后者。</p>
+
+    <p>最简单的一条建议，对某个人可能是世界上最有价值的东西，但对你来说可能就是常识。</p>
+
+    <p>随着时间推移，你会通过观察哪些想法与受众产生共振来调校自己的信噪比。</p>
+
+    <p>观念密度最高的信息源：</p>
+
+    <ul class="plain">
+      <li><strong>古老或冷门的书</strong>——我有 5 本反复重读的书，因为其中的想法太好了。恒久的原理就住在那里，不受潮流侵扰。</li>
+      <li><strong>经过策展的博客、账号或书</strong>——像 Farnam Street 这样的博客策展现代知识分子的最佳想法；像 Navalism 这样的账号策展 Naval 的最佳想法；像《The Maxwell Daily Reader》这样的书，一年 365 天、每天给你一条 Maxwell 最好的想法。它们替你做了大量重活，让你能从中挑出最优中的最优。</li>
+      <li><strong>重量级社交账号</strong>——我有一份大约 5 个社交账号的名单，他们总在发好想法。如果我没东西可写，就翻翻他们的主页，找一个我有观点的话题来写。</li>
+    </ul>
+
+    <p>找到这些信息源需要几个月的探索。但维护一座由密集想法组成的博物馆，会让你产出观念密度高的内容。</p>
+
+    <p>你的想法博物馆会成为你试图构建的那个心智的映射。</p>
+
+    <p>这就是终极目标。</p>
+
+    <p>拥有一个好到让人忍不住打开你的邮件、打开你的帖子通知、把你的想法分享给朋友、并时常想起的内容库。</p>
+
+    <blockquote>
+      <span class="quote-cn">你成为一个想法的<em>策展人</em>——人们甚至想不到要问 AI 的那些想法，人们永远不会自然碰到的那些想法。</span>
+    </blockquote>
+
+    <p>这样你才能减少对算法的依赖。</p>
+
+    <h3>第三步）把一个想法写成 1000 种样子</h3>
+
+    <p>成为好的写作者或演讲者，不只是关于想法，还关于<em>想法如何被表达</em>。</p>
+
+    <p>想法承担了大量重活，但结构才是让它变得吸引人、独特、有冲击力的东西。</p>
+
+    <p>让我示范一下。</p>
+
+    <p>就拿这个帖子结构：</p>
+
+    <blockquote>
+      <span class="quote-cn">我注意到快乐的人身上有一个共同模式：他们对维持自己的心智清明近乎偏执。</span>
+    </blockquote>
+
+    <p>这里的想法是：快乐的人会维持心智清明。</p>
+
+    <p>结构分两部分：以观察形式出现的钩子，以及这个观察的落点。</p>
+
+    <p>看起来很简单，但同一想法在结构上的差异，会带来天差地别的效果。</p>
+
+    <p>现在，我拿同样的想法，换一个「清单」结构：</p>
+
+    <blockquote>
+      <span class="quote-cn">快乐的人是头脑清明的人：<br>—— 他们会留出时间休息<br>—— 他们专注于一个单一目标<br>—— 他们毫不留情地清除干扰<br><br>换句话说，快乐的人对维持心智清明近乎偏执。</span>
+    </blockquote>
+
+    <p>同样的想法。不同的结构。不同的冲击力。</p>
+
+    <p>如果你愿意，可以用你遇到的每一种帖子结构去练习写同一个想法。</p>
+
+    <p>以下是练习方法：</p>
+
+    <p><strong>第一，拆解 3 个想法的结构。</strong></p>
+
+    <p>从你的想法博物馆里挑 3 个打动你的帖子。然后试着拆解这个想法的每一个部分，写下它为什么有效。</p>
+
+    <p>如果你没有内容心理学方面的经验，没关系，你在练习中就会学到。</p>
+
+    <p>这正是让 AI 帮忙的最佳时机。对每个帖子试试这个提示词：</p>
+
+    <div class="promptbox">
+      <div class="pt">提 示 词</div>
+      <code>对这个社交帖子做一次全面分析：整体想法、句子如何组织、用词选择。分析人们为什么会与它互动、它为什么如此有效、用了哪些心理技巧，以及我如何用自己的想法一步步复刻这种风格。</code>
+    </div>
+
+    <p>然后把帖子贴在提示词下面。</p>
+
+    <p>我推荐用 Claude 而不是 ChatGPT 或 Gemini 来做这件事。</p>
+
+    <p>对你在路上遇到的、想纳入自己写作风格的任何想法，都继续这么做。这也可以用来看视频，不只是帖子。</p>
+
+    <p><strong>第二，用不同的结构重写 3 个想法。</strong></p>
+
+    <p>回到你的想法博物馆，挑一个你在第一步没用过的想法。</p>
+
+    <p>然后试着用你刚拆解过的 3 种帖子结构，重写这个想法。</p>
+
+    <p>这就是你拓展表达幅度的方法。</p>
+    <p>这就是你不再盯着空白屏幕发呆的方法。</p>
+    <p>这就是你把一个想法变成一周内容量的方法。</p>
+
+    <p>为什么要做这些？</p>
+
+    <p>因为你现在已经掌握了创作出众内容、想出好想法的全部秘密。</p>
+
+    <p>说真的，那些就是秘密。它们带来的任何结果，都只是练习问题。</p>
+
+    <h2 id="s7"><span class="rn">Ⅶ</span>系统就是新产品</h2>
+
+    <p>好，这封信有点长了，我加快一点。</p>
+
+    <p>而且我有一份完整的指南讲<a href="https://letters.thedankoe.com/p/mega-guide-how-to-create-your-first" style="color:var(--accent)">如何创建你的第一个产品</a>，所以不想重复。</p>
+
+    <p>在当下这个时间点，我们处在一种<strong>系统经济</strong>里。</p>
+
+    <p>人们想要的不是<em>一个</em>解决他们问题的方案。</p>
+
+    <p>他们想要的是<em>你的</em>方案。</p>
+
+    <p>市面上有大量写作产品，那我的 2 Hour Writer 有什么不同？又或者我正在做的软件 Eden——按 YouTube 评论区那些「肯定做过成功产品」的聪明人说法，它「随便拿 Google Drive 或 Dropbox 就能替代」——有什么不同？</p>
+
+    <p>它们是我通过为自己拿到结果而创造出来的系统。</p>
+
+    <p>2HW 不教一堆学术性的写作废话，那些东西帮不了你实现我们共同的愿景：过一种有创造力、有意义的生活。</p>
+
+    <p>我当时有几个问题：</p>
+    <ul class="plain">
+      <li>我很难拥有一个源源不断的内容创意来源。</li>
+      <li>我不想在给各个平台创作内容上浪费大量时间。</li>
+    </ul>
+
+    <p>于是我开始试验自己的系统。</p>
+
+    <p>我对系统的目标很明确：每天用 2 小时以内写完我需要写的所有内容。这样受众增长就搞定了，我可以专注于做更好的产品、享受生活。</p>
+
+    <p>我开始测试各种增加内容创意的方法。</p>
+
+    <p>我做了素材库、生成想法的步骤，以及在我实在想不出东西时可以套用的模板。</p>
+
+    <p>我明确规划了每周打算写什么：每天 3 条帖子、每周 1 条长推、每周 1 封 newsletter。</p>
+
+    <p>在这个过程中，我意识到可以把写作交叉发布到所有社交平台（这是公开的，你可以看到）。我还意识到，长推可以变成轮播图，newsletter 可以变成 YouTube 视频。</p>
+
+    <p>如果系统跑得不顺，下一周我就试新东西。</p>
+
+    <p>从那里，我意识到可以把 newsletter 复制粘贴到博客、在博客里嵌入 YT 视频、在博客里推广我的产品，再把博客变成更多内容创意。</p>
+
+    <p>然后，我可以每天在内容下面挂上那篇博客的链接。</p>
+
+    <p>这带来了更多 newsletter 订阅者、YouTube 订阅者和产品销售。</p>
+
+    <p>我意识到：如果我做的一切都以 newsletter 为中心，那么无论是增长受众还是推广产品，我只需要操心这一件事。</p>
+
+    <p>这就是你如何在一个满是复制粘贴产品的世界里脱颖而出。</p>
+
+    <p>是的，这需要时间和经验。</p>
+
+    <p>但最终结果是如此值得。</p>
+
+    <p>这封信就到这里。</p>
+
+    <p>谢谢你的阅读。</p>
+
+    <p>—— Dan</p>
+
+    <div class="endnote">
+      原文作者 Dan Koe 会在每周发布 1–2 封信，可在 <a href="https://letters.thedankoe.com/">letters.thedankoe.com</a> 订阅。文中提到的《2 Hour Writer》与 Eden 均为作者本人的产品或项目。
+    </div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Dan Koe, "If you have multiple interests, do not waste the next 2-3 years"，
+    原帖 <a href="https://x.com/thedankoe/status/2010042119121957316" style="color:var(--accent)">x.com/thedankoe/status/2010042119121957316</a>，发布于 2026-01-10。
+    本页为中文翻译，仅供个人阅读，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
