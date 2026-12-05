@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给我 13 分钟 · 一页纸重点</title>
+<style>
+:root{--paper:#fffefa;--desk:#efeee8;--ink:#23262b;--soft:#454b4c;--muted:#79807f;
+  --line:#e4e1d7;--accent:#1e594f;--accent-bg:#e9f1ec;--gold:#a8783a;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;padding:26px 12px}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:var(--paper);
+  padding:15mm 15mm 12mm;box-shadow:0 8px 40px rgba(30,40,38,.12);position:relative;
+  display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--accent),var(--gold))}
+.eyebrow{font:600 9.5px/1 var(--sans);letter-spacing:.24em;color:var(--accent);margin-bottom:11px}
+.eyebrow::before{content:"";display:inline-block;width:22px;height:1px;background:var(--accent);
+  vertical-align:middle;margin-right:9px}
+h1{font-family:var(--serif);font-size:25pt;line-height:1.15;margin:0 0 5px;letter-spacing:.03em;color:#1b2a27}
+.sub{font-size:9pt;color:var(--muted);margin:0 0 11px;letter-spacing:.04em}
+.tagline{background:var(--accent-bg);border-left:3px solid var(--accent);padding:8px 13px;
+  font-family:var(--serif);font-size:11.5pt;line-height:1.5;color:#22463e;margin-bottom:12px;border-radius:0 6px 6px 0}
+.tagline b{font-family:var(--sans);font-size:9pt;letter-spacing:.1em;color:var(--accent);
+  display:block;margin-bottom:3px}
+.sec-label{font:600 9pt/1 var(--sans);letter-spacing:.16em;color:var(--gold);
+  margin:0 0 7px;display:flex;align-items:center;gap:9px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-bottom:11px}
+.pillar{border-top:1px solid var(--line);padding-top:6px;break-inside:avoid}
+.p-head{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+.p-num{font:700 9pt/1 var(--sans);color:var(--accent);background:var(--accent-bg);
+  padding:3px 5px;border-radius:3px;flex:none}
+.pillar h3{font-family:var(--serif);font-size:11pt;line-height:1.3;margin:0;color:#1f3b35}
+.pillar p{margin:0;font-size:8.7pt;line-height:1.52;color:var(--soft);text-align:justify}
+.methods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.method{background:#f7f5ee;border:1px solid var(--line);border-radius:6px;padding:7px 9px;break-inside:avoid}
+.method h4{font-size:9.2pt;margin:0 0 4px;color:var(--accent);letter-spacing:.02em}
+.method p{margin:0;font-size:8.2pt;line-height:1.5;color:var(--soft)}
+.roles{font-size:8.5pt;line-height:1.65;color:var(--soft);margin-bottom:8px;
+  background:#faf8f1;border-radius:6px;padding:7px 10px}
+.roles b{color:var(--accent)}
+.closer{font-family:var(--serif);font-size:10.5pt;color:#22463e;text-align:center;
+  margin-top:auto;padding-top:7px;border-top:1px solid var(--line)}
+.foot{margin-top:9px;font-size:7.5pt;color:#9a9d97;
+  display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px}
+@media screen and (max-width:820px){
+  body{padding:12px}
+  .sheet{width:100%;min-height:0;padding:24px 20px 46px}
+  .pillars{grid-template-columns:1fr}
+  .methods{grid-template-columns:1fr 1fr}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0}
+  .sheet{width:210mm;height:297mm;min-height:0;margin:0;box-shadow:none;
+    padding:12mm 14mm 9mm;overflow:hidden}
+  .pillar,.method,.tagline{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="eyebrow">KEY TAKEAWAYS · 一页纸</div>
+  <h1>马斯克股东大会：AI 与机器人</h1>
+  <p class="sub">三条线、一场把未来钉到季度上的演讲　｜　8 个判断 · 4 条方法</p>
+  <div class="tagline"><b>一句话总纲</b>这场演讲的主轴不是车，而是「AI 加机器人把稀缺变便宜」——讲者用<strong>时间线</strong>（Optimus 明年 Q4 规模化、AI5 明年 Q2 量产、FSD 争取本月拿到欧盟与中国批准）、<strong>结构线</strong>（长期 Optimus 约占特斯拉收入 80%、Cybercab 约 15%、其余约 5%）和<strong>约束线</strong>（真正的瓶颈是芯片和量产能力，不是想象力）三条线，把「惊人的富足」这个口号落成了一份带日期的施工图。</div>
+    <div class="sec-label">八个核心判断</div>
+  <div class="pillars"><div class="pillar"><div class="p-head"><span class="p-num">01</span><h3>最可能的未来是「普遍高收入」</h3></div><p>不是基本收入，是<strong>高</strong>收入，高到任何人几乎可以得到他想要的任何东西（0:48）。说这句话的用意是<strong>预期管理</strong>——先给一个值得向往的图景，人们才会期待未来。</p></div><div class="pillar"><div class="p-head"><span class="p-num">02</span><h3>唯一出路是超级智能软件加机器人</h3></div><p>论证链是「每年 2 万亿美元赤字 → 国债利息超过国防（他说的是「战争部」）预算 → 唯一出路是超级智能软件加机器人」（3:07–3:34）。前两步是背景，第三步才是判断。</p></div><div class="pillar"><div class="p-head"><span class="p-num">03</span><h3>机器人是公共服务的供给方式，不只是产品</h3></div><p>比今天任何人能得到的最好的医疗还要好的医疗，只有超级智能机器人能提供，且他认为这是唯一能提供它的东西（3:00）。</p></div><div class="pillar"><div class="p-head"><span class="p-num">04</span><h3>取舍是一道算账题</h3></div><p>同等复杂度下可造 5 倍数量的 Cybercab、利润约为 Cybertruck 的 10 倍，还要照顾股东每股收益；产线还没关，但「不会是永远」（8:50–9:47）。现场有人喊「Save the Cybertruck」。</p></div><div class="pillar"><div class="p-head"><span class="p-num">05</span><h3>能源三支柱</h3></div><p>太阳能发电、电池包储能、电动交通，三根柱子凑齐才有可持续能源的未来（11:30）。太阳能这条线被他接回 2006 年的「大师计划 1」，并落成「把沙子变成可持续能源」。</p></div><div class="pillar"><div class="p-head"><span class="p-num">06</span><h3>FSD 的刻度是分层的</h3></div><p>现状是监督版比纯人工驾驶安全 7 倍，会超过 10 倍、最终 100 倍；换算成生命是全球每年约 100 万人死于车祸，最终每年可救近 100 万、防 1000 万起重伤（17:04–17:18）。7 倍是现状，后两个是预测。</p></div><div class="pillar"><div class="p-head"><span class="p-num">07</span><h3>收入结构是 80 / 15 / 5</h3></div><p>长期 Optimus 约占特斯拉收入 80%、Cybercab 约 15%、其余约 5%；公司的价值将主要由 Optimus 决定（19:07–19:36）。前置限定词很重：「my guess」与「rough guesses」。</p></div><div class="pillar"><div class="p-head"><span class="p-num">08</span><h3>真瓶颈是芯片与量产，不是想象力</h3></div><p>没有大脑的 Optimus 只是人体模型；按目前配置的半导体供应链长期供不上 Optimus，所以 Terafab 必需（23:09–23:47）。他还把芯片自造定位成「未来对美国国家安全最重要的事情之一」（24:41）。</p></div></div>
+  <div class="sec-label">四条能直接用的方法</div>
+  <div class="methods"><div class="method"><h4>给预测贴标签</h4><p>听到「唯一出路」「不可能被超越」这类话，单独标成判断，不写成既成事实；讲者的口述链条里，外部条件、他的判断、时间点是三层，别合并。</p></div><div class="method"><h4>读限定词定强度</h4><p><code>my guess is</code>、<code>rough guesses</code>、<code>fingers crossed</code> 决定了这句话能引到多重；「本月拿到欧盟与中国批准」属于未兑现的预期，不能写成已获批。</p></div><div class="method"><h4>用复杂度算账，而不是用情怀算账</h4><p>判断一条产品线该不该继续，看同等复杂度能换多少数量、多少利润，再看它对股东回报意味着什么；现场喊「救救它」不影响这笔账。</p></div><div class="method"><h4>先看量产，再看设计</h4><p>从样机到年产百万台是被严重低估的一段；人形机器人的硬约束在机械件的寿命（没有自我修复的灵巧手），不在算力。</p></div></div>
+  <div style="font-size:8.2pt;line-height:1.6;color:#79807f;margin-bottom:8px"><b>关键数字：</b>每年 2 万亿美元赤字；国债利息超过国防（「战争部」）预算　·　美国 100GW 太阳能产能目标；对应约 1500 万平方英尺建筑占地；大师计划 1 写于 2006 年　·　特斯拉车队超过 1000 万辆；170 万付费 FSD 用户；FSD V15；监督版比纯人工驾驶安全 7 倍　·　画面数据：180 亿英里以上经验、10.55m、19 个国家　·　全球每年约 100 万人死于车祸；可救近 100 万、防 1000 万起重伤　·　Cybercab 目标每 10 秒一辆、可能每 5 秒一辆；Robotaxi 零受伤（自述）　·　长期收入结构约 80% / 15% / 5%；Fremont 产线目标年产 100 万台　·　AI5 芯片预期明年 Q2 量产；Optimus 约一年后可买到、明年 Q4 规模化　·　为 Optimus 扩大制造比设计至少难 10 倍</div>
+  <p class="closer">「惊人的富足」喊起来只要一秒，难的是把它拆成每 10 秒一辆车、每个零件都要重新教的产线——这才是真正的分量。</p>
+  <div class="foot"><span>提炼自同目录《马斯克股东大会演讲_清晰精读版》（10 章 + 4 附录）</span><span>01 / 01</span></div>
+</div>
+</body>
+</html>

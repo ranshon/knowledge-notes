@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话吴碧瑄 · 清晰精读版</title>
+<style>
+:root{
+  --paper:#fbfaf7; --card:#fffefa; --ink:#23262b; --soft:#4a4f52;
+  --muted:#7d8186; --line:#e7e3da; --accent:#1e594f; --accent-soft:#e8f0ec;
+  --gold:#a8783a; --wash:#f4f1e8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#cfe2d9;color:#123b33}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:99;transition:width .08s linear}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1100px 420px at 82% -10%,#e6efe9 0%,rgba(230,239,233,0) 70%),
+  linear-gradient(180deg,#f7f5ee 0%,var(--paper) 100%);
+  border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:0 auto;padding:92px 40px 74px;position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:30px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent);vertical-align:middle;margin-right:12px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,7vw,76px);line-height:1.12;letter-spacing:.04em;margin:0 0 20px;color:#1b2a27}
+.subtitle{font-family:var(--serif);font-size:clamp(18px,2.4vw,23px);color:var(--soft);margin:0 0 38px;letter-spacing:.02em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta span{font-size:12.5px;color:var(--accent);background:rgba(255,255,255,.72);
+  border:1px solid #d9e4dc;padding:7px 13px;border-radius:999px;letter-spacing:.02em}
+.hero-wave{position:absolute;right:-40px;bottom:-30px;width:min(620px,58%);opacity:.5;z-index:1;pointer-events:none}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;display:grid;
+  grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start}
+.toc{position:sticky;top:28px;padding:46px 0 40px;max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin}
+.toc-label{font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin:0 0 20px 12px}
+.toc a{display:block;padding:7px 10px 7px 12px;margin:1px 0;color:var(--muted);text-decoration:none;
+  font-size:13.5px;line-height:1.5;border-left:2px solid transparent;transition:all .18s;border-radius:0 5px 5px 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{color:var(--accent);background:var(--accent-soft)}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--accent-soft)}
+.toc-num{font:600 10px/1 var(--mono);color:#9aa39e;display:inline-block;min-width:26px;margin-right:6px}
+.toc a.active .toc-num{color:var(--accent)}
+main{min-width:0;padding-bottom:90px}
+article{max-width:748px;margin:0 auto}
+
+/* ---------- 卷首 ---------- */
+.frontmatter{max-width:748px;margin:0 auto;padding-top:56px}
+.intro{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:34px 32px 26px;margin-bottom:30px;box-shadow:0 2px 18px rgba(35,38,43,.03)}
+.intro::before{content:"编者的话";position:absolute;top:-11px;left:28px;background:var(--accent);
+  color:#fff;font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:4px}
+.intro blockquote{margin:0;border:0;background:none;padding:0;font-size:15.5px;line-height:1.95;color:var(--soft)}
+.intro blockquote p{margin:0 0 12px}
+.intro blockquote p:last-child{margin-bottom:0}
+.intro code{font-family:var(--mono);font-size:.86em;color:#8a5f28;background:#f3ede0;padding:2px 5px;border-radius:4px}
+.thesis{position:relative;text-align:center;margin:44px 0 52px;padding:30px 26px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.thesis::before{content:"一句话总纲";display:block;font:600 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:20px}
+.thesis blockquote{margin:0;border:0;background:none;padding:0;font-family:var(--serif);font-size:20px;line-height:1.85;color:#2d443d}
+.thesis blockquote p{margin:0}
+.overview-title{font:600 12px/1 var(--mono);letter-spacing:.18em;color:var(--muted);margin:0 0 14px;break-after:avoid}
+
+/* ---------- 正文 ---------- */
+article h2{font-family:var(--serif);font-size:29px;line-height:1.45;font-weight:700;letter-spacing:.01em;
+  margin:88px 0 30px;padding-top:30px;border-top:1px solid var(--line);display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap;scroll-margin-top:24px;color:#1b2a27}
+.eyebrow,.hero h1,.subtitle,.thesis blockquote{overflow-wrap:anywhere}
+article h2:first-child{margin-top:64px;border-top:0;padding-top:0}
+.ch-num{flex:none;font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent);
+  background:var(--accent-soft);padding:8px 10px;border-radius:5px;white-space:nowrap}
+article h3{font-family:var(--serif);font-size:20px;letter-spacing:.02em;margin:46px 0 16px;color:#264a41}
+article h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--gold);
+  vertical-align:middle;margin-right:10px;margin-bottom:3px}
+article p{margin:0 0 20px;color:#2f3336}
+article strong{font-weight:600;color:#152e29}
+article code{font-family:var(--mono);font-size:.86em;font-style:italic;color:#8a5f28;
+  background:#f3ede0;padding:2px 6px;border-radius:4px;letter-spacing:.01em;white-space:normal}
+article a{color:var(--accent)}
+article ul,article ol{margin:0 0 24px;padding-left:24px}
+article li{margin:7px 0;padding-left:4px}
+article li::marker{color:var(--gold)}
+article hr{border:0;height:1px;background:var(--line);margin:64px 0}
+article blockquote.quote{margin:30px 0;padding:22px 28px;background:var(--wash);
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  font-family:var(--serif);font-size:17.5px;line-height:1.9;color:#33443e}
+article blockquote.quote p{margin:0 0 10px;color:inherit}
+article blockquote.quote p:last-child{margin-bottom:0}
+article blockquote.quote code{background:#eae3d3}
+article blockquote.question{margin:26px 0 30px;padding:12px 0 12px 18px;background:none;
+  border-left:2px dashed #d3cec0;font-size:15px;line-height:1.8;color:var(--muted)}
+article blockquote.question p{margin:0;color:var(--muted)}
+article blockquote.question strong{color:var(--accent);font-size:13.5px;letter-spacing:.05em}
+article table,.frontmatter table{width:100%;border-collapse:separate;border-spacing:0;
+  margin:24px 0 34px;font-size:14.5px;line-height:1.75;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+article th,.frontmatter th{background:#f1efe6;color:#3a4b45;font-weight:600;
+  text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap}
+article td,.frontmatter td{padding:12px 15px;border-bottom:1px solid #eeeae0;vertical-align:top;color:var(--soft)}
+article tr:last-child td,.frontmatter tr:last-child td{border-bottom:0}
+article tbody tr:hover td,.frontmatter tbody tr:hover td{background:#faf8f1}
+.frontmatter table td:first-child{color:var(--accent);font-weight:600;white-space:nowrap}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+footer{max-width:748px;margin:80px auto 0;padding-top:26px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);line-height:1.9}
+footer strong{color:var(--soft)}
+
+#totop{position:fixed;right:28px;bottom:28px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:18px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(35,38,43,.08);opacity:0;pointer-events:none;transition:all .2s;z-index:20}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--accent-soft)}
+#menuBtn{display:none}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 26px}
+  main,article,.frontmatter,.intro,.thesis{max-width:100%}
+  .hero-inner{padding:66px 26px 56px}
+  #menuBtn{display:block;position:sticky;top:0;z-index:30;width:100%;margin:0;
+    padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:rgba(251,250,247,.95);
+    backdrop-filter:blur(8px);color:var(--accent);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .toc{display:none;position:static;max-height:none;padding:16px 0 8px;
+    border-bottom:1px solid var(--line)}
+  .toc.open{display:block}
+  .toc a{padding:6px 10px}
+  .frontmatter{padding-top:34px}
+  article h2{margin-top:64px;font-size:25px}
+  body{font-size:16px}
+}
+@media (max-width:560px){
+  .eyebrow{font-size:10px;letter-spacing:.11em}
+  .hero-inner{padding:52px 20px 44px}
+  .wrap{padding:0 20px}
+  .intro{padding:28px 22px 22px}
+  .thesis{padding:24px 8px}
+  .thesis blockquote{font-size:17px}
+  article blockquote.quote{padding:18px 20px;font-size:16px}
+  article h2{font-size:22px;gap:10px}
+  .ch-num{font-size:10px;padding:6px 7px}
+}
+@media print{
+  @page{size:A4;margin:18mm 16mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:11.5pt;line-height:1.75}
+  #progress,#totop,#menuBtn,.toc,.hero-wave,footer{display:none!important}
+  .wrap{display:block;max-width:none;padding:0}
+  main,article,.frontmatter{max-width:none}
+  .hero{background:none;border-bottom:1px solid #ddd}
+  .hero-inner{padding:0 0 22px}
+  .hero h1{font-size:34pt}
+  .subtitle{font-size:14pt}
+  .eyebrow,.hero-meta{margin-bottom:14px}
+  .frontmatter{padding-top:24px}
+  .intro{box-shadow:none;border:1px solid #e2e2e2;break-inside:avoid}
+  article h2{font-size:19pt;margin:36px 0 18px;padding-top:18px;break-after:avoid}
+  article h3{font-size:14pt;break-after:avoid}
+  article p{orphans:3;widows:3}
+  article blockquote.quote,article table,.frontmatter table{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="menuBtn" type="button">☰　目录</button>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Reader's Edition · 精读版</div>
+    <h1>马斯克在特斯拉年度股东大会上的演讲</h1>
+    <p class="subtitle">一场把未来钉到季度上的发布会：从普遍高收入到 TeraFab</p>
+    <div class="hero-meta">
+      <span>10 章 + 4 篇附录</span>
+      <span>整理重写版 · 非逐字稿</span><span>约 53 分钟阅读</span>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 620 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-20 168 C 90 96, 170 232, 280 160 S 470 88, 640 152" stroke="#1e594f" stroke-width="1.2" opacity=".55"/>
+    <path d="M-20 190 C 90 118, 170 254, 280 182 S 470 110, 640 174" stroke="#1e594f" stroke-width="1" opacity=".4"/>
+    <path d="M-20 212 C 90 140, 170 276, 280 204 S 470 132, 640 196" stroke="#a8783a" stroke-width="1" opacity=".35"/>
+    <path d="M-20 234 C 90 162, 170 298, 280 226 S 470 154, 640 218" stroke="#1e594f" stroke-width=".8" opacity=".25"/>
+    <circle cx="470" cy="74" r="46" stroke="#1e594f" stroke-width="1" opacity=".22"/>
+    <circle cx="470" cy="74" r="72" stroke="#1e594f" stroke-width=".8" opacity=".14"/>
+  </svg>
+</header>
+<div class="wrap">
+  <aside class="toc" id="toc">
+    <a href="#ch1" data-target="ch1"><span class="toc-num">01</span>开场主旨</a>
+<a href="#ch2" data-target="ch2"><span class="toc-num">02</span>国债这条论证线</a>
+<a href="#ch3" data-target="ch3"><span class="toc-num">03</span>年度成绩单</a>
+<a href="#ch4" data-target="ch4"><span class="toc-num">04</span>取舍</a>
+<a href="#ch5" data-target="ch5"><span class="toc-num">05</span>能源三支柱</a>
+<a href="#ch6" data-target="ch6"><span class="toc-num">06</span>FSD</a>
+<a href="#ch7" data-target="ch7"><span class="toc-num">07</span>Cybercab 制造</a>
+<a href="#ch8" data-target="ch8"><span class="toc-num">08</span>Optimus</a>
+<a href="#ch9" data-target="ch9"><span class="toc-num">09</span>芯片与 Terafab</a>
+<a href="#ch10" data-target="ch10"><span class="toc-num">10</span>收尾与致谢</a>
+<a href="#ch11" data-target="ch11"><span class="toc-num">附录 A</span>金句集</a>
+<a href="#ch12" data-target="ch12"><span class="toc-num">附录 B</span>术语与专有名词对照表</a>
+<a href="#ch13" data-target="ch13"><span class="toc-num">附录 C</span>数字与时间表一览</a>
+<a href="#ch14" data-target="ch14"><span class="toc-num">附录 D</span>存疑清单</a>
+  </aside>
+  <main>
+    <section class="frontmatter">
+      <div class="intro"><blockquote>
+<p>这是一场约 26 分钟（1533.9 秒）的单口演讲，摄于特斯拉年度股东大会现场（2026-12-05），1428×1080，英文原声配中英双语硬字幕。讲者是特斯拉首席执行官。全场只有一个人在讲，中间穿插少量现场互动（观众喊话、演示画面回放），最后进入问答环节时素材中断。</p><p><strong>本文是整理重写版，不是逐字稿。</strong> 依据是 whisper 逐句转写的 289 段带时间轴文本，以及 499 帧（3 秒一帧）画面硬字幕逐帧 OCR。本版补足标点、把碎句连成通顺段落、按论证顺序重排章节，保留讲者的第一人称与关键英文术语（英文（中文）对照）。全程为讲者口述，产能、时间表、收入占比均为公司方说法，<strong>未经外部核实</strong>；只写「据演讲」，不写「据官方」。含糊处按语义意译并列入附录 D。涉美国国债与机构措辞、国家安全的部分为客观陈述，不向其他语境引伸。</p><p><strong>一句话总纲</strong>：这场演讲的主轴不是车，而是「AI 加机器人把稀缺变便宜」——讲者用<strong>时间线</strong>（Optimus 明年 Q4 规模化、AI5 明年 Q2 量产、FSD 争取本月拿到欧盟与中国批准）、<strong>结构线</strong>（长期 Optimus 约占特斯拉收入 80%、Cybercab 约 15%、其余约 5%）和<strong>约束线</strong>（真正的瓶颈是芯片和量产能力，不是想象力）三条线，把「惊人的富足」这个口号落成了一份带日期的施工图。</p>
+</blockquote></div>
+      <div class="thesis"><blockquote>
+<p></p>
+</blockquote></div>
+      <h3 class="overview-title">访谈速览</h3>
+      <table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式 / 时长</td>
+<td>单口演讲（含少量现场互动与演示），约 26 分钟（1533.9 秒）</td>
+</tr>
+<tr>
+<td>画面 / 语言</td>
+<td>1428×1080；英文原声 + 中英双语硬字幕</td>
+</tr>
+<tr>
+<td>素材规模</td>
+<td>转写 289 段（带时间轴）；OCR 499 帧（3 秒一帧）</td>
+</tr>
+<tr>
+<td>三个关键词</td>
+<td>惊人的富足（amazing abundance）、普遍高收入（universal high income）、把沙子变成可持续能源</td>
+</tr>
+<tr>
+<td>三条线</td>
+<td>时间线：Optimus 明年 Q4、AI5 明年 Q2、FSD 力争本月获批；结构线：Optimus 约 80% / Cybercab 约 15% / 其余约 5%；约束线：芯片与量产能力是真瓶颈</td>
+</tr>
+<tr>
+<td>素材边界</td>
+<td>全片零提薪酬方案、股价与市值目标、财务数据；Q&amp;A 部分素材中断</td>
+</tr>
+</tbody>
+</table>
+    </section>
+    <article><h2 id="ch1"><span class="ch-num">01</span><span class="ch-title">开场主旨：要「星际迷航」，不要「终结者」</span></h2>
+<p>开场第一句是欢迎：欢迎到场的每一位，也欢迎在线上看直播的每一位（0:00）。接着他抛出全场的关键词——<strong>惊人的富足</strong>（amazing abundance）：我们要谈的是，为了创造一个惊人富足的未来我们正在做什么，以及为了加速它我们正在做什么（0:09）。</p>
+<p>然后是全场第一个结构性动作：<strong>先把「末日论」摆上台面，再把它翻过去。</strong> 这些年关于 AI、机器人或者超级智能（SI，superintelligence）的末日论调很多，这些担心不是没道理；但他想请大家也看看好的那一面——超级智能与机器人真正可能带来的正面结果相当令人兴奋（0:19–0:48）。他还给「超级智能」下了一个带调侃的界定：如果它把黎曼猜想解出来了，叫超级智能还算公道。</p>
+<p>接下来是本场最有信息量的一句判断：</p>
+<blockquote class="quote">
+<p><strong>讲者预测</strong>：最有可能的未来，其实是「普遍高收入」（universal high income），不是「基本收入」（basic income）——是<strong>高</strong>收入，高到任何人几乎可以得到他想要的任何东西（0:48）。</p>
+</blockquote>
+<p>分寸要说清：这是<strong>他对未来形态的预测</strong>，不是已发生的事实。他的用意也是自己说出来的——必须替人们勾勒出一个<strong>正面的未来图景</strong>，人们才会期待未来、才会在早上醒来时对「接下来会发生什么」感到兴奋（1:02）。这是<strong>预期管理</strong>：先给一个值得向往的目标，再谈怎么走过去。</p>
+<p>同一段里他留了刹车：我们不希望这件事更像一部吉恩·罗登贝瑞（Gene Roddenberry，《星际迷航》创作者）的电影，还是更像一部詹姆斯·卡梅隆（James Cameron，《终结者》导演）的电影——你们懂我的意思（1:21）。然后落成一句极短的对照：</p>
+<blockquote class="quote">
+<p>「我们不想要终结者，但我们确实想要星际迷航。」（we don't want Terminator, but we do want Star Trek，1:33）</p>
+</blockquote>
+<p>紧接着是当晚被投到大屏上的一句话，OCR 抓到的大字是「AN AGE OF AMAZING ABUNDANCE WHERE ANYONE CAN HAVE ANYTHING THEY CAN THINK OF」（约 1:57–2:09）。他用它对齐的未来是：人人都能拿到自己想要的东西、可以去探索星辰、可以进行各种惊人冒险——<strong>而你能做什么的极限，只剩下你的想象力</strong>（2:03）。</p>
+<p>这一段还有一处方法论动作：他问自己、也问身边的朋友——<strong>你能想象的最好的未来是什么？你想要的未来是什么？</strong>（2:17）理由是描述一个你不想要的未来很容易，但值得花点心思去描述理想的未来。他给出的第一个具体答案不是算力也不是车，而是医疗：一个每个人都能获得比今天任何人能拿到的最好的医疗还要好的未来；而<strong>超级智能机器人能够提供它，并且他认为这是唯一能提供它的东西</strong>（2:43–3:00）。这句话是他后面所有论证的支点：他不把机器人当产品讲，而是当成<strong>公共服务的供给方式</strong>讲。</p>
+<hr>
+<h2 id="ch2"><span class="ch-num">02</span><span class="ch-title">国债这条论证线：利息已经超过国防开支，出路在哪</span></h2>
+<p>从「你想要的未来」切到「你逃不掉的现实」，只用两句过渡。他说，我们当然也想要一个不被国债压垮的未来——这话听着轻松，但<strong>每年 2 万亿美元的预算赤字</strong>是相当可观的一个数字（3:07）。接着是本段最硬的一句比较：</p>
+<blockquote class="quote">
+<p>目前<strong>国债的利息支出，已经超过了花在国防和情报上的钱</strong>；它超过了国防——或者按现在的说法，超过了「战争部」（department of war）的预算（3:14）。</p>
+</blockquote>
+<p>两个地方必须小心。第一，<strong>「战争部」这个措辞是他当晚的原话</strong>（转写为 department of war，中文字幕同样落在这个词上），不是本文改写；它本身是一个措辞信号，本文原样记录、不加引伸，也不向其他语境迁移。第二，这句话是他引用宏观财政状况，其中「超过国防与情报支出」在转写里出现过一次自我修正。他没有给年份、没有给来源，全场也没有其他财政数字，所以只能写到「他引用了一个很大的数字」为止。</p>
+<p>然后是他给<strong>唯一出路</strong>的判断，也是全场第二条主线：</p>
+<blockquote class="quote">
+<p><strong>讲者的判断</strong>：走出这个困局的唯一办法，是<strong>超级智能软件加上机器人</strong>（super intelligent software combined with robotics，3:34）。他补了一句更直白的：说句实话，这是我唯一能看到的、通向一个好未来的路径。</p>
+</blockquote>
+<p>这里的论证链条是完整的：<strong>赤字很大（事实陈述）→ 利息超过国防（事实陈述）→ 唯一出路是超级智能软件加机器人（他的判断）</strong>。前两步是背景，第三步才是他真正要给股东大会的结论，所以必须被写成「讲者的判断」。</p>
+<p>顺着这条线他给公司定位：既然那是唯一的路，我们要做的就是<strong>采取那组能加速我们走向惊人富足的行动</strong>（4:06）——他说这就是特斯拉的目标。紧接着是一段与股东大会气氛不太一样的话：招人。如果场内外有人在考虑要不要来特斯拉工作，他想问一句：你想不想成为「建造一个惊人富足的未来」这件事的一部分？他认为这是一个相当好的、值得为之工作的目标（4:30–4:50）。然后直接发出邀请：如果你想帮助建造那个令人振奋的、不可思议的未来，<strong>请加入特斯拉</strong>（4:47）。</p>
+<p>他没讲薪资、没讲职位，讲的是<strong>使命的可参与性</strong>——全场唯一一次面向非股东听众直接喊话。</p>
+<hr>
+<h2 id="ch3"><span class="ch-num">03</span><span class="ch-title">年度成绩单：锂精炼、Semi 投产、第 1000 万辆车</span></h2>
+<p>进入年度回顾，他的开场句是「特斯拉团队度过了成绩不可思议的一年」（5:00）。接下来是一串按顺序念出的成绩单：</p>
+<p><strong>一、锂精炼厂建成。</strong> 他说我们建了锂工厂／锂精炼（5:04、5:52）。</p>
+<p><strong>二、自动驾驶车辆已上路运营，就在奥斯汀。</strong> 他提示台下：希望你们有机会去试试 Cybercab（赛博无人出租车），它显然是一辆<strong>没有方向盘、也没有踏板</strong>的车，而且在奥斯汀到处都是（5:10–5:24）。扩城节奏也念了出来：现在已在德州其他好几个城市，接下来去佛罗里达和这个国家的其他地区（5:30）。</p>
+<p><strong>三、Semi 开始生产。</strong> 原话是「我们承诺过要造一辆长续航、很棒的特斯拉 Semi，现在我们正在造这辆车」（5:40）。紧跟着一句带刺的话：曾经有一些<strong>很有名的人</strong>说过这种东西不可能做出来——我就不点名了——结果他们错了（5:47–5:58）。全场提到竞争者他一次都没有具名，这是唯一的处理方式。</p>
+<p><strong>四、车队累计交付超过 1000 万辆。</strong> 他专门为此致贺：这里面有大量的血汗与眼泪，这件事真的非常难（5:58–6:16）。</p>
+<p>四条之后是一个不在常规成绩单里的项目：<strong>飞行汽车</strong>，OCR 画面打出大标题「We made a flying car」（约 7:00）。他的讲法是先降预期再抬上去：「你可能已经注意到，我们造了一辆会飞的汽车。这挺疯狂，大多数人说这种东西不会存在；我觉得人们甚至没想象过能做这些动作的东西会存在——我连在电影里都没见过」（6:18–6:36）。然后是全场最值得记的细节之一，它暴露了讲者对观众心理的预判：</p>
+<blockquote class="quote">
+<p>「所以我们必须让现场有观众在，就为了证明这不是 AI（生成的）——因为它看起来太像了。」（7:04）</p>
+</blockquote>
+<p>他补了一句：这种东西光是「存在」本身，就够鼓舞人了；有些了不起的东西，你只是想让它存在于这个世界上，哪怕你自己没有一台（7:10–7:30）。接着是一个未来式的许诺：</p>
+<blockquote class="quote">
+<p><strong>讲者的预测</strong>：将来机器人应该能够做得让几乎每个人都拥有一辆飞行汽车，那会挺酷的（7:09–7:20）。</p>
+</blockquote>
+<p>最后他给演示本身做了一个诚实的限定：「还是很难相信这事真的发生了；<strong>那不是一次零风险的演示</strong>」（7:50）。这是典型的「演示 + 免责」：先把画面丢出来，再主动承认风险。演示所用的车型与平台他没有说明，技术细节与量产计划全场未提，留在附录 D。</p>
+<hr>
+<h2 id="ch4"><span class="ch-num">04</span><span class="ch-title">取舍：Model S/X 与 Cybertruck 的这笔账</span></h2>
+<p>年度成绩单之后是一个转折句：「随着我们走向未来，我们显然不得不对一些产品做出艰难的选择——它们本身是很棒的产品，但继续做下去的复杂度非常高」（7:42）。他给的原则是：<strong>我们必须把注意力集中在最重要的东西上，也就是自动驾驶运输和机器人</strong>（7:56）。在这条原则下他点了三个名字：Model S 和 Model X 是极好的车——但（话到这里就断了，没有再展开）；Cybertruck 也是一辆了不起的车（8:05–8:20）。转写把 Cybertruck 记成了 Sabotruck，属明显误识，以画面字幕与常识为准。</p>
+<p>接下来是全场最像「经营课」的一段。他先承认「我意识到这里会有很多问题，多半和 Cybertruck 有关」，说「它是一辆很棒的车」，紧接着「这么说吧」——然后给出一组对比：</p>
+<blockquote class="quote">
+<p><strong>同等复杂度下</strong>，造 Cybertruck 的那套复杂度，<strong>大概可以造出 5 倍数量的 Cybercab</strong>（8:50）。</p>
+<p>而且「我不是想当利润最大化者」，但是用 Cybercab 算，<strong>利润大约是 Cybertruck 的 10 倍</strong>（9:05）。</p>
+</blockquote>
+<p>然后他给出这套算法的落点：这是「考虑到股东的每股收益——一个我们某种程度上应该关心的事情」（9:14）。他反问「你想要比现在多 10 倍吗？」这时现场有人喊 <strong>「Save the Cybertruck！」（救救 Cybertruck）</strong>（9:21–9:33）。他的回应是先说「好吧好吧」，再说「这事……」，然后给出实际状态：</p>
+<blockquote class="quote">
+<p>「<strong>我们还没有关掉这条产线。</strong> 它会在未来一段时间内继续，但不会是永远。」（we haven't shut down the line yet… not infinity，9:47）</p>
+</blockquote>
+<p><strong>这笔账的完整链条是</strong>：产品很好（判断）→ 继续做复杂度太高（约束）→ 同等复杂度换 Cybercab 数量 5 倍、利润 10 倍（公司方口径）→ 要照顾每股收益（理由）→ 产线暂不关但会停（现状 + 预期）。必须标注：那两个倍数都是台上的口述比较，<strong>没有测算口径、没有时间范围、也没有单车成本，只能当方向性说法引用，不能当财务测算</strong>。</p>
+<p>借着「造车很难」，他顺势讲了一段他认为被行业系统性低估的东西：</p>
+<blockquote class="quote">
+<p>「造东西、把产量放大，<strong>它的难度是被严重低估的</strong>。」（Making things and scaling production is underrated in terms of its difficulty，10:14）</p>
+</blockquote>
+<p>他举电影做类比：很多电影讲一个发明家在车库里搞出新产品，喊一声「尤里卡」，然后突然就一年造 100 万台了——他想说「等一下，<strong>从样机到年产百万台，是真的非常难</strong>」（10:41）。他还自陈：我参与的产线种类大概比历史上任何一个人都多，所以对制造和管理复杂供应链的难度有很深的体会；<strong>扩大产量实在太难了</strong>（10:50–11:10）。这一段是在<strong>给后面所有时间表做铺垫</strong>：他先说制造难，后面讲 Optimus 明年 Q4 规模化时，「难」这个前提就已经立住了。</p>
+<hr>
+<h2 id="ch5"><span class="ch-num">05</span><span class="ch-title">能源三支柱：太阳能、储能、电动交通</span></h2>
+<p>「除了把运输规模化，可持续能源未来的另一个重要支柱，是发电」（11:22）。他先给了一个时间尺度：要有一个可持续能源的未来，你可以把眼光放到你能想象得那么远——大概到太阳变成红巨星之前，我猜也就是 50 亿年左右，「所以别憋气等着」（11:43–11:58）。这个玩笑其实在做一件事：<strong>把「可持续」的尺度从政治周期改成天文尺度</strong>。</p>
+<p>然后是定义式的三句话，全场最干净的一个框架：</p>
+<blockquote class="quote">
+<p>你用<strong>太阳能</strong>发电 → 你需要<strong>电池包</strong>把电存起来，这样晚上也有太阳能电用 → 然后你还要有<strong>电动交通</strong>。如果你有这三根支柱（those three pillars），你就有了一个可持续能源的未来（11:30–12:00）。</p>
+</blockquote>
+<p><strong>之后是四条正在做的动作</strong>：</p>
+<ol>
+<li><strong>太阳能产能</strong>：正在大幅扩大太阳能方面的活动，目标是<strong>在美国建 100 吉瓦（100GW）的太阳能产能</strong>（12:11）。</li>
+<li><strong>Powercore（电力电子）</strong>：做了个叫 Powercore 的东西，用来大幅简化「从太阳能和电池包到电网电力」之间的电力电子设备——或者说变压器；应该给大家看一眼「Powercore 之前和之后」的对比图，它把现场大幅简化、某种程度上也变好看了（12:20–12:45）。最通俗的一句解释是：<strong>所谓电力电子，就是能替代变电站的东西</strong>（12:40）。</li>
+<li><strong>充电网络与电池自产</strong>：超级充电网络在全球大幅扩张，有给 Semi 用的 Megacharger，有自产的磷酸铁锂（LFP）电池，在德州有新的大型 Megapack 工厂，还有就在本地的阴极（cathode）工厂（12:50–13:30）。</li>
+<li><strong>垂直整合的理由</strong>：这样一来，我们能够生产电池包的<strong>所有要素</strong>、并且保证供应链的可及性——对一个「几乎每一件产品都涉及电池」的公司来说极其重要（13:39）。</li>
+</ol>
+<p>同段画面字幕还给出四条硬信息（OCR，约 11:27–12:45）：Powershare 现在随所有新特斯拉提供；Megacharger 可以给 Semi 充电；Megapack 使用美国制造的 LFP 电芯；休斯顿 Megafactory 生产 Megapack 3。另有标题行「Powercore is transforming energy conversion」。这几条来自画面而非口播。</p>
+<p>再往下一段是被低估得最厉害的一条叙事：<strong>Crystal Sun（水晶太阳）</strong>。画面标题是「Making solar abundant across the U.S.」，口播是「这就是 Crystal Sun 的产品长什么样，它会在德州建造，我觉得看着挺酷」（13:50–14:10）。他随后给出一个体量参照：</p>
+<blockquote class="quote">
+<p>「所以 100 吉瓦合计下来，大概会是 <strong>1500 万平方英尺</strong>——这还只是建筑的占地面积。」（14:27）</p>
+</blockquote>
+<p>然后是本场最像口号、其实是定义的一句话：</p>
+<blockquote class="quote">
+<p>「基本上，<strong>这就是把沙子变成可持续能源所必需的东西</strong>。」（14:40）</p>
+</blockquote>
+<p>最后他把这条线接回公司的历史起点：这一路可以追溯到<strong>我在 2006 年写的「大师计划 1」</strong>（Master Plan 1）——回头看那份 20 年前的老计划，太阳能本来就是关键要素之一，而我们现在要把它<strong>在规模上变成真的</strong>（14:52–15:17）。</p>
+<p>能源这一章的结构因此是完整的：<strong>尺度（50 亿年）→ 框架（三支柱）→ 四件在做的事 → 体量（1500 万平方英尺）→ 本质（把沙子变成能源）→ 出处（2006 年大师计划）</strong>。需要留意的是，100GW 与同页画面字幕的「100 megawatts」相互冲突，本文取口播的 100GW，冲突处列入附录 D，<strong>不引用那个兆瓦数字</strong>。</p>
+<hr>
+<h2 id="ch6"><span class="ch-num">06</span><span class="ch-title">FSD：团队改名「超级智能团队」，170 万付费用户，7 倍安全</span></h2>
+<p>「我猜这个房间里的大多数人、以及外面世界上的很多人，都试过特斯拉的全自动驾驶（FSD）」（15:17）。他用这句把话题从能源切到软件。</p>
+<p><strong>第一个动作是改名。</strong> 他说：特斯拉 AI 团队，现在叫<strong>特斯拉超级智能团队</strong>（15:32）。他顺着这个名字给了一句解释，也是这一章的核心判断：</p>
+<blockquote class="quote">
+<p>「所以我认为『超级』这个词是适用的——因为它的安全性，最终会达到<strong>比人类安全 100 倍</strong>。」（转写 15:45；画面字幕同样落在 FSD V15 与安全倍数上）</p>
+</blockquote>
+<p><strong>第二个数字是用户规模</strong>：现在有 <strong>170 万付费 FSD 客户</strong>（16:07）。紧接着他描述了一个体验目标：我们非常接近这样一个点——<strong>你可以坐在车里睡着，醒来就到目的地了</strong>（15:56–16:05）。措辞是「非常接近」，不是「已经做到」。</p>
+<p><strong>第三部分是批准预期，必须严格标注性质。</strong> 原话是「这事儿得祈祷一下（fingers crossed），但我们认为大概会拿到欧洲的批准——<strong>FSD 的欧盟全域批准，以及中国的批准，就在这个月</strong>」（16:40）。这是<strong>演讲当日的预期</strong>，不是已发生的事实，本文一律写成「他在演讲中预期本月拿到欧盟与中国批准」；素材到结束都没有出现兑现信息，附录 D 中单列。</p>
+<p><strong>第四部分是他给 FSD 上的价值刻度</strong>，数据最密，也最需要写清层级：</p>
+<ul>
+<li>现状：<strong>监督版 FSD 比纯人工驾驶的每英里事故率安全 7 倍</strong>（17:04）。</li>
+<li>预期一：这个数字<strong>会超过 10 倍</strong>。</li>
+<li>预期二：<strong>最终达到 100 倍</strong>。</li>
+<li>换算成生命：全球每年大约有 <strong>100 万人</strong>死于交通事故，这件事最终可以<strong>每年救回接近 100 万人、并防止 1000 万起严重伤害</strong>（17:18）。</li>
+</ul>
+<p>同时段画面给出了一组背景数据（OCR，约 16:51）：<strong>180 亿英里以上（18B+）的驾驶经验</strong>、<strong>10.55m</strong>、<strong>参与时比自己开安全 7 倍（7x safer when engaged）</strong>、覆盖 <strong>19 个国家</strong>且仍在扩张。画面还有一组场景标签：为骑行者停车、在环岛避让碰撞、为被遮挡的行人停车、为急救车辆让路、回应骑行者的手势信号、为警车变道、为大型卡车倒车让行、在暴雨中行驶、在窄街通行——这构成一份「能力清单」，本文按画面记录。另有「Europe launch」与「FSD V15」两处标签。</p>
+<p><strong>分寸提醒</strong>：7 倍是现状（公司方口径），10 倍与 100 倍是<strong>讲者的预测</strong>，「100 万人／1000 万起伤害」是<strong>全球事故总量的量级引用</strong>加他的换算，不是实测结论。三者必须分层写。</p>
+<hr>
+<h2 id="ch7"><span class="ch-num">07</span><span class="ch-title">Cybercab 制造：每 10 秒一辆，也许每 5 秒</span></h2>
+<p>「接下来讲一点 Cybercab 的细节」（17:51）。这段讲的不是产品参数，而是<strong>制造方法</strong>——很容易被跳过去，却正是这一章的信息量所在。</p>
+<p>他的原话链条是：为了 Cybercab，我们实际上<strong>开发了一种全新的制造方法</strong>，它允许的制造节拍远高于汽车工厂通常可能的水平；这是一种<strong>革命性的造车方式</strong>，是为这个目标设计的（17:51–18:05）。然后给出节拍目标：</p>
+<blockquote class="quote">
+<p><strong>讲者的预测</strong>：我认为我们最终可能做到<strong>每 10 秒一辆车</strong>，并且<strong>有可能做到每 5 秒一辆</strong>（18:09）。</p>
+</blockquote>
+<p><strong>这个数字意味着什么，他没有算，我们也不替他算。</strong> 他全场没有给 Cybercab 的产能、成本、单价，也没给 Robotaxi 的收入数据；因此只能停在「节拍目标」这一层，绝不能反推年产辆数写进正文。</p>
+<p><strong>第二段是扩城节奏</strong>：Cybercab 正在德州很多城市扩张运营，而且「几乎每一天，Cybercab——或者更宽泛地说，robotaxi——的运营区域都在扩大」；「很快我们会有拉斯维加斯，还会有亚利桑那」（18:32–18:46）。它给出的是<strong>一个可观察的进度指标</strong>：不是产量，而是运营区域的扩张频率。</p>
+<p><strong>第三段是安全记录</strong>，也是这一章最需要精确限定的一句：</p>
+<blockquote class="quote">
+<p>「到目前为止，就我们所知，robotaxi <strong>零受伤</strong>。」（18:53）</p>
+</blockquote>
+<p>他紧跟着补了一句让人印象很深的话：</p>
+<blockquote class="quote">
+<p>「<strong>比零更好是很难的。</strong>」（18:59）</p>
+</blockquote>
+<p>分寸必须写清：它是<strong>公司自述的现状记录</strong>，限定词是「就我们所知」（that we're aware of），不是独立第三方的统计结论；修辞效果值得记，但事实强度只到「演讲中自述」。</p>
+<p>这一章是<strong>方法 → 节拍 → 扩城 → 安全</strong>四段，整章没有一句车型规格——不是漏读，而是素材本身如此。</p>
+<hr>
+<h2 id="ch8"><span class="ch-num">08</span><span class="ch-title">Optimus：长期占收入约 80%，一年后能买到</span></h2>
+<p>「说到 Optimus——是的，Optimus 很酷」（19:07）。这一章是全场对公司未来形态讲得最直白的一段。</p>
+<p><strong>第一段是收入结构，必须在句首就标明性质。</strong> 他的原话是「我猜（my guess）长期来看，Optimus 大概是特斯拉收入的 80%；Cybercab，这些只是粗略的猜测（rough guesses），大概是 15%；其余所有东西大约占 5%」（19:07–19:25）。他补了一句为什么 5% 也不能小看：因为那是「一个大数字的 5%」。然后是本段的总判断：</p>
+<blockquote class="quote">
+<p><strong>讲者的判断</strong>：公司的价值将主要由 Optimus 决定（19:36）。画面小标题给的是「Robots, assemble」与「OPTIMUS MANUFACTURING」。</p>
+</blockquote>
+<p><strong>第二段是情感化的市场验证。</strong> 他说，这本来也是「惊人未来」的一部分——<strong>谁不想要一个属于自己的 C-3PO 或者 R2-D2 呢？</strong>（19:49）然后补了一个非常具体的场景：我有很多朋友问我「我什么时候能有一台 Optimus」，我说——<strong>「大概一年后吧。」</strong>（20:05）</p>
+<p><strong>第三段讲的是「为什么机器人难」，是全场技术含量最高的部分。</strong> 他说：<strong>做一个机器人演示相当容易，但要让一台机器人真正在现实世界里工作——没有工程师在旁边看着、可靠性和耐久性更高——是一个超级难的问题</strong>（20:15–20:44）。这需要在<strong>机电层面</strong>解决一大堆问题。他随后举了一个极有说服力的例子：</p>
+<blockquote class="quote">
+<p>人体有一件事是机器人没有的，那就是<strong>自我修复</strong>。比如你的手如果没有自我修复能力，很快就会磨损报废；但机器人<strong>没有自我修复</strong>。所以做出<strong>能长期使用的灵巧手</strong>，其实是一个非常困难的技术问题。（20:44–21:05）</p>
+</blockquote>
+<p>这个例子说明了「人形机器人」真正的硬约束不在算力，而在<strong>机械件的寿命与可维护性</strong>——这是全场唯一一处把问题下沉到物理层面的地方。</p>
+<p><strong>第四段是产线与芯片的三个时间点，都要标成预期</strong>：产线方面，已经开始在<strong>弗里蒙特（Fremont）</strong>把产线拉起来，这条线<strong>最终的目标是年产 100 万台</strong>（21:10）；芯片方面，<strong>AI5 芯片有望在明年第二季度（Q2）达到量产</strong>，他说「这是我们的预期」，AI5 将给 Optimus 提供多得多的智能（21:26）；培训方面，有<strong>「Optimus 学院」（Optimus Academy）</strong>教 Optimus 做各种任务，整体进展顺利（21:39–21:50）。</p>
+<p><strong>第五段是全场的「元判断」——制造难度。</strong> 回到制造这一侧：<strong>Optimus 的制造实际上比造出 Optimus 的原型难得多</strong>。原话是最常被引用的一句：</p>
+<blockquote class="quote">
+<p>「<strong>为 Optimus 扩大制造规模，比一开始设计 Optimus 至少难 10 倍。</strong>」（22:10）</p>
+</blockquote>
+<p>他解释这 10 倍难在哪里：<strong>Optimus 里几乎每一个零件都是新的</strong>，要么自己做，要么找供应商、再<strong>教供应商怎么做这些零件</strong>（22:16）。他说这很难，但也是他有信心能解决的问题。最后给出规模化的时间点：</p>
+<blockquote class="quote">
+<p><strong>讲者的预期</strong>：我预计我们会有一台非常有用的机器人，<strong>并且大约在明年第四季度（Q4）实现规模化制造</strong>（22:38）。</p>
+</blockquote>
+<p>这一章的逻辑链是：<strong>收入结构判断（80/15/5）→ 需求侧想象（C-3PO）→ 交付时点（约一年后）→ 技术难点（无自我修复、灵巧手寿命）→ 产线（Fremont，目标百万台/年）→ 芯片（AI5，明年 Q2 量产）→ 培训（Optimus 学院）→ 元判断（量产比设计难 10 倍）→ 时间表（明年 Q4 规模化）</strong>。全场关于 Optimus 的售价、成本与订单量，一概没有。</p>
+<hr>
+<h2 id="ch9"><span class="ch-num">09</span><span class="ch-title">芯片与 Terafab：没有大脑的 Optimus 只是人体模型</span></h2>
+<p>「对我们的自动驾驶车、对 Optimus 来说都非常重要的一件事，是让 Optimus 能够思考所必需的那些芯片」（22:49）。这一章从一个定义式的比喻开始，也是全场最短、最锋利的一句：</p>
+<blockquote class="quote">
+<p>「<strong>没有心智、没有大脑的 Optimus，本质上只是一个橱窗里的人体模型。</strong>」（23:09）</p>
+</blockquote>
+<p>这句话的作用是重新排序瓶颈。前面几章讲的都是机器人本身（手、产线、机电），这一章他把话锋一转：<strong>真正的卡点在芯片上</strong>。他的原话是：能够提供足够的 AI 芯片让 Optimus、Cybercab 与 robotaxi 扩大规模是极其重要的；<strong>这就是为什么我们需要 Terafab</strong>（23:27）。接下来是对供应链的判断，涉及外部供应商，分寸要格外注意：</p>
+<blockquote class="quote">
+<p><strong>演讲方的判断</strong>：我们实际上认为，<strong>按目前配置的半导体供应链，长期来看无法提供足够多的芯片来支撑 Optimus 的扩张</strong>；所以 Terafab 对这件事是<strong>必需的</strong>（23:47）。</p>
+</blockquote>
+<p>同一段里提到了另一个项目：<strong>Dojo 3</strong>，原话只有一句「这是一个非常重要的项目」，指的是超级智能的训练（23:59）。<strong>Dojo 3 全场没有任何参数</strong>，本文只记录提及，不补充任何规格。</p>
+<p>然后是全场体量最大的一个说法，也是最需要谨慎的一处：</p>
+<blockquote class="quote">
+<p>「我们预计这会是<strong>地球上最大的建筑</strong>。」（24:01）；他说这是一种 <strong>gigastructure，或者说 terastructure</strong>（千兆级／太级结构），「地球上任何类型的最大的建筑」。</p>
+</blockquote>
+<p><strong>这里必须停一下</strong>：转写在这一处跟了一个面积极大的数字，<strong>这个数字既与常识严重冲突、也与画面字幕对不上</strong>，属典型的误识加口播失真（按底稿要求，连这个数字本身都不转写出来，以免被单独摘走）。<strong>面积数字一律不引用</strong>；正文只保留「他称它将是地球上最大的建筑」这一表述，并在附录 D 说明为什么不给数字。</p>
+<p><strong>选址与进度</strong>（画面标签比口播更清楚）：画面标题行是「<strong>Securing semiconductor supply</strong>」（保障半导体供应），标签有「<strong>Austin Chip Fab</strong>」与「<strong>Terafab</strong>」；口播则是：我们在 <strong>Giga Texas 园区</strong>正在建<strong>研究用晶圆厂</strong>（research fab，转写为 research valve，属误识）；并且<strong>已经在德州 Gibbons Creek 开始 Terafab 建设的早期阶段</strong>（24:19–24:27）。</p>
+<p>他给这一章的收尾是全场唯一一次把商业项目拔到国家层面：</p>
+<blockquote class="quote">
+<p>「这是一个巨大的项目，但也是一个必要的项目。而且我认为，它最终可能会成为<strong>未来对美国国家安全最重要的事情之一</strong>。」（24:41）</p>
+</blockquote>
+<p><strong>边界</strong>：Terafab 全场<strong>没有投资额、没有晶圆产能、没有时间表</strong>；「国家安全」是他的定位判断，本文客观记录，不引伸到其他国家的语境，也不做政治解读。</p>
+<hr>
+<h2 id="ch10"><span class="ch-num">10</span><span class="ch-title">收尾与致谢：素材在问答环节中断</span></h2>
+<p>全场最后一段是致谢，结构朴素，没有新信息，但有几个细节值得留。</p>
+<p>第一句是对团队的：「我只想说，<strong>衷心感谢</strong>让这一切发生的特斯拉团队成员，也感谢在这段时间里支持我们的特斯拉股东。非常感谢你们。」（24:48–25:08）</p>
+<p>第二句是画面收尾大字「<strong>This is a world of amazing abundance</strong>」（这是一个惊人富足的世界，约 24:50），与开场的「AN AGE OF AMAZING ABUNDANCE」首尾呼应——整场演讲的书挡就是同一个词。</p>
+<p>第三句是：「<strong>那么如果有人有问题，我们可以进入问答环节。</strong>」（25:08）</p>
+<p><strong>素材到这里就中断了</strong>：转写最后几段只剩「Hello」「Okay」这样的零碎口语（25:22–25:24），OCR 最后几帧也只剩画面元素。因此<strong>问答部分全场无内容可整理</strong>，本文不猜、不补。这也是为什么这份文稿是 10 章——不是我们删了，而是素材到此为止。</p>
+<hr>
+<h2 id="ch11"><span class="ch-num">附录 A</span><span class="ch-title">金句集</span></h2>
+<p>以下按时间顺序排列，逐字英文取自音频转写，中文以画面硬字幕为准、个别处按语义润色。</p>
+<ol>
+<li><strong>0:48</strong>「the most likely future is actually universal high income, not basic income, high income, where anyone can really have almost anything they want」</li>
+</ol>
+<p>——最有可能的未来其实是「普遍高收入」，不是「基本收入」，是<strong>高</strong>收入——高到任何人几乎可以得到他想要的任何东西。</p>
+<ol>
+<li><strong>1:33</strong>「we don't want Terminator, but we do want Star Trek」</li>
+</ol>
+<p>——我们不想要终结者，但我们确实想要星际迷航。</p>
+<ol>
+<li><strong>2:03</strong>「the limit of what you can do is only your imagination」</li>
+</ol>
+<p>——你能做什么的极限，只剩下你的想象力。</p>
+<ol>
+<li><strong>3:00 / 3:34</strong>「super intelligence robots can provide that. And I think it's the only thing that can provide that」／「the only way out of it is super intelligent software combined with robotics」</li>
+</ol>
+<p>——超级智能机器人能够提供「比今天任何人能得到的最好的医疗还要好的医疗」，而且这是唯一能提供它的东西；走出国债困局的唯一办法，是超级智能软件加上机器人。</p>
+<ol>
+<li><strong>7:04 / 7:50</strong>「we had to have an audience there just to prove that it's not AI, because it looks like it」／「that was not a zero risk demo」</li>
+</ol>
+<p>——我们必须让现场有观众在，就为了证明这不是 AI 生成的，因为它看起来太像了；那不是一次零风险的演示。</p>
+<ol>
+<li><strong>9:05 / 9:47</strong>「about ten times the profit of the Cybertruck with cybercabs」／「we haven't shut down the line yet… it will continue for some period of time into the future. Not infinity」</li>
+</ol>
+<p>——用 Cybercab 算，利润大约是 Cybertruck 的 10 倍；我们还没有关掉这条产线，它会在未来一段时间内继续，但不会是永远。</p>
+<ol>
+<li><strong>14:40</strong>「it's what's necessary in order to turn sand into sustainable energy」</li>
+</ol>
+<p>——这正是把沙子变成可持续能源所必需的东西。</p>
+<ol>
+<li><strong>15:45 / 17:18</strong>「ultimately going to be 100 times safer than a human」／「roughly a million lives lost every year worldwide to traffic accidents… could ultimately save something close to a million lives a year and prevent 10 million serious injuries a year」</li>
+</ol>
+<p>——（FSD）最终会比人类安全 100 倍；全球每年大约有 100 万人死于交通事故，这件事最终可能每年救回接近 100 万人，并防止 1000 万起严重伤害。</p>
+<ol>
+<li><strong>18:53 / 18:59</strong>「thus far, zero injuries that we're aware of with regard to the robot cabs… it's hard to get better than zero」</li>
+</ol>
+<p>——到目前为止，就我们所知，robotaxi 零受伤；而比零更好是很难的。</p>
+<ol>
+<li><strong>19:07 / 19:36</strong>「my guess is long term Optimus is probably 80% of Tesla's revenue… cybercab probably 15%… and everything else will be about 5%」／「the company's value will be predominantly Optimus」</li>
+</ol>
+<p>——我猜长期来看，Optimus 大概是特斯拉收入的 80%、Cybercab 大概 15%、其余约 5%；公司的价值将主要由 Optimus 决定。</p>
+<ol>
+<li><strong>22:10</strong>「scaling manufacturing for Optimus is at least 10 times harder than designing Optimus in the first place」</li>
+</ol>
+<p>——为 Optimus 扩大制造规模，比一开始设计 Optimus 至少难 10 倍。</p>
+<ol>
+<li><strong>24:41</strong>「I think it may end up being one of the most important things for US national security in the future」</li>
+</ol>
+<p>——我认为它最终可能会成为未来对美国国家安全最重要的事情之一。（指 Terafab）</p>
+<ol>
+<li><strong>画面大字（约 1:57、24:50）</strong>「AN AGE OF AMAZING ABUNDANCE WHERE ANYONE CAN HAVE ANYTHING THEY CAN THINK OF」／「This is a world of amazing abundance」</li>
+</ol>
+<p>——一个惊人富足的时代：在那里，任何人都能拥有他能想到的任何东西。／这是一个惊人富足的世界。</p>
+<hr>
+<h2 id="ch12"><span class="ch-num">附录 B</span><span class="ch-title">术语与专有名词对照表</span></h2>
+<table>
+<thead>
+<tr>
+<th>英文 / 原文</th>
+<th>中文 / 说明（按演讲口径）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>amazing abundance（AA）</td>
+<td>惊人的富足；全场主轴词，开场即出现，也是收尾大屏的同一句话</td>
+</tr>
+<tr>
+<td>universal high income</td>
+<td>普遍高收入；讲者预测的未来形态，强调是「高收入」而不是「基本收入」（basic income）</td>
+</tr>
+<tr>
+<td>superintelligence（SI）</td>
+<td>超级智能；他用「把黎曼猜想解出来」当门槛调侃，公司 AI 团队亦已更名为超级智能团队</td>
+</tr>
+<tr>
+<td>Star Trek / Terminator</td>
+<td>星际迷航 / 终结者；用作「想要的未来 vs 不想要的未来」的对照</td>
+</tr>
+<tr>
+<td>department of war</td>
+<td>「战争部」；他当晚用来指国防预算的原话措辞，本文客观记录、不引伸</td>
+</tr>
+<tr>
+<td>Cybercab / robotaxi</td>
+<td>赛博无人出租车 / 无人出租车（泛指）；前者无方向盘、无踏板，在奥斯汀等地运营，采用了新的制造方法</td>
+</tr>
+<tr>
+<td>Cybertruck</td>
+<td>赛博卡车；他称其为很棒的车，但因复杂度高而面临取舍，现场有人喊「Save the Cybertruck」</td>
+</tr>
+<tr>
+<td>Model S / Model X</td>
+<td>他称其为「极好的车」，随后话锋转向取舍</td>
+</tr>
+<tr>
+<td>Semi</td>
+<td>特斯拉半挂卡车；已开始生产，承诺的是长续航版本，配 Megacharger 充电</td>
+</tr>
+<tr>
+<td>lithium refinery / cathode factory</td>
+<td>锂精炼 / 阴极工厂；前者是年度成绩单第一条，后者就在 Giga Texas 本地，同属电池垂直整合</td>
+</tr>
+<tr>
+<td>LFP / iron phosphate battery</td>
+<td>磷酸铁锂电池；自产，Megapack 使用美国制造的 LFP 电芯</td>
+</tr>
+<tr>
+<td>Megapack / Megafactory</td>
+<td>大型储能产品；休斯顿 Megafactory 现在生产 Megapack 3</td>
+</tr>
+<tr>
+<td>Powercore / Crystal Sun / Master Plan 1</td>
+<td>可替代变电站的电力电子；太阳能产能项目（画面标题「Making solar abundant across the U.S.」）；2006 年的「大师计划 1」</td>
+</tr>
+<tr>
+<td>FSD / supervised FSD</td>
+<td>全自动驾驶 / 监督版；版本迭代到 V15，付费用户 170 万，他给的现状是监督版比人工驾驶安全 7 倍</td>
+</tr>
+<tr>
+<td>Tesla Superintelligence team / AI5 chip</td>
+<td>特斯拉超级智能团队（原 AI 团队）；AI5 芯片预期明年 Q2 量产，为 Optimus 提供智能</td>
+</tr>
+<tr>
+<td>Optimus / Optimus Academy</td>
+<td>擎天柱（人形机器人）/ Optimus 学院；长期收入占比预估、Fremont 产线、AI5 芯片均围绕它展开</td>
+</tr>
+<tr>
+<td>self-repair / dexterous hands</td>
+<td>自我修复 / 灵巧手；人体有自我修复而机器人没有，被他用来解释灵巧手为什么难做</td>
+</tr>
+<tr>
+<td>mannequin</td>
+<td>人体模型；用来形容「没有大脑的 Optimus」</td>
+</tr>
+<tr>
+<td>Terafab / TeraFab</td>
+<td>太拉工厂；芯片自造项目，他称其为必需，并预计将是地球上最大的建筑</td>
+</tr>
+<tr>
+<td>Dojo 3</td>
+<td>项目名；仅一句「非常重要的项目」，指超级智能的训练，无任何参数</td>
+</tr>
+<tr>
+<td>Austin Chip Fab / research fab / Giga Texas / Gibbons Creek</td>
+<td>奥斯汀芯片厂、Giga Texas 园区内的研究用晶圆厂（转写误作 research valve）、Terafab 早期施工地点 Gibbons Creek</td>
+</tr>
+<tr>
+<td>gigastructure / terastructure</td>
+<td>千兆级结构 / 太级结构；他用来形容 Terafab 的量级，也是全场唯一一次把商业项目拔到国家层面（national security）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch13"><span class="ch-num">附录 C</span><span class="ch-title">数字与时间表一览</span></h2>
+<h3>C-1　按时间点排（mm:ss 为转写时间轴）</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>内容</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:09 / 0:48</td>
+<td>「惊人的富足」；预测最可能的未来是「普遍高收入」而非「基本收入」</td>
+<td>主旨／<strong>预测</strong></td>
+</tr>
+<tr>
+<td>2:43–3:00</td>
+<td>超级智能机器人是唯一能提供「超越今天最好医疗」的东西</td>
+<td><strong>判断</strong></td>
+</tr>
+<tr>
+<td>3:07 / 3:14</td>
+<td>每年 2 万亿美元预算赤字；国债利息超过国防（「战争部」）预算</td>
+<td>宏观引用</td>
+</tr>
+<tr>
+<td>3:34</td>
+<td>唯一出路＝超级智能软件＋机器人</td>
+<td><strong>判断</strong></td>
+</tr>
+<tr>
+<td>5:04–5:30</td>
+<td>锂精炼厂建成；Cybercab 在奥斯汀运营，扩至德州多城与佛罗里达</td>
+<td>已实现／进行中</td>
+</tr>
+<tr>
+<td>5:40 / 5:58</td>
+<td>Semi 开始生产；特斯拉车队超过 1000 万辆</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>6:18–7:50</td>
+<td>飞行汽车演示；自称「不是零风险演示」；预测将来机器人能让几乎人人拥有飞行汽车</td>
+<td>演示（无规格）／<strong>预测</strong></td>
+</tr>
+<tr>
+<td>7:42–8:05</td>
+<td>Model S/X 与 Cybertruck 的取舍；聚焦自动驾驶运输与机器人</td>
+<td>取舍</td>
+</tr>
+<tr>
+<td>8:50 / 9:05</td>
+<td>同等复杂度可造 5 倍数量的 Cybercab；用 Cybercab 算利润约为 Cybertruck 的 10 倍</td>
+<td>公司方口径</td>
+</tr>
+<tr>
+<td>9:47</td>
+<td>Cybertruck 产线尚未关闭，会延续一段时间但「不会是永远」</td>
+<td>现状＋预期</td>
+</tr>
+<tr>
+<td>10:14 / 10:41</td>
+<td>「造东西与放大产量的难度被严重低估」；从样机到年产百万台极难</td>
+<td>判断</td>
+</tr>
+<tr>
+<td>11:30 / 11:43</td>
+<td>可持续能源三支柱；太阳变红巨星前还有约 50 亿年</td>
+<td>框架／尺度引用</td>
+</tr>
+<tr>
+<td>12:11 / 12:40</td>
+<td>目标在美国建 100GW 太阳能产能；Powercore＝可替代变电站的电力电子</td>
+<td>公司目标／产品定义</td>
+</tr>
+<tr>
+<td>14:27–14:52</td>
+<td>100GW 对应约 1500 万平方英尺占地；「把沙子变成可持续能源」；追溯到 2006 年「大师计划 1」</td>
+<td>公司方口径／主旨／出处</td>
+</tr>
+<tr>
+<td>15:32 / 16:07</td>
+<td>AI 团队更名为特斯拉超级智能团队；170 万付费 FSD 用户</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>15:45 / 17:13</td>
+<td>FSD 最终比人类安全 100 倍</td>
+<td><strong>预测</strong></td>
+</tr>
+<tr>
+<td>16:40</td>
+<td>预期「本月」获欧盟全域与中国批准</td>
+<td><strong>预测（未见兑现）</strong></td>
+</tr>
+<tr>
+<td>16:51（画面）</td>
+<td>180 亿英里以上经验；10.55m；参与时 7 倍安全；19 个国家</td>
+<td>画面数据</td>
+</tr>
+<tr>
+<td>17:04 / 17:18</td>
+<td>监督版 FSD 比纯人工驾驶安全 7 倍；全球每年约 100 万人死于车祸，可救近 100 万、防 1000 万重伤</td>
+<td>现状（公司方口径）＋换算</td>
+</tr>
+<tr>
+<td>17:51–18:09</td>
+<td>Cybercab 采用革命性的新制造方法；每 10 秒一辆，可能每 5 秒一辆</td>
+<td>方法／<strong>预测</strong></td>
+</tr>
+<tr>
+<td>18:32–18:53</td>
+<td>德州多城运营；即将进入拉斯维加斯与亚利桑那；Robotaxi 至今零受伤</td>
+<td>进行中／现状（自述）</td>
+</tr>
+<tr>
+<td>19:07 / 19:36</td>
+<td>长期 Optimus 约 80%、Cybercab 约 15%、其余约 5%；公司价值将主要来自 Optimus</td>
+<td><strong>粗略猜测／判断</strong></td>
+</tr>
+<tr>
+<td>20:05 / 20:44</td>
+<td>Optimus 大约一年后可以买到；机器人没有自我修复，灵巧手寿命是硬约束</td>
+<td><strong>预测</strong>／技术判断</td>
+</tr>
+<tr>
+<td>21:10 / 21:26 / 21:39</td>
+<td>Fremont 产线目标年产 100 万台；AI5 芯片预期明年 Q2 量产；Optimus 学院</td>
+<td>公司目标／<strong>预测</strong>／进行中</td>
+</tr>
+<tr>
+<td>22:10–22:38</td>
+<td>为 Optimus 扩大制造比设计至少难 10 倍；几乎每个零件都是新的；明年 Q4 规模化制造</td>
+<td>判断／现状／<strong>预测</strong></td>
+</tr>
+<tr>
+<td>23:09 / 23:47</td>
+<td>没有大脑的 Optimus 只是人体模型；现有半导体供应链长期供不上 Optimus，Terafab 必需</td>
+<td>判断／<strong>演讲方判断</strong></td>
+</tr>
+<tr>
+<td>23:59 / 24:01</td>
+<td>提及 Dojo 3（无参数）；称 Terafab 将是「地球上最大的建筑」（<strong>面积数字不引用</strong>）</td>
+<td>提及／<strong>不引用</strong></td>
+</tr>
+<tr>
+<td>24:19–24:41</td>
+<td>Giga Texas 内的研究用晶圆厂；Gibbons Creek 早期施工；芯片自造或成美国国家安全最重要的事之一</td>
+<td>进行中／定位判断</td>
+</tr>
+<tr>
+<td>25:08</td>
+<td>致谢后进入 Q&amp;A（<strong>素材中断</strong>）</td>
+<td>素材边界</td>
+</tr>
+</tbody>
+</table>
+<h3>C-2　按「兑现状态」分三堆</h3>
+<ul>
+<li><strong>已实现</strong>（据演讲自述）：车队超 1000 万辆；Semi 开始生产；锂精炼与 LFP 自产；Cybercab 在奥斯汀运营；170 万付费 FSD 用户；FSD V15；AI 团队更名超级智能团队。</li>
+<li><strong>进行中</strong>（据演讲自述）：1500 万平方英尺太阳能产能（Crystal Sun）；Fremont Optimus 产线；Terafab 早期施工；Cybercab 扩城（拉斯维加斯、亚利桑那）。</li>
+<li><strong>预测／公司目标</strong>（必须标注）：普遍高收入；Optimus 明年 Q4 规模化；AI5 明年 Q2 量产；Optimus 约一年后可买到；Cybercab 每 10 秒、可能每 5 秒一辆；FSD 最终安全 100 倍；长期收入结构 80/15/5；机器人能让几乎人人拥有飞行汽车；「本月」拿到欧盟与中国 FSD 批准（<strong>未见兑现</strong>）。</li>
+</ul>
+<h3>C-3　全场没有出现的数字（写稿时的边界）</h3>
+<p>薪酬方案、股价或市值目标、任何财务数据（营收／利润／毛利）、储能部署 GWh、Semi 与 Model 3/Y 的产量、Roadster 2、Cybercab 的产能／成本／单价／robotaxi 收入、Optimus 的售价／成本／订单量／爬坡曲线、Terafab 的投资额／晶圆产能／时间表、飞行汽车的技术细节与量产计划——<strong>以上在素材中一律没有</strong>，本文一处都没有补。</p>
+<hr>
+<h2 id="ch14"><span class="ch-num">附录 D</span><span class="ch-title">存疑清单</span></h2>
+<p>以下每一处都写清时间点、原始形态与为什么不引用或只能谨慎引用。</p>
+<ol>
+<li><strong>24:01「地球上最大的建筑」的面积数字——不引用。</strong> 转写在此处跟了一个面积数，画面字幕没有对应的可信数字，且该量级与常识严重冲突（按底稿要求，此处连数字本身都不转写出来，以免被单独摘走）。本文只保留「他称它将是地球上最大的建筑」这一表述，<strong>面积数字一律不引用</strong>，也不做换算。</li>
+</ol>
+<ol>
+<li><strong>约 14:00 前后的 100MW 与 100GW 冲突——取 100GW。</strong> 同页画面 OCR 出现「100 megawatts of solar power」（100 兆瓦），而口播在 12:11 明确说的是 100 gigawatts（100 吉瓦），两者相差三个数量级，属画面文案与口播不一致。本文取口播的 100GW，<strong>兆瓦那一行不引用</strong>，此处冲突备案。</li>
+</ol>
+<ol>
+<li><strong>飞行汽车（约 6:18–7:50）——无任何规格，不展开。</strong> 转写与 OCR 只能确认「造了一辆会飞的汽车」这一演示事实，以及「不是零风险演示」的自述。画面大标题为「We made a flying car」，但车型平台、动力形式、技术细节、量产计划<strong>全场零提及</strong>。底稿推断可能与 Roadster 相关，本文不写车型名，只写「他展示了一段飞行汽车的画面」。</li>
+</ol>
+<ol>
+<li><strong>转写系统性误识（已按画面字幕与上下文纠正，此处备案）</strong>：Cybertruck→Sabotruck（多处）；Optimus→optimists（多处）；Terafab→TerraFab / Tera fab / teraflop；Master Plan 1→mass plan one；research fab→research valve；Gibbons Creek→Givenths Creek；R2D2→RTD2；profit maximizer→profit maxor。以上均以画面硬字幕为准。</li>
+</ol>
+<ol>
+<li><strong>9:05「利润约为 Cybertruck 的 10 倍」——句法有歧义。</strong> 转写为「about ten times the profit of the Cybertruck with cybercabs」，字面上也可读成「Cybercab 带来的是 Cybertruck 利润的 10 倍」。本文取与画面字幕一致的读法（用 Cybercab 算，利润约是 Cybertruck 的 10 倍），并明确：这是台上口述比较，<strong>没有测算口径与时间范围，不能当财务测算</strong>。</li>
+</ol>
+<ol>
+<li><strong>9:47 与画面字幕关于 Cybertruck 产线状态的细微差异。</strong> 口播是「we haven't shut down the line yet… it will continue for some period of time into the future. Not infinity」；画面 OCR 在同一页抓到的是「at minimum it will continue for」。两者不矛盾，但画面版本更强调「至少」。本文按口播写，备案这一差异。</li>
+</ol>
+<ol>
+<li><strong>3:14「战争部」措辞与自我修正。</strong> 转写在这一句出现修正过程：先说 exceed the amount spent on defense and intelligence，随后改口为「或者至少是战争部（department of war）的预算」。本文按「超过国防（战争部）预算」记录，措辞原样保留；所指的财政口径他没有给年份与来源，<strong>不补任何外部数据</strong>。</li>
+</ol>
+<ol>
+<li><strong>16:40「本月」拿到欧盟与中国 FSD 批准——未见兑现。</strong> 完整表述是「fingers crossed… EU-wide approval for FSD and approval in China this month」，这是<strong>演讲当日的预期</strong>，既没有日期也没有条件；素材到结束都没有出现任何批准或延期的后续信息。本文一律写成「他在演讲中预期本月获批」，<strong>不得写成已获批</strong>。</li>
+</ol>
+<ol>
+<li><strong>19:07 收入结构 80/15/5 的措辞强度。</strong> 他的前置限定词很重：「my guess is」「these are just rough guesses」。本文一律写成<strong>「他给出的粗略猜测」</strong>，不写成「计划」或「目标结构」。</li>
+</ol>
+<ol>
+<li><strong>23:47 关于半导体供应链的判断。</strong> 「按目前配置的半导体供应链长期无法供应足够芯片」是<strong>演讲方的判断</strong>，不是第三方行业结论；本文写成「据演讲」，不做外部核实、不替任何供应商背书。</li>
+</ol>
+<ol>
+<li><strong>Q&amp;A 部分零内容。</strong> 转写在 25:22–25:24 只剩「Hello」「Okay」等零碎口语，OCR 最后几帧也只剩画面元素。问答环节<strong>素材中断</strong>，本文不猜内容、不虚构问题。</li>
+</ol>
+<ol>
+<li><strong>时间轴口径。</strong> 全文 mm:ss 取自 whisper 转写时间轴；OCR 为 3 秒一帧，故「画面数据」的时间点标注为约值（如 16:51、约 24:50），与口播时间点可能相差数秒。</li>
+</ol>
+<p><strong>口径提醒</strong>：本文全部内容来自一场口述演讲，产能、时间表、收入占比、安全倍数、财务比较<strong>均为公司方说法，未经外部核实</strong>；文中出现的未来时点一律为讲者的预测或公司目标，不构成任何投资建议，也不构成对任何产品的购买推荐。</p>
+<p><strong>与其他文件的关系</strong>：同名目录下另有《马斯克股东大会演讲_重点提炼.md》，是一页纸版；素材侧对应 <code>workspace/解析_2026-12-05_马斯克股东大会/</code>（转写.txt、ocr.txt、frames/、audio.wav）与 <code>素材知识库/03_马斯克股东大会AI演讲/知识精华.md</code>（核对过的知识底稿，数字与专有名词以它为准）。</p></article>
+    <footer><strong>马斯克在特斯拉年度股东大会上的演讲 · 清晰精读版</strong>　｜　依据同目录 <code>马斯克股东大会演讲_清晰精读版.md</code>（逐句转写）整理重写，原稿未改动。
+      纠错原则与存疑清单见文末「附录 D　整理说明」。</footer>
+  </main>
+</div>
+<button id="totop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var bar=document.getElementById('progress'), top=document.getElementById('totop');
+  var heads=[].slice.call(document.querySelectorAll('article h2'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    top.classList.toggle('show',h.scrollTop>600);
+    var cur=heads[0];
+    for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<160) cur=heads[i]; }
+    links.forEach(function(a){ a.classList.toggle('active',!!cur&&a.dataset.target===cur.id); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(location.hash){
+    var target=document.querySelector(location.hash);
+    if(target) setTimeout(function(){
+      window.scrollTo(0,target.getBoundingClientRect().top+window.scrollY-24); onScroll();
+    },80);
+  }
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('table').forEach(function(t){
+    if(t.parentElement.classList.contains('table-wrap'))return;
+    var w=document.createElement('div'); w.className='table-wrap';
+    t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+  var btn=document.getElementById('menuBtn'), toc=document.getElementById('toc');
+  btn.addEventListener('click',function(){toc.classList.toggle('open');});
+  links.forEach(function(a){a.addEventListener('click',function(){toc.classList.remove('open');});});
+})();
+</script>
+</body>
+</html>
