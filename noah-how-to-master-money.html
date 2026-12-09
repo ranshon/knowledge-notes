@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何玩转金钱这场游戏 · Noah</title>
+<style>
+  :root{
+    --ink:#23262b; --ink-2:#4a4f52; --muted:#7d8186;
+    --paper:#fbfaf7; --card:#fffefa; --line:#e7e3da;
+    --gold:#7a6a4f; --gold-2:#9a7f52; --green:#1e594f; --green-2:#17463e;
+    --soft:#f3f0e8; --flag:#f7f2e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased;
+  }
+  .hero{max-width:1120px;margin:0 auto;padding:70px 32px 32px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--gold);
+    border:1px solid #d7e4de;background:#eef4f1;border-radius:999px;padding:5px 15px;margin-bottom:26px;font-weight:700}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(30px,4.6vw,52px);line-height:1.25;letter-spacing:-.01em;font-weight:700;max-width:880px}
+  .sub{margin-top:20px;font-size:17.5px;color:var(--ink-2);max-width:780px;line-height:1.85}
+  .byline{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px;max-width:880px}
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1120px;margin:28px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:12px;display:block;box-shadow:0 18px 46px -26px rgba(40,30,10,.45)}
+
+  .layout{max-width:1120px;margin:0 auto;padding:52px 32px 30px;
+    display:grid;grid-template-columns:214px minmax(0,746px);gap:58px;align-items:start}
+  nav.toc{position:sticky;top:24px;font-size:13px;line-height:1.65}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;
+    border-left:2px solid var(--line);transition:.16s}
+  nav.toc a:hover{color:var(--gold);border-left-color:var(--gold)}
+  nav.toc a .num{color:var(--muted);font-size:11px;margin-right:5px;font-weight:600}
+
+  article{min-width:0}
+  article p{margin:0 0 21px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(21px,2.5vw,28px);line-height:1.4;margin:60px 0 22px;padding-top:28px;
+    border-top:1px solid var(--line);font-weight:700;letter-spacing:.01em}
+  h2 .rn{display:block;font-family:Georgia,serif;font-size:12.5px;letter-spacing:.24em;
+    color:var(--gold);margin-bottom:7px;font-weight:400}
+  h3{font-size:18px;margin:36px 0 13px;font-weight:700;color:#243a33}
+  h3.big{font-family:"Songti SC","STSong",serif;font-size:21px;color:#1e3a30;letter-spacing:.02em}
+  strong{font-weight:700;color:#23262b}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #dfeae4 62%);padding:0 1px}
+
+  .formula{margin:22px 0;background:var(--soft);border-radius:10px;padding:16px 20px;
+    font-size:15.5px;color:#2f3a34;font-weight:600;line-height:1.8;text-align:center;
+    border:1px solid #e6e0d2}
+  .formula small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px}
+
+  .callout{margin:28px 0;padding:20px 24px;background:var(--flag);border-radius:10px;
+    border-left:3px solid var(--gold-2);font-size:16px;color:#4a3c22;line-height:1.8}
+  .callout .ct{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:800;margin-bottom:8px}
+  .callout p:last-child{margin-bottom:0}
+
+  .warn{margin:26px 0;padding:18px 22px;background:#fdf0ec;border-radius:10px;
+    border-left:3px solid #c25b3f;font-size:15.5px;color:#5e2a1c;line-height:1.8}
+  .warn .ct{font-size:11px;letter-spacing:.18em;color:#b04a2e;font-weight:800;margin-bottom:7px}
+
+  ul.plain,ol.num{margin:0 0 21px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:20px;margin-bottom:9px}
+  ul.plain li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+    border-radius:50%;background:var(--gold-2);opacity:.7}
+  ol.num{counter-reset:o}
+  ol.num li{position:relative;padding-left:32px;margin-bottom:11px;counter-increment:o}
+  ol.num li::before{content:counter(o);position:absolute;left:0;top:.18em;width:21px;height:21px;
+    background:var(--green);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{background:#efede5;font-size:12.5px;letter-spacing:.05em;color:var(--ink-2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  figure{margin:32px 0}
+  figure img{width:100%;max-width:560px;border-radius:10px;display:block;border:1px solid var(--line);
+    background:#fff;margin:0 auto}
+  figure.wide img{max-width:100%}
+  figcaption{margin-top:11px;font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+
+  .block{margin:26px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px 18px}
+  .block .bh{display:flex;align-items:baseline;gap:11px;margin-bottom:12px;flex-wrap:wrap}
+  .block .bn{font-size:11px;letter-spacing:.1em;font-weight:800;color:#fff;background:var(--green);
+    border-radius:4px;padding:3px 8px;flex:none}
+  .block h3{margin:0;font-size:17.5px;font-weight:800;color:#1e3a30}
+  .block .bt{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+  .block p:last-child{margin-bottom:0}
+
+  .daylist{margin:24px 0;border-left:2px solid #dcd6c6;padding-left:0}
+  .daylist .row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0 9px 16px;
+    position:relative;border-bottom:1px dashed #ece7da;font-size:15px}
+  .daylist .row:last-child{border-bottom:none}
+  .daylist .row::before{content:"";position:absolute;left:-6px;top:1.15em;width:9px;height:9px;
+    border-radius:50%;background:var(--paper);border:2px solid var(--gold-2)}
+  .daylist .lb{font-weight:700;color:#2a3a33;font-size:14px}
+  .daylist .rt{color:var(--ink-2)}
+
+  .manual{background:#f7f5ee;border:1px solid #ddd6c3;border-radius:12px;padding:22px 24px;margin:24px 0}
+  .manual .mt{font-size:11.5px;letter-spacing:.18em;color:var(--gold);font-weight:800;margin-bottom:14px;
+    text-transform:uppercase}
+  .manual .field{margin-bottom:12px;font-size:15px;line-height:1.8}
+  .manual .field b{color:#1e3a30}
+  .manual .blank{display:inline-block;border-bottom:1.5px solid #b9ad8e;min-width:70px;height:1.1em;
+    vertical-align:-.15em}
+  .blankline{border-bottom:1.5px solid #c8bda1;display:block;height:1.5em;margin:6px 0 14px}
+
+  .divider{text-align:center;color:var(--muted);letter-spacing:.5em;margin:42px 0;font-size:11px}
+  .endnote{margin-top:44px;padding:24px 26px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;color:var(--ink-2);font-size:15px;line-height:1.85}
+  .endnote a{color:var(--green-2);text-decoration:none;border-bottom:1px solid #bfd3c9}
+  .sig{margin-top:30px;color:var(--ink-2);font-size:15.5px}
+
+  .srcblock{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;
+    color:var(--ink-2);line-height:1.85}
+  .srcblock h3{font-size:14px;margin:22px 0 8px;color:#2a3a33;letter-spacing:.05em}
+  .srcblock ul{margin:0 0 14px;padding-left:18px}
+  .srcblock li{margin-bottom:4px}
+  .srcblock a{color:var(--green-2);text-decoration:none}
+
+  footer{max-width:1120px;margin:0 auto;padding:22px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:18px;max-width:880px}
+  footer a{color:var(--green-2);text-decoration:none}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:32px}
+    nav.toc{display:none}
+    .hero{padding:46px 22px 26px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+    figure img{max-width:100%}
+    .daylist .row{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · NOAH</span>
+  <h1>如何玩转金钱这场游戏</h1>
+  <p class="sub">一页纸，一年一天，剩下的一辈子拿去做复利。真正决定你有没有钱的，不是下一个点位，而是你被逼到墙角时，还有多少个月可以说「不」。</p>
+  <div class="byline">
+    <span>作者 <b>Noah</b>（@antibearthesis）</span>
+    <span>原发布于 <b>2026 年 12 月 8 日</b></span>
+    <span>原文语言 <b>英文</b> · 本篇为中文翻译 · 约 30 分钟阅读</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/cover.jpg" alt="文章封面图">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#intro"><span class="num">序</span>那个「算一下」的瞬间</a>
+    <a href="#s1"><span class="num">1</span>没人能预测市场，很好</a>
+    <a href="#s2"><span class="num">2</span>财富是你能说「不」的月数</a>
+    <a href="#s3"><span class="num">3</span>你只需要富一次</a>
+    <a href="#s4"><span class="num">4</span>钱到底是谁创造的</a>
+    <a href="#s5"><span class="num">5</span>看对未来了也能亏钱</a>
+    <a href="#s6"><span class="num">6</span>跌的时候，问什么变了</a>
+    <a href="#s7"><span class="num">7</span>大师们为什么互相矛盾</a>
+    <a href="#s8"><span class="num">8</span>财富日</a>
+    <a href="#end"><span class="num">尾</span>只有一辈子</a>
+    <a href="#src"><span class="num">附</span>数据来源</a>
+  </nav>
+
+  <article>
+
+    <p class="lead"><em>一页纸，一年一天，剩下的一辈子拿去做复利。</em></p>
+
+    <p id="intro">有一个瞬间，很多人都熟悉。一个对你的工资条有权力的人，要求你做一件你不想做的事——也许是件你认为不对的事。在你回答之前，你飞快地算了一笔账：<strong>如果我说不，我能撑多久？</strong>太多时候，诚实的答案是：撑不了多久。于是你说了「好」。</p>
+
+    <p>那个瞬间，就是「从来没学过钱」真正的代价。它很少表现为一次戏剧性的亏损。它表现为一句你不情愿的「好」、一份你多待了好几年的工作、一个本该由你自己决定、却被别人替你做了的人生决定。</p>
+
+    <p>我 18 岁开始投资。</p>
+
+    <p>不是因为我想成为职业投资人，不是因为我对财务报表着迷。我开始的理由，是我想控制自己这辈子把时间花在什么事上。</p>
+
+    <p>我有两个计划。A 计划是自己做出点什么，或者最终成为一家公司的 CEO。我知道胜率未必站在我这边。B 计划更简单：做普通的工作，把收入里尽可能多的部分拿去投资，攒下足够的财富，比大多数人早几十年退休。</p>
+
+    <p>我不知道哪个计划会成。但我知道，我不想只是因为付不起「不工作」的代价，就把接下来 45 年全部用来工作。投资，是我给自己争取「另一种人生」第二次机会的方式。</p>
+
+    <p>B 计划是没人教的那一个。你读完十六年书，会算三角形的面积，却从没人给你演示过：一张工资条是怎么变成自由的。于是默认设置接管了一切。你挣钱，你花掉差不多等于你挣的钱，然后你告诉自己：投资的事，以后再说。</p>
+
+    <p><strong>「以后」是一个真实存在的地方。</strong>它就是你终于打开计算器、敲进你的年龄和存款、然后看见那些被你跳过的年份本可以做成什么的那一晚。很多人最终都到了那里，但很少人早早到。</p>
+
+    <p>这篇文章讲的是怎么把那个「第二个计划」建起来——无论你是从 100 美元开始，还是在管 100 万美元。它以<strong>财富日</strong>收尾：一天的工作，每年重复一次，最后留下单独一页，叫你的「操作手册」。那一页会告诉未来的你：市场涨的时候该做什么，崩的时候该做什么，以及当你想干点蠢事的时候该做什么。全文阅读约 30 分钟。</p>
+
+    <p>我不打算告诉你市场接下来会怎么走。我做不到，过去半个世纪最伟大的投资人同样做不到。他们真正拥有的东西更无聊、也更有用：一套能扛住自己犯错的运作方式，让他们在罕见的大机会出现时还站在场上。这套东西底下压着一个关于股市、听起来像编出来的事实。我们一会儿会讲到。</p>
+
+    <p>先给一个定义。本文里的「富有」，指的是<strong>拥有自己的时间</strong>：有足够的钱可以说「不」，并且知道什么时候算够。这里没有任何东西能保证你一定到得了那儿，任何诚实的体系都做不到这个承诺。这套东西的设计目标，是挡住那些通常会把财富从人手里拿走的事：毁灭、恐慌、买贵了、以及从来不开始。</p>
+
+    <h2 id="s1"><span class="rn">第 一 章</span>没人能预测市场。这很好。</h2>
+
+    <p>2008 年 10 月，金融体系一片恐慌的时候，巴菲特在《纽约时报》写了一篇评论，说明他正在买入美国股票。在同一篇文章里，他写道：「我完全不知道一个月后——或者一年后——股票会更高还是更低。」</p>
+
+    <p>他还是买了，而且没有预测。他判断这些企业值得比它们的价格更多，而下个月的方向，根本不在这个判断里。</p>
+
+    <p>那些被付钱去做预测的人，成绩也好不到哪里去。2008 年，巴菲特跟一家对冲基金公司打赌：一只普通的标普 500 指数基金——就是一只简单持有该指数里 500 家美国大公司的基金——十年之后，会打败由专业人士挑选的五个对冲基金组合。到 2017 年底，那只指数基金涨了 125.8%，年化 8.5%；而那五个专业组合，年化在 0.3% 到 6.5% 之间。</p>
+
+    <p>巴菲特自己的纪录，是靠挑单个企业做出来的。<strong>预测市场和理解一家企业，是两种不同的技能。</strong>第一种可能根本不存在可靠形态；第二种罕见、艰难，但它是真的。</p>
+
+    <p>如果过去半个世纪最好的投资人都叫不出下一次崩盘，那「叫出崩盘」就从来不是这份工作的内容。你一直在担心的，是自己在一种没人拥有的技能上失败。</p>
+
+    <p>所以，把预测放到一边。真正的起点更小、也更私人：<strong>这笔钱是用来干什么的？</strong></p>
+
+    <h2 id="s2"><span class="rn">第 二 章</span>财富，是你能说「不」的月数</h2>
+
+    <p>库尔特·冯内古特写过一场聚会：他和《第二十二条军规》的作者约瑟夫·海勒，一起去了一个亿万富翁家里。海勒说，他拥有一样主人永远不可能拥有的东西：「知道自己已经够了。」冯内古特在 2005 年把这件事写成一首短诗，发在《纽约客》上。</p>
+
+    <p>大多数人转发它，是把它当成一句关于感恩的感悟。但如果你用投资人的眼睛读它，它是一个<strong>终点线</strong>。没有终点线，每一个赌注都能被合理化：再加一点杠杆、再追一只更热的股票、在消耗你的工作上再多待一年。</p>
+
+    <p>另一半的答案是：财富到底用来干什么。Morgan Housel 论证过，钱买到的最有价值的东西，是对自己时间的掌控权；而那些花钱「买回时间」的人，研究结论指向同一个方向。</p>
+
+    <p>所以，用<strong>自由的月数</strong>来衡量财富：在没有工资的情况下，你还能按现在的方式生活多少个月。</p>
+
+    <div class="formula">自由的月数 ＝ 你能快速动用的钱 ÷ 你每个月真实花掉的钱</div>
+
+    <p>假设一个家庭有 15,000 美元存款，每月花 3,000 美元，那它就拥有五个月。五个月，足够辞掉一份烂工作、熬过一次裁员、或者照顾一个家人，而不必去问任何人的许可。</p>
+
+    <p>请用你<strong>真实花掉</strong>的钱，而不是你希望自己过的那种预算。这个单位会立刻让一件事变得明显：把开支降到 2,700 美元，同样的 15,000 美元就能撑大约 5.6 个月，而且每月省下的那 300 美元还会持续累积。加薪只能慢慢增加月数；<strong>降低生活成本，是双倍地增加月数。</strong></p>
+
+    <p>所以，「够了」就是你想拥有的那些自由月数或年数，按今天的美元计价。它不会给你的野心设上限，它只是告诉你：哪些风险你已经不必再冒了。你会在财富日的 Block 2 里把它写下来。</p>
+
+    <p>你只有一辈子的月份可以用来搭建，而有一类错误，能把这些月份一次性全部拿走。</p>
+
+    <h2 id="s3"><span class="rn">第 三 章</span>你只需要富一次</h2>
+
+    <p>巴菲特曾把这笔算术说得很直白：任何一串收益，无论多惊人，乘以一个零，都是零。芒格的说法更短：「别指望富两次。」</p>
+
+    <p>「零」听起来像是发生在别人身上的事。</p>
+
+    <p>但算术不同意。亏掉 50%，你需要 100% 的涨幅才能回到原点。第一年赚 50%、第二年亏 50%，你不是持平，你是亏了 25%。洞越深，它吃掉你有限年份的就越多。</p>
+
+    <figure>
+      <img src="images/img1.jpg" alt="原文插图：回本所需的涨幅">
+      <figcaption>原文配图一</figcaption>
+    </figure>
+
+    <p>深洞是常态。彼得·林奇管理富达麦哲伦基金期间统计过：美国市场在 95 年里出现过 53 次 10% 以上的下跌，其中 15 次达到 25% 或更糟。伯克希尔·哈撒韦从 1965 到 2025 年的年化是 19.7%（标普 500 含股息为 10.5%），而它的股价仍然有三次跌掉大约一半或更多，外加 1987 年 10 月的 37.1%。巴菲特说，这些下跌是他「永远不要借钱买股票」的最强论据。</p>
+
+    <p>有些洞会持续很久。1929 年之后，道指从 381.17 跌到 41.22，直到 1954 年 11 月才重回旧高。如果把股息和下跌的消费物价都算进去，投资人到 1936 年底就能打平——好一些，但也还是大约七年。日本的日经指数，用了 34 年才爬回 1989 年的高点。</p>
+
+    <p>有个老说法：一个六英尺高的人，淹死在一条平均五英尺深的河里。<strong>平均数描述的是那条河，而你必须活着穿过最深的地方。</strong></p>
+
+    <p>我知道那种深点是什么感觉。2025 年 4 月，关税引发的科技股抛售里，我的组合在两周内跌了大约 60%。</p>
+
+    <p>当你的组合不断创出新高时，谈「长期信念」很容易。当超过一半的钱在屏幕上、在十四天里消失时，那是完全另一种体验。</p>
+
+    <p>很痛。但我没有卖，也从未对投资失去信念。那段经历教给我的东西，是任何投资书都不太可能教得这么有效的：<strong>在智识上理解波动，和用自己的钱去经历波动，是两件完全不同的事。</strong></p>
+
+    <p>这不意味着「每一次下跌都扛住」就是对的。有时候市场是在告诉你一件关于这家企业的重要事情。没有重新审视假设意愿的信念，只是固执。但如果你的投资逻辑还完好，单凭股价下跌，不足以摧毁它。</p>
+
+    <p>这是我的经历，不是「建议你去跑一个能跌这么深的组合」。而且，能扛住下跌，只有在没有任何东西逼你出手时才是一个选项：没有追加保证金、没有等着用钱要付的账单、没有截止日期。如果有别的东西决定你什么时候卖，信念帮不了你。</p>
+
+    <p>那些常见的「归零」方式，不需要预测就能避开：借钱投资；你不完全理解的期权或杠杆产品；在某一家公司上押太多，尤其是那家给你发工资的公司；把两三年内要用的钱放在股票里；没有现金垫，于是一次裁员就逼你在底部卖出。避开它们只需要<strong>提前决定</strong>，Block 3 的「归零审计」会带你逐条走一遍。</p>
+
+    <p>活得安全，还会付你第二次钱。2008 年雷曼兄弟倒闭后的 25 天恐慌里，伯克希尔投出了 156 亿美元——那笔钱之所以在，是因为它事先拒绝把资金拉到极限。<strong>安全，是进攻的付款人。</strong>在繁荣期看起来「闲得发懒」的现金，往往是崩盘时你唯一能用的钱。</p>
+
+    <p>活下来，只是为了让你站到起跑线上。之后发生什么，取决于金融学里最奇怪的一个发现。</p>
+
+    <h2 id="s4"><span class="rn">第 四 章</span>钱到底是谁创造的</h2>
+
+    <p>2018 年，金融学教授 Hendrik Bessembinder 发表了一篇论文，问了一个听起来基础到不必问的问题：「股票的表现超过国债吗？」他核查了 1926 到 2016 年美国主要数据库里的每一只普通股。</p>
+
+    <p>大多数情况下，没有。</p>
+
+    <p>这些股票里的大部分，在其整个生命周期内的回报，低于一个月期国债——那是最无聊、最像现金的投资。以这些国债为基准衡量，美国股市在那段时间创造的全部净财富，来自表现最好的 <strong>4%</strong> 的公司。</p>
+
+    <figure>
+      <img src="images/img2.jpg" alt="原文插图：4% 的公司创造了全部净财富">
+      <figcaption>原文配图二</figcaption>
+    </figure>
+
+    <p>百分之四。随机挑一只股票，持有它在市场上的整个生命周期，历史说：你更可能跑输现金。</p>
+
+    <p>这听起来像是在反对股票。但再看得仔细一点，它解决了投资里最古老的那场争论——因为它说明了为什么两边都是对的。</p>
+
+    <p>如果极小一部分公司创造了全部财富，而你又无法可靠地提前分辨出是哪几家，那么理性的做法就是<strong>把它们全买下来</strong>。一只宽基、低成本的指数基金，确保你持有它跟踪的那些股票里的巨头——不管最后它们是谁。先锋领航的创始人杰克·博格，用一整个职业生涯为普通投资者论证这件事。</p>
+
+    <p>同一个事实，也是「认真选股」最好的论据。如果财富如此集中，你并不需要常常判断正确。你需要找到少数几家企业，然后持有足够长的时间，让它发挥作用。林奇喜欢指出：有几只股票涨了十倍，就够一辈子了。巴菲特在 2022 年的信里回望近六十年，数出来「大约十几个真正好的决策——大概是每五年一个」。</p>
+
+    <p>这也不是美国特有的现象。2023 年 Bessembinder 和三位合著者的后续研究，覆盖了 1990 到 2020 年间全球超过 64,000 只股票，发现了同样的形状：大约 <strong>2.4%</strong> 的公司，贡献了全部净财富。</p>
+
+    <div class="warn">
+      <span class="ct">一处提醒</span>
+      这项研究描述的是过去。它没有证明任何人都能提前认出「下一个 4%」——第一章那场对冲基金赌局，就是在提醒你，连专业人士做这件事有多难。<strong>集中度解释了赢家为什么重要，但它不告诉你赢家会是谁。</strong>
+    </div>
+
+    <p>连日历都是偏的。J.P. Morgan 算过：2006 到 2025 年，标普 500 里的 10,000 美元会长到 80,619 美元；但如果错过表现最好的 10 天，就只有 35,866 美元。而那 10 个最好的日子，有 6 个落在最差的 10 天前后两周之内。躲开最差的日子帮助会更大——如果任何人能提前分清这两者，那会是一条极好的建议。</p>
+
+    <p>是少数几家公司建起了市场的财富。你的财富，很可能也归结为少数几个决策。对指数投资者来说，那几个决策是：开始、持续投入、待在里面。对选股者来说，那是你早早认出、合理定尺寸、并且拒绝卖得太早的那几家企业。Block 4 会帮你判断你属于哪一种。</p>
+
+    <p>而「早早认出」，比看起来难得多。</p>
+
+    <h2 id="s5"><span class="rn">第 五 章</span>你可以看对未来，却仍然亏钱</h2>
+
+    <p>1999 年，互联网泡沫的顶点，巴菲特做了一场演讲，《财富》后来把它发表了出来。房间里所有人都相信互联网会改变世界，而他们是对的。他给他们举了两个更早的、同样改变了世界的技术。汽车重塑了美国人的生活，却有数百家汽车制造商消失了。1919 年之后的二十年里，大约 300 家飞机制造商，只有少数几家活了下来。而截至 1992 年，所有美国航空公司赚到的钱加在一起，用他的话说，「是零。绝对为零。」</p>
+
+    <p>他的意思是：<strong>改变世界，和给股东赚钱，是两种不同的成就。</strong>真正重要的是，某一家具体的企业有没有竞争优势，以及它能把这优势保持多久。</p>
+
+    <p>增长本身不会付钱给你。只有当企业投进去的每一块新钱都能赚到好的回报时，增长才有帮助。</p>
+
+    <p>然后是你付的价格。1964 年 12 月 31 日，道指收在 874.12 点。1981 年 12 月 31 日，收在 875.00 点。这 17 年里，经济的名义产出增长了 370%。企业卖出的东西多了得多，而股东在价格上一动不动——很大程度上因为长期政府债券收益率从大约 4% 涨到了 15% 以上。</p>
+
+    <p>1999 年的顶点，投资经验不足五年的人在调查里说，他们预期未来十年年化 22.6%。巴菲特预测未来 17 年大约 6%。到 2016 年，道指自 1999 年 11 月以来的年化回报约为 5.9%（税前费前），所以这个对照大致吻合。<strong>22.6% 和现实之间的那道差距，才是值得记住的部分。</strong></p>
+
+    <div class="callout">
+      <div class="ct">案 例 · 好公司，错价格（虚构示例）</div>
+      <p>X 公司值 2,000 亿美元，每年赚 40 亿，也就是 50 倍市盈率。假设你想要 10 年每年 10% 的回报，并且为了简化，忽略股息和股本变动。这里每一个数字都是为了说明问题而挑的假设，不是预测。</p>
+    </div>
+
+    <ul class="plain">
+      <li>要做到这一点，X 公司在 10 年后必须值大约 <strong>5,187 亿美元</strong>（2,000 亿 × 1.1<sup>10</sup>）。</li>
+      <li>假设 10 年后投资人只愿意付更普通的 20 倍市盈率，那它必须赚到大约 <strong>259 亿美元</strong>，差不多是今天利润的 6.5 倍。</li>
+      <li>这需要未来十年盈利每年增长大约 <strong>20.6%</strong>。</li>
+      <li>现在假设你看对了，它确实是家好公司，盈利以非常健康的 <strong>12%</strong> 每年增长到大约 124 亿美元。如果估值倍数回落到 20 倍，公司大约值 <strong>2,485 亿美元</strong>。你的回报：<strong>每年约 2.2%</strong>。</li>
+    </ul>
+
+    <p><strong>预测是对的。投资是错的。</strong></p>
+
+    <figure>
+      <img src="images/img3.jpg" alt="原文插图：好公司错价格">
+      <figcaption>原文配图三</figcaption>
+    </figure>
+
+    <p>这正是有技术的选股者赚取超额收益的地方。巴菲特在 1989 年总结自己的转向：<strong>以合理的价格买一家好公司，胜过以便宜的价格买一家平庸的公司。</strong>这项技能要同时判断三件事：优势能不能持续、增长赚的钱是否多过它的成本、以及价格是否已经把这一切都算进去了。能把这件做好的人——哪怕一辈子只做对几次——手里就有很值钱的东西。Block 6 会让你把手上每一只股票都过一遍同样的测试。</p>
+
+    <p>你可以看对未来，却仍然亏钱。因为你押在那个未来上的价格，先亏了你。</p>
+
+    <p>而且，即使是一家好企业、以合理价格买入，你仍然得拿住它——穿过那些看起来就是为了把你甩下车而设计的时段。</p>
+
+    <h2 id="s6"><span class="rn">第 六 章</span>跌的时候，问「什么变了」</h2>
+
+    <p>投资人真正该怕的，是<strong>永久性损失</strong>，不是涨涨跌跌——橡树资本联合创始人霍华德·马克斯长期这样论证。一只跌了 40% 后来又涨回来的股票，只要你没卖，它花掉的是你的时间，不是你的本金。但不是每一次下跌都会涨回来。有时候下跌，是市场注意到了某件真实的事：客户在流失、利润率在收缩、竞争优势在磨损。那时下跌就是<strong>信息</strong>，而你决策卡上那条「改变我主意的条款」，就是为那一刻准备的。</p>
+
+    <p>当企业没事的时候，风险就转移到了持有它的那个人身上。</p>
+
+    <p>晨星（Morningstar）定期比较基金赚到的回报，和基金投资人自己赚到的回报——后者取决于人们什么时候买、什么时候卖。截至 2025 年的 10 年里，基金整体年化 9.9%，而投进去的平均每一美元只赚到 8.7%。晨星估算，这个差额背后与择时有关的部分约为 <strong>3.8 万亿美元</strong>。其中有一部分来自完全理性的习惯，比如每张工资单投一部分、或者再平衡，晨星也提醒不要把它读成「散户很蠢」的故事。但请注意它在哪儿长得最大：在波动最大的那五分之一基金里，投资人年化 5.8%，而基金本身是 8.0%；在最平静的那五分之一里，是 11.2% 对 11.6%。</p>
+
+    <figure>
+      <img src="images/img4.jpg" alt="原文插图：波动与收益差">
+      <figcaption>原文配图四</figcaption>
+    </figure>
+
+    <p><strong>波动不是风险，它是扳机。</strong>永久性损失发生在一次暂时下跌，遇上一个坐不住的人的时候。</p>
+
+    <p>「下次我要更勇敢」是个很弱的计划，因为在崩盘里做决定的那个人，不是此刻读这篇文章的平静的你。有效的是<strong>把决定权从那个人手里拿走</strong>。Brigitte Madrian 和 Dennis Shea 研究过一家大公司把 401(k) 从「主动选择加入」改为「自动加入」的过程。新员工的参与率从 37.4% 跳到了 85.9%。没有人变得更有纪律，变的是默认设置。</p>
+
+    <p>更深的原因在 2013 年《科学》上的一项研究里，样本是 19,000 多名 18 到 68 岁的人。研究发现：人们很乐意承认自己在过去十年里变了很多，却又预期自己在未来十年几乎不会变。研究者把这叫作<strong>「历史终结错觉」</strong>。未来的你会有不同的恐惧、不同的诱惑、对新闻的不同解读。</p>
+
+    <p><strong>把你的规则写给一个陌生人。崩盘的时候，那个陌生人就是你。</strong>Block 7 的「崩盘信」，就是写给那个人的。</p>
+
+    <p>可是，写谁的规则？投资界的传奇们给出的建议差别很大，而他们全都是对的。</p>
+
+    <h2 id="s7"><span class="rn">第 七 章</span>大师们互相矛盾，因为他们在对不同的说话对象说话</h2>
+
+    <p>巴菲特从老师本杰明·格雷厄姆那种「统计意义上的便宜货」，转向了对所谓「好公司」的集中持有。然而他花了几十年，告诉大多数人去买低成本的指数基金；在 2013 年的信里，他公开了他为妻子设立的信托写下的指示：「把现金的 10% 放进短期政府债券，90% 放进一只非常低成本的标普 500 指数基金。」</p>
+
+    <p>他在 1993 年的信里解开了这个表面上的矛盾。他说，没有能力评估企业的投资人，只要定期买指数基金，就能打败大多数专业人士：「当『愚蠢的钱』承认了自己的局限，它就不再愚蠢。」而那些能找到五到十家自己看得懂、价格又合理的公司的人，则完全不需要常规意义上的分散。</p>
+
+    <p><strong>建议取决于听的人是谁，而你站在哪儿，可能很难看清——哪怕对最好的人也一样。</strong>林奇后来承认，他在 1997 年放过了亚马逊，尽管那门生意很好懂，因为他不够灵活，看不出这个新形态里的机会。巴菲特在 1992 年的信里给出的测试是：你有多现实地界定「你不知道什么」。</p>
+
+    <p>所以这篇文章不会叫你选股，也不会叫你买指数。至少有三条诚实的投资路径，每一条对某一类具体的人来说都是理性的答案：</p>
+
+    <h3>指数构建者</h3>
+    <p>通过低成本基金拥有整个市场，把精力放在收入、储蓄和「待在里面」。这就是那个拒绝「愚蠢」的「什么都不懂」的投资者。</p>
+
+    <h3>核心加信念型</h3>
+    <p>大部分钱放在指数核心，另外留一个有限的口袋，装几家你认真研究过的企业，尺寸控制到「错了也活得下来」。</p>
+
+    <h3>企业分析师</h3>
+    <p>能讲清每一个持仓的经济学和竞争优势，并且有一份在好几年里跑得过指数的记录。这是「懂一点」的投资者，可能会故意只持有五到十家企业。</p>
+
+    <p>这三者没有排名。<strong>最贵的错误，是你属于一种类型，却以为自己属于另一种。</strong>Block 4 的自测会帮你理清今天你到底是哪一种。</p>
+
+    <p>无论你是哪一种，你都会面对同一个考验：你周围的每个人都会听起来很确定。你不可能在举止和别人一样的同时，赚到不一样的结果——霍华德·马克斯在他的备忘录里讲过这一点——而「不一样」的代价，是看起来错了，有时候错好几年。只有当你把尺寸控制到能承受，这件事才活得过去。</p>
+
+    <p>巴菲特那句「别人贪婪时恐惧」，作为<strong>计划</strong>远比作为<strong>情绪</strong>有用。市场往往在新闻之前就转向了。正如他在 2008 年说的：「如果你等知更鸟出现，春天已经过去了。」在那个时刻唯一可靠的做法，是<strong>提前决定好你要买什么、买多少、在什么价格买</strong>。</p>
+
+    <p>独立，也意味着为正确的理由改变主意。2020 年，伯克希尔卖掉了四家美国大型航空公司的全部股份，解释是：航空公司的世界已经变了，而变化的方式它还看不清。人们至今还在争论这笔卖出是否聪明。<strong>给出的理由是企业变了，不是股价跌了。</strong></p>
+
+    <p>这两半，都归结为提前决定：大家恐慌时你做什么，以及哪些关于企业的事实能证明你错了。这项活在纸上完成，在一个安静的日子，在你需要它之前。财富日，就是那一天。</p>
+
+    <h2 id="s8"><span class="rn">第 八 章</span>财富日</h2>
+
+    <p>财富日大约需要六小时的实际工作（含休息），现在做一次，然后余生每年做一次。你只带走一样东西：你的<strong>操作手册</strong>——单独一页，未来的你可以照着做，不需要「感到勇敢」。把这一节单独存下来，这是你会反复回来看的部分。</p>
+
+    <figure>
+      <img src="images/img5.jpg" alt="原文插图：财富日总览">
+      <figcaption>原文配图五：财富日总览</figcaption>
+    </figure>
+
+    <h3 class="big">这一天长什么样</h3>
+
+    <div class="daylist">
+      <div class="row"><span class="lb">Block 0</span><span class="rt"><strong>收集一切</strong>（15 分钟）→ 每一个余额、债务和账单，放到一处</span></div>
+      <div class="row"><span class="lb">Block 1</span><span class="rt"><strong>资产负债表与跑道</strong>（45 分钟）→ 净资产、跑道、储蓄率</span></div>
+      <div class="row"><span class="lb">Block 2</span><span class="rt"><strong>「够了」与自由月数</strong>（45 分钟）→ 你的「够了」那句话</span></div>
+      <div class="row"><span class="lb">Block 3</span><span class="rt"><strong>归零审计</strong>（45 分钟）→ 那些能把你重置归零的风险，以及对策</span></div>
+      <div class="row"><span class="lb">Block 4</span><span class="rt"><strong>差距审计与诚实之镜</strong>（60 分钟）→ 你的投资者类型</span></div>
+      <div class="row"><span class="lb">Block 5</span><span class="rt"><strong>组合蓝图</strong>（45 分钟）→ 你的分层、上限和自动投入</span></div>
+      <div class="row"><span class="lb">Block 6</span><span class="rt"><strong>决策卡</strong>（45 分钟）→ 每只股票一张卡，「没有卡，不买入」</span></div>
+      <div class="row"><span class="lb">Block 7</span><span class="rt"><strong>崩盘信与规则</strong>（30 分钟）→ 在你选定的跌幅打开的那封信</span></div>
+      <div class="row"><span class="lb">Block 8</span><span class="rt"><strong>操作手册</strong>（20 分钟）→ 那一页</span></div>
+    </div>
+
+    <p><strong>先把日期定下来。</strong>一个已经会让你想到「时间」的日子很好用，比如你的生日。在开始之前，先把明年的日期写进日历。</p>
+
+    <p><strong>三条基本规则。</strong>用一个笔记本或一份文档。要诚实，因为没有别人会看到。还有，<strong>今天不要交易</strong>：如果你决定买、卖或挪钱，写下来，明天带着更平静的脉搏去做。</p>
+
+    <p>每个 Block 都适用于从 100 美元开始的人，大多数还会为有经验的投资人留一段短注。下面每一个数字（现金垫、上限、等待期、测试分数线）都是<strong>示例设置</strong>，不是法律，也不是任何人能替你定的规矩。每一条都会附上理由，你可以改。把你选定的设置和理由写下来。</p>
+
+    <p>为了让这一切具体，我们会跟着<strong>亚历克斯（Alex）</strong>——一个为这个例子虚构出来的投资人。亚历克斯 32 岁，税后月入 4,200 美元。亚历克斯的一切开支，从房租、车贷到买菜、外卖和订阅，平均每月 3,000 美元。亚历克斯有 9,000 美元在活期和储蓄里，42,000 美元在 401(k) 的目标日期基金里，6,500 美元在一个券商账户的三只股票上（最大那只值 4,000 美元）。亚历克斯欠信用卡 3,200 美元、利率 24%，欠车贷 11,000 美元。车本身大概能卖 13,000 美元，我们把这个假设的转售价值算作资产。</p>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 0</span><h3>收集一切</h3><span class="bt">15 分钟</span></div>
+      <p>把所有余额、所有债务及其利率、最近三个月的开支、以及任何已经在跑的自动投资，全部收集起来。如果你是新手，它可能一张便利贴就够。<strong>习惯比规模重要。</strong></p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 1</span><h3>资产负债表与跑道</h3><span class="bt">45 分钟</span></div>
+      <p>写下三个数字。</p>
+      <p><strong>净资产 ＝ 你拥有的一切 − 你欠的一切。</strong>车按它今天能卖出的价算，不是按你付的钱。亚历克斯：9,000 + 42,000 + 6,500 + 13,000（车，假设转售价）− 3,200 − 11,000 ＝ <strong>56,300 美元</strong>。</p>
+      <p><strong>跑道 ＝ 你一周内能动用的现金 ÷ 你每月真实花掉的钱。</strong>亚历克斯：9,000 ÷ 3,000 ＝ <strong>3.0 个月</strong>。</p>
+      <p><strong>储蓄率 ＝（税后收入 − 你真实花掉的一切）÷ 税后收入。</strong>亚历克斯：(4,200 − 3,000) ÷ 4,200 ≈ <strong>28.6%</strong>，也就是每月 1,200 美元。把每一块出去的钱都算上，不只是账单。税后收入是扣过 401(k) 或其他税前缴款之后的，所以那些是额外的储蓄，加上去；亚历克斯的 28.6% 里没算它们。</p>
+      <p>然后，用写的回答两个问题：<strong>哪个数字让你吃了一惊？如果你的收入明天就断，你最先得卖掉什么？</strong></p>
+      <p style="color:var(--muted);font-size:14.5px">老手注：把资金分成「在用的钱、锁住的钱、生活方式的钱」，并写下其中多少依赖同一份收入、同一个雇主、或同一种资产。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 2</span><h3>「够了」与自由月数</h3><span class="bt">45 分钟</span></div>
+      <p><strong>自由月数 ＝（现金＋几天内能卖掉的应税投资）÷ 每月开支。</strong>亚历克斯：(9,000 + 6,500) ÷ 3,000 ≈ <strong>5.2 个月</strong>，另外还有大约 14 个月锁在 401(k) 里，要提前取只能交所得税、而且大多数情况还要交 10% 的罚金。有例外，包括伤残、某些医疗开支、以及在年满 55 岁那一年或之后离开雇主（「55 岁规则」），IRS 在这里列了出来。<strong>投资要谨慎计入</strong>：在你需要它的那天，它可能正好在低位，卖掉还可能触发税。这就是为什么 Block 1 的跑道只算现金。</p>
+      <figure>
+        <img src="images/img6.jpg" alt="原文插图：自由月数示例">
+        <figcaption>原文配图六</figcaption>
+      </figure>
+      <p><strong>「够了」＝ 年开支 × 你想要多少年的自由。</strong>亚历克斯选十年：36,000 × 10 ＝ <strong>360,000 美元</strong>（今天的美元）。这是一个目标，不是退休公式，它完全没说每年可以安全取出多少。</p>
+      <p>回答三个问题：<strong>到了「够了」，你会停止做什么、开始做什么？哪些开支是给你买时间的，哪些主要是给你买身份的？多少钱会诱惑你去下一个能把你重置归零的赌注？</strong>最后一个答案，告诉你护栏最该加强的地方。</p>
+      <p>然后写下你的「够了」那句话：</p>
+      <div class="formula" style="text-align:left;font-weight:400;font-size:15.5px">
+        对我而言，够了就是 <span style="border-bottom:1.5px solid #b9ad8e;padding:0 40px"></span> 个月／年的自由，按今天的美元大约是 <span style="border-bottom:1.5px solid #b9ad8e;padding:0 30px"></span> 美元，这样我就能 <span style="border-bottom:1.5px solid #b9ad8e;padding:0 60px"></span>。
+      </div>
+      <p style="color:var(--muted);font-size:14.5px">老手注：如果你已经越过了「够了」，工作的性质就从「增长」变成了「不亏损」。写下这对你还要承担的风险意味着什么。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 3</span><h3>归零审计</h3><span class="bt">45 分钟</span></div>
+      <p>每一项都标「是」或「否」。第三章解释了每一项为什么重要。</p>
+
+      <p><strong>杠杆、或你不完全理解的产品</strong>：融资融券、期权、杠杆基金。伯克希尔自己就有过三次大约跌一半或更多；借来的钱会把这样一次下跌变成永久的。</p>
+
+      <p><strong>高息债务。</strong>示例设置：利率明显高于你合理预期能从股票拿到的任何债务。信用卡几乎总是符合。还掉一张 24% 的卡，就是确定地每年省下 24%；而且因为美国个人信用卡的利息一般不能抵税（经营用途例外，见 IRS Topic 505），这是税后的 24%。美国股票从 1900 到 2025 年年化 9.8%（通胀和税之前）：一个历史平均，不是承诺。<strong>确定的 24% 打败不确定的个位数。</strong></p>
+
+      <p><strong>跑道低于目标。</strong>示例设置：收入稳定就 3 个月开支，收入浮动或家里只靠一个人挣就 6 个月。缓冲要能撑过一次现实长度的找工作期，这样裁员永远不会逼你卖出。</p>
+
+      <p><strong>五年内要用的钱放在股票里。</strong>五年是个例子；第三章展示了回本可以花多久。如果你的截止日期是硬的，就更保守，而不是更激进。</p>
+
+      <p><strong>任何单只股票或单一资产超过可投资金的约 10%</strong>，或者在你自己的雇主或所在行业上有很大仓位。10% 的时候，就算全损，代价也就跟一次普通的市场回调差不多。再往上，是一些有经验的投资人会故意做的选择。如果你这么做，写下理由，并确保你能承受那个持仓归零。</p>
+
+      <p><strong>一件会逼你在底部卖出的事</strong>：失业、一笔大账单、一笔到期的贷款。把它点出来。</p>
+
+      <p>然后做<strong>50% 测试</strong>：把你投出去的钱乘以 0.5。亚历克斯：48,500 × 0.5 ＝ 24,250 美元。<strong>你能看着这件事发生而不卖吗？</strong>把它当作压力测试，不是预测。如果诚实的答案是不能，那就改设置（更多跑道、更少股票、更少集中押注），而不是向自己承诺更多勇气。</p>
+
+      <p>亚历克斯的审计发现两个问题：那张 24% 的卡，和一条太薄的跑道。用现金还掉 3,200 的卡，还剩 5,800，大约 1.9 个月。亚历克斯把目标定到 4 个月（12,000 美元），比 3 个月的示例高一点，留出额外余量，并把每月 1,200 的储蓄全部转去现金，直到达标——大约需要五个月。</p>
+
+      <p style="color:var(--muted);font-size:14.5px">新手路径：没有高息债务、有一个正在长大的小额现金垫、没有杠杆。有 100 美元，光是做到这些，已经是一次很强的归零审计。<br>老手注：列出所有可能让你变成被迫卖家的方式，包括追保、税单和生意义务，并决定你想在手上留多少干火药应对崩盘。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 4</span><h3>差距审计与诚实之镜</h3><span class="bt">60 分钟</span></div>
+      <p><strong>这是这一天最难、也最有价值的一小时。</strong></p>
+
+      <p><strong>差距。</strong>公平的比较，要用你自己的现金流。列出过去三到五年的每一笔存入和取出，带日期，然后问：如果<strong>恰恰是这些钱、恰好在这些天</strong>投进了一只宽基指数基金，今天会值多少？你券商的个人回报（金额加权）衡量的是你这一侧。指数那一侧，可以用支持基准的比较工具，或者用带 XIRR 函数的电子表格跑同一套现金流。<strong>把你的结果和指数公布的回报直接比，是不公平的对比</strong>，因为指数从来不会在你加钱或取钱的时候加钱或取钱。</p>
+
+      <p>亚历克斯的虚构数字：他的账户年化 6.1%，而同样的存入、同样的日期投进宽基指数基金，会是 9.4%。差 3.3 个百分点，在 48,500 上大约是每年 1,600 美元。放到几十年里它会复利：按稳定的 9.4%，10,000 美元 30 年后约 <strong>148,000</strong>；按稳定的 6.1%，约 <strong>59,000</strong>。（真实回报从来不稳定，这里也忽略了税和费。）晨星测到的平均差距是每年 1.2 个百分点，不是 3.3。你自己的差距可能更小、是零、甚至为正。<strong>做这个审计，就是为了知道。</strong></p>
+
+      <p><strong>镜子。</strong>把它当成一次反省练习，而不是一次经过验证的「投资能力测试」。这六个问题只是和你自己诚实对话的提示，不是科学仪器；分数只是用来组织你的答案。每题打 0、1 或 2 分。</p>
+
+      <ol class="num">
+        <li>你自己的选股，在至少三年、扣掉成本之后，是否跑赢了「同样这些钱投进可比指数」？（没有或不知道 ＝ 0，大致持平 ＝ 1，明显是 ＝ 2）</li>
+        <li>上一次市场大跌你做了什么？（恐慌卖出 ＝ 0，僵住或当时没投 ＝ 1，按计划执行或买入 ＝ 2）</li>
+        <li>每周花多少小时研究企业（不是研究价格）？（不到 1 小时 ＝ 0，1–4 小时 ＝ 1，5 小时以上 ＝ 2）</li>
+        <li>你能为每一个持仓写出一句卖出理由吗？（都不能 ＝ 0，有一些 ＝ 1，全部能 ＝ 2）</li>
+        <li>你能讲清你持有的每家公司怎么赚钱、以及什么在保护它吗？（不能 ＝ 0，有一些 ＝ 1，全部能 ＝ 2）</li>
+        <li>你多久看一次价格？（一天好几次 ＝ 0，每天 ＝ 1，每周或更少 ＝ 2）</li>
+      </ol>
+
+      <p>示例分数线：<strong>0–5 分＝指数构建者，6–9 分＝核心加信念型，10–12 分＝企业分析师。</strong>这只是起点，不是判决。如果你拿了 9 分，但你知道自己上次崩盘时全卖了，那就先当更谨慎的那一类，直到你的行为证明不是。<strong>随着你的记录变好，分数可以升。</strong></p>
+
+      <p style="color:var(--muted);font-size:14.5px">老手注：比较金额加权和时间加权回报，看你择时是帮了还是害了；算清你一辈子的收益里有多少来自最好的三个决策；写下你最大的三个错误，以及各自花了多久才修正。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 5</span><h3>组合蓝图</h3><span class="bt">45 分钟</span></div>
+      <p>按顺序填四层：</p>
+      <ul class="plain">
+        <li><strong>跑道</strong>：在 Block 3 里你选定月数的现金。</li>
+        <li><strong>核心</strong>：一只低成本、广泛分散的指数基金——确保你拥有「最终会变得重要的那几家」的那一部分。</li>
+        <li><strong>信念口袋</strong>：你研究过的具体企业，前提是你的镜子分数支持。</li>
+        <li><strong>干火药</strong>：可选，为大幅下跌预留的现金或短期债券。</li>
+      </ul>
+      <p>口袋的示例设置：指数构建者不持有。核心加信念型可以把它限制在可投资金的 10–20%，单只不超过约 5%——这样即使整个口袋归零，看起来也只是一次糟糕的年份，而不是改变人生的损失。企业分析师写下自己的上限，把理由写在旁边，并在归零审计的限制之内。</p>
+      <p>然后，在发薪日自动向核心投入。如果你要再平衡，在财富日做，不要在新闻让你紧张的时候做。</p>
+      <p>亚历克斯得了 7 分，所以是核心加信念型，选了 15% 的口袋：48,500 里的 7,275 美元。那 6,500 的股票放得下。但按单只 5%（2,425 美元）的上限，4,000 那笔超了。亚历克斯停止加仓，并计划在下一个财富日减掉它——除非它的决策卡能为更高的上限给出强理由。等跑道达到四个月，每月 1,200 自动分配：1,000 进指数核心，200 进口袋。</p>
+      <p style="color:var(--muted);font-size:14.5px">新手路径：一笔正在长大的现金垫，加上每月自动投入一只宽基指数基金，哪怕每次 25 或 50 美元。作为参照，回想第七章的 90/10 配置。你不必照抄，它只是说明一个认真的计划可以有多简单。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 6</span><h3>决策卡</h3><span class="bt">45 分钟</span></div>
+      <p>你持有的、或者想持有的每一只个股，都用大白话做一张卡：</p>
+
+      <table>
+        <tr><th style="width:31%">字段</th><th>写什么</th></tr>
+        <tr><td><strong>故事</strong></td><td>为什么是这门生意，两句话</td></tr>
+        <tr><td><strong>世界</strong></td><td>关于这个世界，什么必须为真，它才成立</td></tr>
+        <tr><td><strong>生意</strong></td><td>谁拿走了它创造的价值、什么在保护它、它的增长赚的比成本多吗</td></tr>
+        <tr><td><strong>价格</strong></td><td>现在的价格已经假设了什么。用第五章 X 公司的方法</td></tr>
+        <tr><td><strong>不对称</strong></td><td>你对的时候会怎样、错的时候会怎样</td></tr>
+        <tr><td><strong>改变主意的条款</strong></td><td>一个关于<strong>企业</strong>的事实（不是股价的变动），会让我卖出</td></tr>
+        <tr><td><strong>尺寸</strong></td><td>买多少，以及为什么是这个数</td></tr>
+      </table>
+
+      <p>如果一只 50 倍市盈率买进的股票，需要未来十年约 20% 的盈利增长、才能在 20 倍卖出的情况下给你年化 10%（就是 X 公司的数字），那你付的钱是在为一个非常乐观的预测买单——无论这家公司有多好。</p>
+
+      <p><strong>让这些卡生效的规则：没有卡，不买入。</strong>如果你没法用大白话填完一张卡，这笔钱就进核心。</p>
+
+      <p style="color:var(--muted);font-size:14.5px">新手路径：拿一家你在用的产品的公司，写一张练习卡，押 0 美元。就连最被贴「买你了解的东西」标签的林奇都提醒：喜欢一家店，是你研究这家公司的理由，不是你拥有这只股票的理由。<br>老手注：做一次反向现金流折现，看每个价格隐含了多少增长；用基准概率校准你的假设；给去年的卡打分——你对，是因为你写下的那些理由吗？</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 7</span><h3>崩盘信与你的规则</h3><span class="bt">30 分钟</span></div>
+      <p>写一封信给自己，在你组合跌掉 30% 时打开。这个触发线是示例；挑一个真正会让你害怕的水平。现在就写，趁你平静——因为读它的那个人不会平静。提示：</p>
+
+      <p>「此刻你很害怕。你平静的时候，你知道这些：<strong>___</strong>」</p>
+      <p>「这就是我为什么持有我持有的东西。」附上你的决策卡。</p>
+      <p>「你还有 <strong>___</strong> 个月的跑道。」</p>
+      <p>「你早就知道这会发生。伯克希尔有过三次大约跌一半或更多。错过最好的 10 天，会把 20 年的结果砍掉一半以上，而其中大多数就落在最差的日子前后两周内。」</p>
+      <p>「如果价格跌 30%，我会 <strong>___</strong>」</p>
+      <p>「在卖任何东西之前，我会打给 <strong>___</strong>，然后等 <strong>___</strong> 天。」七天是示例。重点是一段足够长的间隔，让恐慌退去、让你重读你的卡。<strong>也要把例外写下来</strong>：造假或会计问题的证据、真实而紧急的用钱需求、或者企业发生了实质变化、破坏了你原本的逻辑。那些是「现在就动」的理由，不是「等一等」的理由。</p>
+      <p>「我卖出的唯一理由是：<strong>___</strong>」</p>
+      <p>在下面写下你的规则。例如：下跌中不卖核心持仓，除非经过等待期并重读了这封信——上述理由除外；不在口袋之外开新仓，没有卡就不开；按固定日程看价格。</p>
+      <p style="color:var(--muted);font-size:14.5px">老手注：把「别人恐惧时贪婪」变成一张下单清单：你想拥有的企业、你愿意付的价格、以及买多少。等到那一刻，你是在执行，不是在决定。</p>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="bn">BLOCK 8</span><h3>你的操作手册</h3><span class="bt">20 分钟</span></div>
+      <p>把这一切放到一页纸上。下面是亚历克斯的，然后是一份留给你的空白。</p>
+    </div>
+
+    <div class="manual">
+      <div class="mt">操 作 手 册 （ 示 例 ： 亚 历 克 斯 ， 虚 构 ）</div>
+      <div class="field"><b>「够了」那句话：</b>对我而言，够了就是 10 年的自由，按今天的美元大约 360,000 美元，这样我就能选择我做的工作。</div>
+      <div class="field"><b>储蓄率：</b>税后收入的 28.6%，所有开支都计入（每月 1,200 美元），401(k) 缴款另计。</div>
+      <div class="field"><b>跑道：</b>目标 4 个月（12,000 美元）。还完卡后今天 1.9 个月。储蓄全部转现金，直到达标。</div>
+      <div class="field"><b>归零审计规则：</b>不用融资、期权或杠杆基金。没有高息债务。单只股票不超过可投资金的 10%。五年内要用的钱不进股票。</div>
+      <div class="field"><b>投资者类型：</b>核心加信念型（镜子分数 7）。</div>
+      <div class="field"><b>分层：</b>跑道 → 指数核心（401(k) 目标日期基金＋一只宽基指数基金）→ 最多 15% 的信念口袋。暂时没有干火药。</div>
+      <div class="field"><b>自动：</b>跑道满了之后，发薪日每月 1,000 进核心、200 进口袋。</div>
+      <div class="field"><b>上限：</b>口袋 15%（今天 7,275 美元）；单只 5%（今天 2,425 美元）。下一个财富日减掉那 4,000 的持仓，除非它的卡能证明该给更高上限。</div>
+      <div class="field"><b>没有卡，不买入。</b></div>
+      <div class="field"><b>崩盘信：</b>−30% 时打开。放在书桌抽屉里。打给一位信得过的朋友，然后等 7 天再做任何卖出，除非有造假、紧急用钱或逻辑被破坏。</div>
+      <div class="field"><b>下一个财富日：</b>明年同一天。</div>
+    </div>
+
+    <div class="manual" style="background:#fff">
+      <div class="mt" style="color:var(--muted)">我 的 操 作 手 册</div>
+      <div class="field"><b>「够了」那句话：</b>对我而言，够了就是 <span class="blank"></span> 个月／年的自由，按今天的美元大约 <span class="blank"></span> 美元，这样我就能 <span class="blank" style="min-width:120px"></span>。</div>
+      <div class="field"><b>储蓄率：</b><span class="blank"></span>% 的税后收入，所有开支都计入。</div>
+      <div class="field"><b>跑道：</b>目标 <span class="blank"></span> 个月（<span class="blank"></span> 美元）。今天 <span class="blank"></span> 个月。</div>
+      <div class="field"><b>归零审计规则：</b><span class="blankline"></span></div>
+      <div class="field"><b>投资者类型：</b><span class="blank"></span>（镜子分数 <span class="blank"></span>）</div>
+      <div class="field"><b>分层：</b>跑道 <span class="blank"></span> / 核心 <span class="blank"></span> / 口袋最多 <span class="blank"></span>% / 干火药 <span class="blank"></span></div>
+      <div class="field"><b>自动：</b>每月 <span class="blank"></span> 美元进 <span class="blank"></span>，在 <span class="blank"></span> 日。</div>
+      <div class="field"><b>上限：</b>口袋 <span class="blank"></span>%；单只 <span class="blank"></span>%</div>
+      <div class="field"><b>没有卡，不买入。</b></div>
+      <div class="field"><b>崩盘信：</b>−<span class="blank"></span>% 时打开。放在 <span class="blank"></span>。打给 <span class="blank"></span>，然后等 <span class="blank"></span> 天。例外：<span class="blank" style="min-width:110px"></span></div>
+      <div class="field"><b>下一个财富日：</b><span class="blank"></span></div>
+    </div>
+
+    <figure class="wide">
+      <img src="images/img7.jpg" alt="原文插图：操作手册">
+      <figcaption>原文配图七：可打印的操作手册</figcaption>
+    </figure>
+
+    <p><a href="https://drive.google.com/file/d/1xnMDotHGxksiY8oJuTWr65xC1KRR8RPf/view?usp=sharing" style="color:var(--green-2)">下载免费的可打印操作手册（PDF）</a>。</p>
+
+    <p>把它打印出来，或者钉在你每天看得见的地方。明年，从「给这一年打分」开始：<strong>你做了哪些真实的决策，结果如何？</strong>（记得第四章那「十几个好决策」。平静的一年是正常的。）<strong>你修掉了哪些错误，多快？差距缩小了吗？哪些「改变主意」的条款被触发了，你行动了吗？还有，你变了多少？</strong>你的「够了」、你的工作、你的家庭、你对风险的容忍度都会漂移，手册也该跟着漂移。</p>
+
+    <p>你刚刚建好了大多数投资人从来不会写下来的东西。让它跑一年，然后再回来。</p>
+
+    <h2 id="end"><span class="rn">尾 声</span>只有一辈子</h2>
+
+    <p>回到开头那个瞬间：在回答之前你飞快算的那笔账，以及它留给你的空间有多小。</p>
+
+    <p>当我想到「富有」，我想到的不是券商账户上的一个数字。</p>
+
+    <p>我想到的是走进一家杂货店，不用在意东西多少钱。我想到的是随时能订一张去世界任何地方的机票。我想到的是醒来，自己决定接下来这一天做什么。</p>
+
+    <p>我想把人生体验到底，而不是让钱一直决定我能做什么、不能做什么。我不想用一辈子攒钱，却忘了当初为什么要攒。</p>
+
+    <p>对我来说，积累财富的终极目的，是<strong>拿回对自己人生的所有权</strong>。</p>
+
+    <p>这就是操作手册的用途。你已经做完了大多数人会拖几十年的事。「够了」有了一个数字。那几件能把你重置归零的事，有了名字和对策。你对自己今天是什么样的投资人诚实了一次，而那个害怕版本的你，有一封信在等着。</p>
+
+    <p>这一切都不预测任何事，也不需要预测。你无法预测那几个会让你变富的时刻。你只能确保，当它们到来时，你还在场。</p>
+
+    <p>你只有一辈子可以用来复利。给它一年一天。</p>
+
+    <div class="srcblock" id="src">
+      <h3>数据来源</h3>
+      <p>主要研究与数字的一手来源。亚历克斯和 X 公司都是虚构示例，个人段落是我自己的经历。</p>
+
+      <h3>研究与数据</h3>
+      <ul>
+        <li>Hendrik Bessembinder，《Do stocks outperform Treasury bills?》，<em>Journal of Financial Economics</em>，<a href="https://doi.org/10.1016/j.jfineco.2018.05.003">2018</a></li>
+        <li>Bessembinder、Chen、Choi、Wei，全球后续研究，<em>Financial Analysts Journal</em>，<a href="https://doi.org/10.1080/0015198X.2023.2188870">2023</a></li>
+        <li>Morningstar，Mind the Gap 2026（Jeffrey Ptak）：<a href="https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/US_Mind_the_Gap_2026.pdf">PDF</a></li>
+        <li>J.P. Morgan Asset Management，Guide to Retirement（错过最好日子的代价）：<a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/retirement-insights/guide-to-retirement-us.pdf">PDF</a></li>
+        <li>UBS，Global Investment Returns Yearbook 2026（美国长期 9.8% 回报）：<a href="https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf">摘要</a></li>
+        <li>Quoidbach、Gilbert、Wilson，《The End of History Illusion》，<a href="https://www.science.org/doi/10.1126/science.1229294">Science，2013</a></li>
+        <li>Whillans 等，《Buying time promotes happiness》，<a href="https://www.pnas.org/doi/10.1073/pnas.1706541114">PNAS，2017</a></li>
+      </ul>
+
+      <h3>伯克希尔·哈撒韦股东信</h3>
+      <p><a href="https://www.berkshirehathaway.com/letters/1986.html">1986</a>、<a href="https://www.berkshirehathaway.com/letters/1989.html">1989</a>、<a href="https://www.berkshirehathaway.com/letters/1992.html">1992</a>、<a href="https://www.berkshirehathaway.com/letters/1993.html">1993</a>、<a href="https://www.berkshirehathaway.com/letters/2010ltr.pdf">2010</a>（那个「单独的零」）、<a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf">2013</a>（90/10 指示）、<a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf">2017</a>（对冲基金赌局与回撤表）、<a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf">2022</a>、<a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf">2025</a>（19.7% 对 10.5%）</p>
+
+      <h3>巴菲特、林奇、马克斯原话</h3>
+      <ul>
+        <li>巴菲特，《Buy American. I Am.》，《纽约时报》2008 年 10 月 17 日：<a href="https://www.nytimes.com/2008/10/17/opinion/17buffett.html">文章</a></li>
+        <li>巴菲特 1999 年演讲，由《财富》发表：<a href="https://fortune.com/article/warren-buffett-on-stock-market/">文章</a>；以及关于 22.6% 预期与债券收益率的后续：<a href="https://fortune.com/article/surprise-warren-buffett-turns-out-to-be-more-prescient-about-stocks-than-politics/">文章</a></li>
+        <li>彼得·林奇，Frontline 访谈：<a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html">PBS</a>；《One Up on Wall Street》千禧版导言：<a href="https://catdir.loc.gov/catdir/enhancements/fy0641/00025839-s.html">国会图书馆</a></li>
+        <li>霍华德·马克斯，<a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-09-03-risk-revisited.pdf">Risk Revisited</a> 与 <a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-04-08-dare-to-be-great-ii.pdf">Dare to Be Great II</a></li>
+      </ul>
+
+      <h3>美国税务规则</h3>
+      <ul>
+        <li><a href="https://www.irs.gov/taxtopics/tc505">IRS Topic 505，利息支出</a></li>
+        <li><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions">IRS，提前支取的税务例外</a></li>
+      </ul>
+    </div>
+
+    <div class="endnote">
+      <strong>阅读提示</strong>：本文是一篇关于个人财务方法论的长文译文，作者用虚构人物「亚历克斯」和虚构公司「X 公司」做示例，文中所有数字（现金垫月数、仓位上限、等待期、分数线）都只是<b>示例设置</b>，不是普适建议。涉及美国税务规则（401(k)、IRS Topic 505 等）的部分以美国制度为前提，与中国税制不同。投资有风险，任何具体决策请结合自身情况或咨询持牌专业人士。<br><br>
+      原文中的个人经历（2025 年 4 月组合回撤约 60%）属作者自述，中文翻译如实还原，不代表本页立场。
+    </div>
+
+    <div class="sig">—— Noah（@antibearthesis）</div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Noah, "How to master the game of money"，
+    原帖 <a href="https://x.com/antibearthesis/status/2130369758831034744">x.com/antibearthesis/status/2130369758831034744</a>，发布于 2026-12-08。
+    本页为中文翻译，仅供个人阅读，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
