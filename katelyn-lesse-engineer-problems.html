@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工程师要解决的一批新问题 · Katelyn Lesse</title>
+<style>
+  :root{
+    --ink:#23262b; --ink-2:#4a4f52; --muted:#7d8186;
+    --paper:#fbfaf7; --card:#fffefa; --line:#e7e3da;
+    --accent:#1e594f; --accent-2:#17463e; --accent-soft:#e8f0ec;
+    --code-bg:#f4f1e8; --dark:#1b2a27; --dark-ink:#dfe5dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+  .hero{max-width:1080px;margin:0 auto;padding:68px 32px 32px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--accent);
+    border:1px solid #cfe0d6;background:var(--accent-soft);border-radius:999px;padding:5px 15px;margin-bottom:24px;font-weight:700}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(29px,4.4vw,48px);line-height:1.28;letter-spacing:-.01em;font-weight:700;max-width:860px}
+  .sub{margin-top:20px;font-size:17.5px;color:var(--ink-2);max-width:760px;line-height:1.85}
+  .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px 26px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1080px;margin:26px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:12px;display:block;box-shadow:0 18px 44px -26px rgba(20,50,40,.4)}
+
+  .layout{max-width:1080px;margin:0 auto;padding:50px 32px 30px;
+    display:grid;grid-template-columns:198px minmax(0,748px);gap:56px;align-items:start}
+  nav.toc{position:sticky;top:24px;font-size:13px;line-height:1.65}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;
+    border-left:2px solid var(--line);transition:.16s}
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:11px;margin-right:5px;font-weight:600}
+
+  article{min-width:0}
+  article p{margin:0 0 21px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(21px,2.5vw,28px);line-height:1.4;margin:58px 0 22px;padding-top:28px;
+    border-top:1px solid var(--line);font-weight:700}
+  h2 .rn{display:block;font-family:Georgia,serif;font-size:12px;letter-spacing:.24em;
+    color:var(--accent);margin-bottom:7px;font-weight:400}
+  h3{font-size:18.5px;margin:38px 0 14px;font-weight:700;color:var(--accent-2)}
+  strong{font-weight:700;color:#23262b}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #dfeae4 62%);padding:0 1px}
+  a{color:var(--accent-2)}
+
+  ul.plain{margin:0 0 21px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:20px;margin-bottom:9px}
+  ul.plain li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);opacity:.65}
+
+  .callout{margin:28px 0;padding:20px 24px;background:var(--accent-soft);border-radius:10px;
+    border-left:3px solid var(--accent);font-size:16px;color:#1c3a33;line-height:1.8}
+  .callout .ct{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800;margin-bottom:8px}
+  .callout p:last-child{margin-bottom:0}
+
+  .prob{margin:30px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px 16px}
+  .prob .ph{display:flex;align-items:baseline;gap:11px;margin-bottom:14px;flex-wrap:wrap}
+  .prob .pn{font-size:11px;letter-spacing:.1em;font-weight:800;color:#fff;background:var(--accent);
+    border-radius:4px;padding:3px 8px;flex:none}
+  .prob h3{margin:0;font-size:18px;font-weight:800;color:#1b3a32}
+  .prob p:last-child{margin-bottom:0}
+
+  .verdict{margin:22px 0;background:var(--dark);color:var(--dark-ink);border-radius:12px;
+    padding:24px 26px;font-size:16.5px;line-height:1.85}
+  .verdict b{color:#9fc7b9}
+
+  .divider{text-align:center;color:var(--muted);letter-spacing:.5em;margin:40px 0;font-size:11px}
+  .endnote{margin-top:42px;padding:22px 25px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;color:var(--ink-2);font-size:15px;line-height:1.85}
+  .sig{margin-top:26px;color:var(--ink-2);font-size:15.5px}
+  .sig a{text-decoration:none;border-bottom:1px solid #cfe0d6}
+
+  footer{max-width:1080px;margin:0 auto;padding:20px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:30px}
+    nav.toc{display:none}
+    .hero{padding:44px 22px 26px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · KATELYN LESSE</span>
+  <h1>工程师要解决的一批新问题</h1>
+  <p class="sub">AI 不会自己变出它能创造的那些惊人结果——除非软件工程师先把「让这一切成为可能」的问题解决掉。很多人正在经历身份危机，但这恰恰是最有意思的时候。</p>
+  <div class="byline">
+    <span>作者 <b>Katelyn Lesse</b>（@katelyn_lesse）</span>
+    <span>原发布于 <b>2026 年 10 月 26 日</b></span>
+    <span>原文语言 <b>英文</b> · 本篇为中文翻译</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/katelyn-cover.jpg" alt="文章封面图">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#s0"><span class="num">序</span>身份危机</a>
+    <a href="#s1"><span class="num">缘</span>多智能体正在制造这些问题</a>
+    <a href="#p1"><span class="num">1</span>基础设施必须演进</a>
+    <a href="#p2"><span class="num">2</span>身份与权限</a>
+    <a href="#p3"><span class="num">3</span>安全与隔离</a>
+    <a href="#p4"><span class="num">4</span>监控与叫停</a>
+    <a href="#end"><span class="num">尾</span>工程师应该兴奋</a>
+  </nav>
+
+  <article>
+
+    <p class="lead" id="s0">很多软件工程师正在经历一场只能叫「身份危机」的东西。这份工作变了很多。有人抑郁，有人玩得不亦乐乎。</p>
+
+    <p>我看到有一件非常具体的事正在发生，而它让我对接下来这一两年工程的样子感到非常兴奋——<strong>AI 光靠自己，是不可能创造出它本有能力创造的那些惊人结果的，除非软件工程师先把那些「让这一切成为可能」的问题解决掉。</strong>这件事是存在性的，而说真的，这挺好玩，所以现在当软件工程师，是一个相当不可思议的时刻。</p>
+
+    <h2 id="s1"><span class="rn">缘 起</span>多智能体系统正在制造这些问题</h2>
+
+    <p>Agent 一开始只是很基础的、人在环里的对话。然后模型在更难的问题上能跑得越来越久，智能体系统开始搬到云上。就在这个过程中，模型之间开始更擅长协作，人们搭出了基础的多智能体系统——比如一个编排器，为某个任务派生出一批子 agent；或者给 agent 安排执行以外的工作来改善结果，比如打分、给建议，或者「做梦」。</p>
+
+    <p>现在，有些人开始搭真正的、令人惊叹的多智能体系统，去攻世界上最难、最重要的问题——严肃的科研、发现、硬件设计。想象一下几千个 agent，持续不断地朝这些结果推进。这带来了一批新的软件工程问题，而我们已经看到它们在冒头：</p>
+
+    <ul class="plain">
+      <li>基础设施要能处理更突发的工作负载；</li>
+      <li>我们需要真正的认证与授权，来识别 agent、让它们能协作、允许它们做该做的事、阻止它们做不该做的事；</li>
+      <li>对不可信代码和内容，安全和恰当的隔离是关键的；</li>
+      <li>我们得要有监控，以及在一个系统跑偏时把它当场叫停的能力。</li>
+    </ul>
+
+    <p>模型会继续变好，这类多智能体系统会变得非常强大。<strong>但要想真正解锁那份力量、让世界敢于信任它能带来好结果（比如治愈疾病）而不是坏结果，软件工程师必须把这些全解决掉。</strong></p>
+
+    <h2><span class="rn">四 个 问 题</span>这些问题</h2>
+
+    <div class="prob" id="p1">
+      <div class="ph"><span class="pn">01</span><h3>基础设施必须演进</h3></div>
+      <p>软件行业一直建在 Kubernetes 上，而它当初是为无状态的复制型应用、或者稳定编号的有状态 pod 集合设计的。<strong>Agent 完全是另一回事。</strong>它们本质上是隔离的、有状态的、单实例的工作负载。它们可以在两段工作之间闲置任意长的时间，并且把大量时间花在等工具、等模型推理、等其他 agent、或者等人输入上。有些负载需要快速启动，有些要避免浪费算力，还有些要疯狂的规模。</p>
+      <p>很厉害的工程师正在这个领域使劲推——比如在造新文件系统和沙箱方案的 AI 基础设施公司，以及在做 Agent Substrate 这个新运行时的 Google 团队。还有一大堆东西等着被想清楚。</p>
+    </div>
+
+    <div class="prob" id="p2">
+      <div class="ph"><span class="pn">02</span><h3>身份与权限</h3></div>
+      <p><strong>Agent 认证</strong>上有问题要解决：识别出是哪个 agent 采取了一个动作。这一块有便宜可占，因为微服务世界已经建好并打磨过这些积木——比如用短期证书而不是静态密钥来做工作负载身份，人们已经开始把这些概念套到 agent 上。</p>
+      <p><strong>Agent 授权</strong>这块就开放得多：你允许一个 agent 做什么？很多 agent 是代表某个人工作的，用那个人的身份和凭证去访问各种系统、采取各种动作。这里已经有一个问题了——如何识别出是 agent、而不是那个人本人采取的动作。但这个「代表」（on-behalf-of，OBO）结构里还有更深的问题，比如<strong>同意</strong>：如果多智能体系统要工作好几个星期，那个人该怎么有意义地批准他的 agent 能做什么？像工具调用自动批准这类智能体平台功能有帮助，但要在高规模下做对，需要更深层的权限设计。</p>
+      <p>然后还有 agent 用自己的身份工作——这块解得更少；以及怎么把它用到 agent 之间的协作上：<strong>一个 agent 要怎么信任另一个向它提要求的 agent？</strong></p>
+    </div>
+
+    <div class="prob" id="p3">
+      <div class="ph"><span class="pn">03</span><h3>安全与隔离</h3></div>
+      <p>过去几个月，尤其是过去几周，我们看到漏洞浮出水面的速度快过行业修补的速度，其中很多出在大量系统都依赖的关键核心软件里。现在再想想：几千个持续运行的 agent 跑在那套核心软件之上，<strong>写着不可信的代码、读着不可信的内容</strong>。在那个世界里，那些没打的补丁会危险得多。软件工程师最重要的事情之一，就是想出有创造力的办法把这些软件加固起来——内核、浏览器、运行时、常用库。</p>
+      <p>多智能体系统还多了一层。一个被攻陷的 agent，可以把注入的指令传给和它协作的其他 agent，而那些指令可能留在记忆里，让未来的 agent 不小心就信了。<strong>爆炸半径变成真的了</strong>——第一个 agent 被攻陷时，这个多智能体系统的多大一部分处在风险里？在那个世界里，隔离变得重要：agent 应该用强隔离的沙箱执行环境来采取动作。</p>
+    </div>
+
+    <div class="prob" id="p4">
+      <div class="ph"><span class="pn">04</span><h3>监控与叫停</h3></div>
+      <p>最后，我们需要工具来确保这些多智能体系统在朝好的方向走；如果不是，就抓住它们、切断它们。我们需要跨 agent 的 OTel 追踪，并且要确保<strong>一个 agent 永远不能修改自己的追踪，也不能修改别的 agent 的追踪</strong>。我们需要监控能够触发的 kill switch——它要能真正一次停掉整个系统，并切断它的凭证。</p>
+      <p>真正难的地方在于：怎么知道这个系统在往错的方向走。<strong>出于好意的坚持，看起来可能非常像恶意</strong>——比如反复尝试访问一个不在允许列表里的域名。</p>
+    </div>
+
+    <h2 id="end"><span class="rn">尾 声</span>软件工程师应该兴奋</h2>
+
+    <div class="verdict">
+      这段话是写给那些正在经历身份危机的工程师的——他们以为自己的知识和技能不再重要了。<b>你、以及你的技能，可以决定这些问题到底会不会被解决、多智能体系统能不能去解世界上最难的那些问题。</b>你可以、也应该往这些领域里钻深，学新东西，形成自己的判断。这个领域里还有太多空间留给新的解法。把技能用起来，现在是个极其令人兴奋的时刻。
+    </div>
+
+    <div class="endnote">
+      <strong>阅读提示</strong>：本文是 Katelyn Lesse 在 X 上发布的短文译文，讨论多智能体系统给软件工程带来的四类基础问题。文中提到的具体产品与项目（Kubernetes、Agent Substrate、OTel 等）为原作者举例，译出仅为还原原意。作者另有一篇关于 agent 沙箱架构的文章，链接见原文。
+    </div>
+
+    <div class="sig">—— Katelyn Lesse（@katelyn_lesse） · <a href="https://www.katelynlesse.com/blog/secure-agents-architecture-and-sandboxing">作者的沙箱架构文章</a></div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Katelyn Lesse, "The new set of problems for engineers to solve"，
+    原帖 <a href="https://x.com/katelyn_lesse/status/2114542280535318557">x.com/katelyn_lesse/status/2114542280535318557</a>，发布于 2026-10-26。
+    本页为中文翻译，仅供个人阅读，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
