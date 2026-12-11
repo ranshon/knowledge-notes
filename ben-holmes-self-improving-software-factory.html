@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何搭建一座能自我改进的软件工厂 · Ben Holmes</title>
+<style>
+  :root{
+    --ink:#23262b; --ink-2:#4a4f52; --muted:#7d8186;
+    --paper:#fbfaf7; --card:#fffefa; --line:#e7e3da;
+    --accent:#1e594f; --accent-2:#17463e; --accent-soft:#e8f0ec;
+    --code-bg:#f4f1e8; --dark:#1b2a27; --dark-ink:#dfe5dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-2)}
+  .hero{max-width:1080px;margin:0 auto;padding:66px 32px 30px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--accent);
+    border:1px solid #cfe0d6;background:var(--accent-soft);border-radius:999px;padding:5px 15px;margin-bottom:24px;font-weight:700}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(28px,4.3vw,46px);line-height:1.28;letter-spacing:-.01em;font-weight:700;max-width:860px}
+  .sub{margin-top:20px;font-size:17.5px;color:var(--ink-2);max-width:770px;line-height:1.85}
+  .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px 26px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1080px;margin:24px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:12px;display:block;box-shadow:0 18px 44px -26px rgba(20,50,40,.4)}
+
+  .layout{max-width:1080px;margin:0 auto;padding:48px 32px 30px;
+    display:grid;grid-template-columns:200px minmax(0,752px);gap:54px;align-items:start}
+  nav.toc{position:sticky;top:22px;font-size:13px;line-height:1.6}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;
+    border-left:2px solid var(--line);transition:.16s}
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:10.5px;margin-right:5px;font-weight:600}
+
+  article{min-width:0}
+  article p{margin:0 0 20px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(21px,2.5vw,27px);line-height:1.4;margin:54px 0 20px;padding-top:26px;
+    border-top:1px solid var(--line);font-weight:700}
+  h2 .rn{display:block;font-family:Georgia,serif;font-size:12px;letter-spacing:.24em;
+    color:var(--accent);margin-bottom:6px;font-weight:400}
+  h3{font-size:17.5px;margin:32px 0 12px;font-weight:700;color:var(--accent-2)}
+  strong{font-weight:700;color:#23262b}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #dfeae4 62%);padding:0 1px}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f0ede4;
+    padding:1px 5px;border-radius:4px;color:#2c4a40}
+
+  ul.plain,ol.num{margin:0 0 20px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:19px;margin-bottom:9px}
+  ul.plain li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);opacity:.6}
+  ol.num{counter-reset:o}
+  ol.num li{position:relative;padding-left:31px;margin-bottom:10px;counter-increment:o}
+  ol.num li::before{content:counter(o);position:absolute;left:0;top:.2em;width:20px;height:20px;
+    background:var(--accent);color:#fff;border-radius:50%;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+
+  .callout{margin:26px 0;padding:18px 22px;background:var(--accent-soft);border-radius:10px;
+    border-left:3px solid var(--accent);font-size:16px;color:#1c3a33}
+  .callout .ct{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800;margin-bottom:7px}
+  .callout p:last-child{margin-bottom:0}
+
+  .two{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .two .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .two .c h4{font-size:15px;margin-bottom:6px;color:var(--accent-2)}
+  .two .c p{font-size:14.5px;margin:0;line-height:1.75;color:var(--ink-2)}
+
+  .code{margin:20px 0;background:var(--dark);color:var(--dark-ink);border-radius:11px;
+    padding:18px 20px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;
+    line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .code .tag{display:block;font-family:-apple-system,sans-serif;font-size:10.5px;letter-spacing:.18em;
+    color:#a7bcb3;margin-bottom:10px;font-weight:700}
+  .code em,.code strong{background:none;color:#9fc7b9;font-weight:400}
+  .code .add{color:#8fd6a0}
+
+  figure{margin:26px 0}
+  figure img{width:100%;border-radius:10px;display:block;border:1px solid var(--line);background:var(--card)}
+  figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{background:#efede5;font-size:12.5px;color:var(--ink-2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:12.5px}
+
+  .endnote{margin-top:40px;padding:20px 24px;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+  .sig{margin-top:26px;color:var(--ink-2);font-size:15px}
+
+  footer{max-width:1080px;margin:0 auto;padding:18px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+    nav.toc{display:none}
+    .hero{padding:44px 22px 26px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · BEN HOLMES</span>
+  <h1>如何搭建一座能自我改进的软件工厂</h1>
+  <p class="sub">如果我们想信任 agent 写更多软件、而又不逐行审代码，就必须先能测量、测试、改进它们。这是一套能自我引导的系统，以及怎么自己搭一套。</p>
+  <div class="byline">
+    <span>作者 <b>Ben Holmes</b>（@BHomesDev）</span>
+    <span>原发布于 <b>2026 年 12 月 9 日</b></span>
+    <span>原文 <b>约 9 分钟</b> · 本篇为中文翻译</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/warpfactory-cover.jpg" alt="文章封面">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#p0"><span class="num">序</span>下一个工程难题</a>
+    <a href="#p1"><span class="num">1</span>软件工厂入门</a>
+    <a href="#p2"><span class="num">2</span>跟踪基线指标</a>
+    <a href="#p3"><span class="num">3</span>打分器怎么工作</a>
+    <a href="#p4"><span class="num">4</span>两个具体打分器</a>
+    <a href="#p5"><span class="num">5</span>自我改进</a>
+    <a href="#p6"><span class="num">6</span>用仪表盘闭环</a>
+    <a href="#p7"><span class="num">7</span>成为工厂工程师</a>
+  </nav>
+
+  <article>
+
+    <p class="lead" id="p0">下一个重要的工程挑战，是搭出「会写越来越好的软件」的 agent 系统——也就是软件工厂。</p>
+
+    <p>你可以先读我<a href="https://x.com/BHolmesDev/status/2125351601431089418">上一篇文章</a>，看这套 agent 系统在实践中长什么样。这一篇聚焦在<strong>「改进」那部分</strong>：随着你往系统里送越来越多工作，让 agent 变得越来越聪明。我们会看两个关键部分，它们合起来构成一个自我改进的反馈环：</p>
+
+    <ul class="plain">
+      <li><strong>测量</strong>：既用定量指标（比如每个合并 PR 的成本）给软件工厂打分，也让 agent 对过去的工厂任务做<strong>定性</strong>打分；</li>
+      <li><strong>自我改进</strong>：搭一个定时运行的 agent，翻看过去的对话，找出 agent 在哪里卡住，然后开 PR 去改进工厂的配置。</li>
+    </ul>
+
+    <p>我们还写了一门实操课程把这些概念讲深：Warp Learn。<a href="https://www.warp.dev/learn/build-a-self-improving-software-factory/measure-and-improve">去看看最新那一单元</a>，专门讲软件工厂的测量与自我改进。</p>
+
+    <h2 id="p1"><span class="rn">第 一 节</span>软件工厂入门</h2>
+
+    <p>先做点铺垫，说清这篇里「一套 agent 系统」指的是什么——我们叫它<strong>软件工厂</strong>：</p>
+
+    <div class="callout">
+      <p>软件工厂把你的 agent 系统集中到一个地方来造软件。也就是说：从每个人机器上各自的定制代码和配置，变成一个全队一起构建、测量、改进的统一定义。</p>
+    </div>
+
+    <p>重点在<strong>「集中」</strong>这个概念上。如果每个人都在用不同的本地 agent 配置，就很难共享经验来提升 agent 的表现。这跟我们用共享配置来搭 CI、lint 规则和 Terraform 基础设施是一个道理——最佳实践会在每个 PR 上累积。</p>
+
+    <p>共享的软件工厂还给你一个<strong>集中的数据仓库</strong>，装着你团队和这些 agent 的所有对话。这些对话对于判断 agent 在哪儿表现好、在哪儿不行，价值极高。（如果你只有某个开发者本机上的 trace，你拿不到足够的洞察。）一旦有了这些数据，你就可以用 agent 去识别改进这套系统的机会。</p>
+
+    <p>如果你还没从本地配置走到共享的 agent 系统，我那篇<a href="https://x.com/BHolmesDev/status/2125351601431089418">「如何搭一座软件工厂」</a>是个不错的起点。</p>
+
+    <h2 id="p2"><span class="rn">第 二 节</span>跟踪你的基线指标</h2>
+
+    <p>要测量和改进你的工厂，你得先跟踪基线指标。它们看起来很像你在后端基础设施里见过的 <a href="https://dora.dev/guides/dora-metrics/">DORA 指标</a>：</p>
+
+    <ul class="plain">
+      <li><strong>汇总指标</strong>，比如总花费，拆成推理成本和算力成本。它们给出体量和 agent 采用情况的整体感觉，也能标出那些推理消耗特别高的异常对话；</li>
+      <li><strong>效率指标</strong>，比如<strong>每个合并 PR 的成本</strong>。这把原始的 token 花费变成一件你能通过改代码架构和换模型来实际改善的事。</li>
+    </ul>
+
+    <p>首先，这些指标对抓异常很有用。我的同事 Sathvik 分享过一个挺有意思的<a href="https://x.com/vikvang1/status/2128643431765565696">探索</a>：怎么在 token 花费里找异常，从而抓到低效——比如过长的等待时间，或者 agent 沙箱的问题。</p>
+
+    <p>这些指标也用来给你的 agent 做<b>基准对比</b>。如果你在跟踪每个合并 PR 的花费，就能很快看出「换一个模型选择」或者「给 agent 配置多加几条规则」对这笔成本有没有直接影响。而且，因为全队用同一套配置，一旦你确定哪个方案更省钱，所有人的 agent 运行立刻就能切过去。想看基准测试的更多内容，可以看 <a href="https://www.warp.dev/learn/build-a-self-improving-software-factory/benchmark-models-on-real-tasks">Warp Learn 第三单元第三课</a>。</p>
+
+    <figure>
+      <img src="images/warpfactory-metrics.jpg" alt="指标看板">
+      <figcaption>原文配图：我们追踪的指标示例</figcaption>
+    </figure>
+
+    <p>如果想看我们追踪的指标的完整演示，可以<a href="https://demo.warp.dev/">看这个 Warp Factories 仪表盘示例</a>。</p>
+
+    <h2 id="p3"><span class="rn">第 三 节</span>打分器怎么工作</h2>
+
+    <p>除了追踪原始成本，你还要追踪 agent 产出的<strong>软件质量</strong>。影响它的因素有几个：</p>
+
+    <ul class="plain">
+      <li>有没有写得好的 skill，帮 agent 高效地穿行代码库、并一次就写出你会批准的代码；</li>
+      <li>环境配置对不对，好让沙箱一起来，agent 就能用最少的工具调用开工；</li>
+      <li>你的 agent 运行框架（或者说工厂）里有没有恰当的阶段，引导 agent 走向更好的解法，又不至于用过度规定性的规则把它累死。</li>
+    </ul>
+
+    <p>这些光靠 token 成本是量不出来的，因为它们都带定性成分：「高效地穿行代码库」对一个任务可能是 10 次工具调用，对另一个是一千次。</p>
+
+    <p>所以你需要<strong>另一组 agent</strong>——「打分器」——来评判你那些编码 agent 的质量。这就引出双 agent 系统：<strong>打分</strong>与<strong>自我改进</strong>。它是这么运作的：</p>
+
+    <div class="two">
+      <div class="c">
+        <h4>打分器 Scorer</h4>
+        <p>用「LLM 当评委」来评估 agent 在每个对话里的表现。你描述评委该用的标准，它在你的编码 agent 一结束就运行。打分器产出一份摘要，并按你定义的评分细则给一个 0 到 1 的分。这样你就能把表现好的任务和表现差的任务分开。</p>
+      </div>
+      <div class="c">
+        <h4>自我改进 Self-improvement</h4>
+        <p>把这些分数变成对 agent 配置的改进建议。这个 agent 应该定时跑（比如每几小时），检查那个时间窗口里所有被打过分运行。它汇总所有失败的运行，数据够多时（比如 10 个失败）就去分析打分报告、找失败模式。如果存在共同失败点，它就提出对 skill、环境或框架配置的改进，交给你审阅合并。</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="images/warpfactory-loop.jpg" alt="打分与自我改进循环">
+      <figcaption>原文配图：打分器与自我改进 agent 的关系</figcaption>
+    </figure>
+
+    <h2 id="p4"><span class="rn">第 四 节</span>为效率和测试质量定义打分器</h2>
+
+    <p>为了把概念讲实，我们来看我们团队在用的两个具体打分器：<strong>效率</strong>和<strong>测试质量</strong>。</p>
+
+    <ul class="plain">
+      <li><strong>效率</strong>——评估 agent 穿行自己环境的能力，考虑这些因素：因为指令不好导致的失败工具调用、它后来自己又推翻的多余代码 diff、以及其他造成浪费的动作；</li>
+      <li><strong>测试质量</strong>——评估 agent 写测试的水平。既看测试覆盖是否充分、有没有漏掉边界情况，也看有没有冗余或同义反复的测试——那些脆得没法维护的东西。</li>
+    </ul>
+
+    <p>下面是我们在 Warp Factories 里定义打分器用的格式，以及评判 agent 对话质量的标准：</p>
+
+<div class="code"><span class="tag">打 分 器 定 义 · efficiency</span>---
+name: Efficiency
+description: ...
+scope_mode: task
+labels:
+- value: highly_efficient
+  description: '任务走的是直线：没有重复读或重复跑，独立步骤批量处理，跨阶段没有返工。'
+  score: 1
+- value: mostly_efficient
+  description: '任务滑了一两次：一次重复读、一次过早重试、或一个小修正——没有连带成本。'
+  score: 0.8
+- value: mostly_inefficient
+  description: 任务反复浪费，或者某个阶段引发了本该由更早检查拦住的一轮返工。
+  score: 0.4
+- value: highly_inefficient
+  description: '浪费主导了整个任务：同一个缺陷跨多轮返工、用户反复纠正、或长时间的乱撞／打转。'
+  score: 0.2
+passingScore: 0.5
+samplingRate: 100
+model: gpt-5-6-luna-xhigh
+selfImprovement: true
+---</div>
+
+<div class="code"><span class="tag">评 分 细 则 · Rubric</span>评估：
+- **因错误导致的返工。** 因为 agent 第一次做错而重做的活：一次本该被本地检查拦住的
+  评审或 CI 失败、改错文件、误读需求后又回滚。
+- **迭代轮次。** 达到可接受结果所需的阶段往返：反复的实现—评审循环、规格修订、
+  同一缺陷被反复打回……
+- **阶段开销。** 各阶段重复彼此的活：实现阶段重新研究分流阶段已经记录的，
+  工头重复工人已经查过的东西……
+- **人的成本。** 用户反复纠正或引导，是最贵的浪费。一开始就问的问题是便宜的；
+  把东西做错了再问同样的问题，就不便宜。
+- **信息收集。** 重复读、重复跑、重复搜已经找到的东西；该定向搜索就能回答的，
+  却把一个大文件从头读到尾。
+- ...
+
+**理由**
+一到三句话，点名浪费的主导来源、它来自哪个阶段或哪个 agent、大致次数，
+以及可能可修的原因——缺一个 skill、playbook 某步含糊、检查太晚。</div>
+
+    <p><em>这是效率打分器的精简版。</em><a href="https://github.com/warpdotdev-demos/warp-learn-factory-checkpoints/blob/main/unit-3-lesson-1-measure-quality-with-scorers/scorers/efficiency/scorer.md">完整版在这里</a>。</p>
+
+    <p>拆解一下几个关键属性：</p>
+
+    <table>
+      <tr><th style="width:31%">属性</th><th>作用</th></tr>
+      <tr><td><strong>分类（labels 与 passingScore）</strong></td><td>像小学的评分细则：每个标签把一个定性档位映射到 0–1 的分。把 <code>passingScore</code> 设成 0.5，意味着 <code>highly_efficient</code>（1 分）和 <code>mostly_efficient</code>（0.8）算通过，而 <code>mostly_inefficient</code>（0.4）和 <code>highly_inefficient</code>（0.2）会被标成失败，交给自我改进去查。</td></tr>
+      <tr><td><strong>采样率（samplingRate）</strong></td><td>控制有多大比例跑完的任务触发这个打分器。体量大的配置可以调到 10 或 25，随机采样省 token；也可以保持 100，让每一次都打分。</td></tr>
+      <tr><td><strong>自我改进（selfImprovement: true）</strong></td><td>打开自我改进开关，让这个打分器的失败喂给改进 agent。</td></tr>
+    </table>
+
+    <p><a href="https://github.com/warpdotdev-demos/warp-learn-factory-checkpoints/blob/main/unit-3-lesson-1-measure-quality-with-scorers/scorers/test-quality/scorer.md">这里还有一个例子</a>，展示你可以怎么评估测试质量。它用分类来区分「多余的测试」和「缺失的、或同义反复的测试」：</p>
+
+    <ol class="num">
+      <li><strong>测得很好</strong>——测试抓到了真实的回归风险，而且是以 TDD 方式达成的；</li>
+      <li><strong>测试多余</strong>——覆盖足够，但含冗余或「同义反复」的测试，维护起来会很脆；</li>
+      <li><strong>覆盖缺失或不完整</strong>——覆盖不足，可能也含脆测试；</li>
+      <li><strong>证据不足</strong>——任务与这个指标无关。这种情况下你给的分要落在 passingScore 范围内，让这次运行在收集失败时被忽略。</li>
+    </ol>
+
+    <p><a href="https://github.com/warpdotdev-demos/warp-learn-factory-checkpoints/blob/main/unit-3-lesson-1-measure-quality-with-scorers/scorers/test-quality/scorer.md">看完整的测试质量打分器</a>。</p>
+
+    <p>现在，你可以编一个 agent 自动化，把这些细则应用起来，在对话一结束就立刻评判。在 Warp Factories 里，这可以直接在平台上编程实现，用采样率决定有多少对话自动被打分。<strong>每个评分细则跑在自己的上下文窗口里</strong>，所以采样率 100 时，每个对话都会启动两个轻量的 Luna 级 agent 运行：一个评效率，一个评测试质量。</p>
+
+    <p>每次运行你都会得到一个数值分数和一份定性报告。你可以用分数筛出失败案例，再读定性报告搞清哪里出了问题。Warp Factories 带一个仪表盘，让你自己检视所有通过和失败的分数，看表现、找共性。因为每一次被打分的运行本身又是一段 agent 对话，你还可以让 agent 去读这些记录、从中提炼洞察。</p>
+
+    <figure>
+      <img src="images/warpfactory-scorerlist.jpg" alt="效率打分器最近十次运行">
+      <figcaption>原文配图：某个「效率」打分器最近十次运行的列表，每次失败都附分数和理由报告</figcaption>
+    </figure>
+
+    <p>这个例子里，我们桌面应用有一批运行在效率上失败，原因是沙箱里的 Linux 依赖被卸掉了，导致大量低效、失败的工具调用去搞清楚要装什么。<strong>这正是 agent 会默默绕过去、却不告诉你的那类问题。</strong></p>
+
+    <h2 id="p5"><span class="rn">第 五 节</span>自我改进</h2>
+
+    <p>一旦你有了被打过分的运行数据集，也观察了一些结果，就该把这些失败变成改进了。</p>
+
+    <p>数据量小的时候，你可以手动逐条浏览失败、想清楚要改什么。但当 agent 任务开始上万、上十万，你自己很难跟上这些隐藏的低效。这就是自我改进 agent 值得有的原因：<strong>在错误刚冒头时就发现模式、抓住它。</strong></p>
+
+    <p>如果你要自己造一个，它可以很简单：一个跑在 cron 上的 agent，检查每个打分 agent 报出的失败。我们建议每次运行<strong>至少要求 10 个失败案例</strong>，避免对某一条反馈过拟合。</p>
+
+    <p>在 Warp Factories 里，这可以直接在平台上配置，并用每个打分器上的 <code>selfImprovement</code> 标记，把打分 agent 纳入自我改进 agent 的审查范围。</p>
+
+    <p>这个自我改进 agent 应当对<strong>代码库和 agent 的 skill 都有完整访问权限</strong>，这样它才能在整条栈上任何地方做改进。改 skill 文件是一回事，但改代码库、或者改驱动 agent 的基础设施，可能价值大得多。</p>
+
+    <p>举个例子：当 agent 发现 Linux 依赖没装时，自我改进 agent 有权限看到我们云端 runner 的配置文件。这意味着它可以给出确切的一组命令，加进 Docker 容器，避免 agent 再去绕。这是一个维护者可以零摩擦批准合并的 PR：</p>
+
+<div class="code"><span class="tag">自 我 改 进 PR · 片 段</span>platform:
+  os: linux
+  arch: x86_64
+  linux:
+    dockerImage: warpdotdev/dev-base:latest
+<span class="add">  +setupCommands:
+  +  - if [ "$(id -u)" = 0 ]; then S=""; else S=sudo; fi; $S apt-get update -qq && $S apt-get install -y -qq --no-install-recommends libglib2.0-0 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 xvfb || true
+  +  - if [ "$(id -u)" = 0 ]; then S=""; else S=sudo; fi; $S apt-get install -y -qq --no-install-recommends libgtk-3-0t64 libx11-xcb1 libxtst6 libxss1 libxext6 libx11-6 libxcb1 || $S apt-get install -y -qq --no-install-recommends libgtk-3-0 libx11-xcb1 libxtst6 libxss1 libxext6 libx11-6 libxcb1 || true</span></div>
+
+    <p>要让自我改进真的有用，你还得确保团队<strong>知道这些 PR 落地了</strong>。你可以用 CODEOWNERS——任何 GitHub 仓库都自带的功能——来路由自我改进 agent，把建议指向对的维护者，从而被审阅和合并的机会更大。</p>
+
+    <figure>
+      <img src="images/warpfactory-pr.jpg" alt="自我改进 PR">
+      <figcaption>原文配图：一个说明问题与解法的自我改进 PR，并且可以直接和那次自我改进运行交互</figcaption>
+    </figure>
+
+    <h2 id="p6"><span class="rn">第 六 节</span>用指标仪表盘闭环</h2>
+
+    <p>如果你在跟踪打分 agent 的运行，你就有了一个信号，能判断这些自我改进 PR 有没有带来可测量的变化——<strong>各个打分器的通过／失败率有没有改善？</strong>这比「agent 自动记忆」那类功能好，因为后者很难说清 agent 自己维护记忆到底有没有让系统变好。</p>
+
+    <p>把打分指标和前面讲过的成本指标（比如每个合并 PR 的成本）配起来，你还能看到成本和质量是怎么对齐的。你可以<a href="https://demo.warp.dev/">在我们的演示工厂里探索这些仪表盘</a>。</p>
+
+    <figure>
+      <img src="images/warpfactory-dashboard.jpg" alt="打分仪表盘">
+      <figcaption>原文配图：一个打分仪表盘，展示各打分器随时间的趋势</figcaption>
+    </figure>
+
+    <h2 id="p7"><span class="rn">第 七 节</span>成为「工厂工程师」</h2>
+
+    <p>给 agent 系统做工程，很快会变成一项非常重要的技能。如果你在全队用一套共享系统，而不是每个人一个 harness——也就是类似软件工厂的东西——你就能把每一次成本改进带来的收益<strong>规模化放大</strong>。</p>
+
+    <p>想更深地学怎么调这些系统，可以看我们那门<a href="https://www.warp.dev/learn/build-a-self-improving-software-factory/measure-quality-with-scorers">关于测量与改进软件工厂的课程</a>。它会带你搭起这些工作流，深入讲怎么用分流、写规格、自我改进这些阶段来配置一座工厂，也会讲怎么跑基准测试，让不同模型或配置正面对比。</p>
+
+    <div class="endnote">
+      <strong>阅读提示</strong>：本文是 Ben Holmes（@BHomesDev，Warp）在 X 上发布的文章译文，原文约 9 分钟。文中的产品（Warp Factories、Warp Learn）、链接与配置字段名均按原文保留；代码块中的字段名与命令未译，便于对照。作者观点与推荐不代表本页立场。
+    </div>
+
+    <div class="sig">—— Ben Holmes（@BHomesDev） · The Whiteboard Guy and Factory Foreman @warpdotdev</div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Ben Holmes, "How to build a software factory that self-improves"，
+    原帖 <a href="https://x.com/BHolmesDev/status/2130735556640362575">x.com/BHolmesDev/status/2130735556640362575</a>，发布于 2026-12-09。
+    本页为中文翻译，仅供个人学习，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
