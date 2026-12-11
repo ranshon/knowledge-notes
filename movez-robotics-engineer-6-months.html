@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 个月成为机器人工程师（完整课程）· Movez</title>
+<style>
+  :root{
+    --ink:#23262b; --ink-2:#4a4f52; --muted:#7d8186;
+    --paper:#fbfaf7; --card:#fffefa; --line:#e7e3da;
+    --accent:#1e594f; --accent-2:#17463e; --accent-soft:#e8f0ec;
+    --code-bg:#f4f1e8; --dark:#1b2a27; --dark-ink:#dfe5dc;
+    --warnbg:#fbf3e4; --warn:#8a6a2f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-2)}
+  .hero{max-width:1100px;margin:0 auto;padding:66px 32px 30px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--accent);
+    border:1px solid #cfe0d6;background:var(--accent-soft);border-radius:999px;padding:5px 15px;margin-bottom:24px;font-weight:700}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(28px,4.3vw,48px);line-height:1.28;letter-spacing:-.01em;font-weight:700;max-width:880px}
+  .sub{margin-top:20px;font-size:17.5px;color:var(--ink-2);max-width:780px;line-height:1.85}
+  .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px 26px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px;max-width:880px}
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1100px;margin:24px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:12px;display:block;box-shadow:0 18px 44px -26px rgba(20,50,40,.4)}
+
+  .layout{max-width:1100px;margin:0 auto;padding:48px 32px 30px;
+    display:grid;grid-template-columns:206px minmax(0,750px);gap:56px;align-items:start}
+  nav.toc{position:sticky;top:20px;font-size:13px;line-height:1.6}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:5px 0 5px 12px;
+    border-left:2px solid var(--line);transition:.16s}
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:10.5px;margin-right:5px;font-weight:600}
+
+  article{min-width:0}
+  article p{margin:0 0 20px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(21px,2.5vw,27px);line-height:1.4;margin:56px 0 20px;padding-top:26px;
+    border-top:1px solid var(--line);font-weight:700}
+  h2 .rn{display:block;font-family:Georgia,serif;font-size:12px;letter-spacing:.24em;
+    color:var(--accent);margin-bottom:6px;font-weight:400}
+  h3{font-size:17.5px;margin:32px 0 12px;font-weight:700;color:var(--accent-2)}
+  h4{font-size:15.5px;margin:22px 0 8px;font-weight:700;color:#2c3d38}
+  strong{font-weight:700;color:#23262b}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #dfeae4 62%);padding:0 1px}
+
+  ul.plain,ol.num{margin:0 0 20px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:19px;margin-bottom:8px}
+  ul.plain li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);opacity:.6}
+  ol.num{counter-reset:o}
+  ol.num li{position:relative;padding-left:31px;margin-bottom:9px;counter-increment:o}
+  ol.num li::before{content:counter(o);position:absolute;left:0;top:.2em;width:20px;height:20px;
+    background:var(--accent);color:#fff;border-radius:50%;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+
+  .goal{margin:20px 0;padding:16px 20px;background:var(--accent-soft);border-radius:9px;
+    border-left:3px solid var(--accent);font-size:16px;color:#1c3a33}
+  .goal b{color:var(--accent-2)}
+  .goal p:last-child{margin-bottom:0}
+
+  .ms{margin:24px 0;padding:18px 22px;background:#f1f7f2;border:1px solid #cfe4d4;border-radius:10px}
+  .ms .mt{font-size:11px;letter-spacing:.18em;color:#2d6b45;font-weight:800;margin-bottom:7px}
+  .ms p:last-child{margin-bottom:0}
+
+  .code{margin:20px 0;background:var(--dark);color:var(--dark-ink);border-radius:11px;
+    padding:18px 20px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;
+    line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .code .tag{display:block;font-family:-apple-system,sans-serif;font-size:10.5px;letter-spacing:.18em;
+    color:#a7bcb3;margin-bottom:10px;font-weight:700}
+  .code em,.code strong{background:none;color:#9fc7b9;font-weight:400}
+
+  figure{margin:26px 0}
+  figure img{width:100%;max-width:560px;border-radius:10px;display:block;border:1px solid var(--line);
+    background:var(--card);margin:0 auto}
+  figure.wide img{max-width:100%}
+  figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{background:#efede5;font-size:12.5px;color:var(--ink-2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .month{margin:44px 0 0;padding-top:8px}
+  .month .mh{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .month .mn{font-family:Georgia,serif;font-size:34px;font-weight:700;color:#c9d8d0;line-height:1;flex:none}
+  .month h2{border:none;padding:0;margin:0;font-size:clamp(20px,2.4vw,26px)}
+  .weeknote{font-size:13px;color:var(--muted);margin:-8px 0 16px;font-weight:600}
+
+  .divider{text-align:center;color:var(--muted);letter-spacing:.5em;margin:38px 0;font-size:11px}
+  .endnote{margin-top:40px;padding:20px 24px;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+  .sig{margin-top:24px;color:var(--ink-2);font-size:15px}
+
+  footer{max-width:1100px;margin:0 auto;padding:18px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:18px;max-width:880px}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+    nav.toc{display:none}
+    .hero{padding:44px 22px 26px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+    figure img{max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · MOVEZ</span>
+  <h1>6 个月成为机器人工程师<br><span style="font-size:.6em;font-weight:700;color:var(--ink-2)">完整课程</span></h1>
+  <p class="sub">机器人是当下最不拥挤的高薪技能，而 99% 的人在任何东西动起来之前就放弃了。这份课程给出顺序：按机器人被造出来的顺序学，每个月都为下一个月付账。</p>
+  <div class="byline">
+    <span>作者 <b>Movez</b>（@0xMovez）</span>
+    <span>原发布于 <b>2026 年 12 月 5 日</b></span>
+    <span>原文 <b>约 24 分钟</b> · 本篇为中文翻译</span>
+    <span>11 门大学课 · 20+ 仓库 · 100+ 资源</span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/robotics-cover.jpg" alt="课程封面">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#s0"><span class="num">序</span>没人学的高薪技能</a>
+    <a href="#map"><span class="num">图</span>六个月的路线图</a>
+    <a href="#p1"><span class="num">01</span>搭好工作台</a>
+    <a href="#m1"><span class="num">M1</span>电路、焊接、测量</a>
+    <a href="#m2"><span class="num">M2</span>让它动起来</a>
+    <a href="#m3"><span class="num">M3</span>PCB、打印、机械臂</a>
+    <a href="#m4"><span class="num">M4</span>用 ROS 2 连起来</a>
+    <a href="#m5"><span class="num">M5</span>让数学干活</a>
+    <a href="#m6"><span class="num">M6</span>教机械臂、找工作</a>
+    <a href="#shelf"><span class="num">架</span>免费书架</a>
+    <a href="#end"><span class="num">尾</span>结语</a>
+  </nav>
+
+  <article>
+
+    <p class="lead" id="s0">机器人是当下最不拥挤的高薪技能，而 99% 开始学的人，在任何东西动起来之前就放弃了。</p>
+
+    <ul class="plain">
+      <li>一半人买了个 60 美元的 Arduino 套件，点亮一个 LED，然后把它放进抽屉；</li>
+      <li>另一半人在第一天就装 ROS，然后淹死在 launch 文件和 TF 报错里。</li>
+    </ul>
+
+    <p>上周，<strong>加州大学伯克利分校</strong>的人形机器人完全开源了。零件成本不到 5,000 美元，CAD、固件和训练代码全部公开：你现在可以从零搭一台完整的伯克利人形机器人，它叫 <strong>Berkeley Humanoid Lite</strong>。人形机器人一直被锁在实验室里，原因从来不是软件，是价格。减速箱是 3D 打印的、模块化的，整张零件清单都是现货。</p>
+
+    <p>如果你认为搞机器人需要一个实验室、一个学位、五位数的预算，你不是一个人——我也这么想过。</p>
+
+    <div class="goal">
+      <p>但机器人已经不再被钱卡住了。<b>它被「顺序」卡住</b>：按机器人被造出来的顺序去学，每个月都会为下一个月付账。</p>
+    </div>
+
+    <p>今年三月，Classmethod 的一位开发者用一双 230 美元的 3D 打印机械臂，手动示范了 50 次。他训练了一个策略过夜，然后那条机械臂自己把方块放进盒子里，10 次成功 9 次。</p>
+
+    <p>而岗位在等着。一份一月份的统计显示，单单一周就有 <strong>2,724 个</strong>机器人岗位在招，其中 160 个来自 NVIDIA 和亚马逊。</p>
+
+    <p>这篇文章会告诉你具体怎么走到那里：</p>
+    <ul class="plain">
+      <li><strong>六个月的路线图</strong>：每个月学什么、按什么顺序；</li>
+      <li><strong>15 张工程图</strong>：引脚图、接线图、H 桥、一块真 PCB、ROS 2、PID、逆运动学、视觉；</li>
+      <li><strong>两台可以照着学的开源机器人</strong>：Berkeley Humanoid Lite（4,312 美元零件单）和 SO-101 机械臂（122 美元）；</li>
+      <li><strong>免费书架</strong>：11 门大学课、20 个 GitHub 仓库、12 个 YouTube 频道；</li>
+      <li><strong>17 个来自 X 的项目和课程</strong>，每个都放在你需要它的那个月；</li>
+      <li><strong>我的免费浏览器实验室</strong>：8 块 3D 开发板和 11 个接线任务；</li>
+      <li><strong>14 段可直接复制给 AI 实验搭子的提示词</strong>。</li>
+    </ul>
+
+    <p>六个月，每周 10–15 小时。所以先收藏这一页——你会每周回来看它。</p>
+
+    <div class="divider">· · ·</div>
+
+    <h2 id="map"><span class="rn">路 线 图</span>四条线，六个月，一条会跟你学的机械臂</h2>
+
+    <p>四条技能线并行推进。每个月加一层，并且以「能拍下来的东西」收尾。</p>
+
+    <figure>
+      <img src="images/robotics-map.jpg" alt="六个月路线图">
+      <figcaption>原文配图：六个月的技能地图</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><strong>第 1 个月（第 1–4 周）</strong>——电路、焊接、万用表、Python 和 Git</li>
+      <li><strong>第 2 个月（第 5–9 周）</strong>——微控制器、电机、传感器，你的头两台机器人</li>
+      <li><strong>第 3 个月（第 9–13 周）</strong>——CAD、3D 打印、读 PCB、一台六电机机械臂</li>
+      <li><strong>第 4 个月（第 14–18 周）</strong>——ROS 2、仿真、SLAM 与 Nav2</li>
+      <li><strong>第 5 个月（第 18–22 周）</strong>——控制、运动学、计算机视觉</li>
+      <li><strong>第 6 个月（第 22–26 周）</strong>——机器人学习、作品集、找工作</li>
+    </ul>
+
+    <p>第 1–4 个月是所有机器人岗位共享的主干：固件、控制、感知、规划、机器人学习、ROS。第 6 个月才是你做专精的地方。</p>
+
+    <h2 class="month" id="p1" style="border-top:1px solid var(--line)"><span class="rn">第 01 节</span>搭好你的工作台、浏览器实验室和 AI 搭子</h2>
+
+    <p>这套课程 <strong>0 美元</strong>就能跑。但用大约 <strong>339 美元</strong>（分六个月、只在当月需要时才买）会顺得多。</p>
+
+    <h3>选一条预算线</h3>
+    <ul class="plain">
+      <li><strong>零预算（0 美元）</strong>——电路用 Falstad 和 Wokwi，开发板与接线用 Robotics Lab，机器人用 Gazebo 和 MuJoCo，课程走旁听。你会错过「它冒烟了」那些课，但不会错过概念；</li>
+      <li><strong>标准线（约 339 美元）</strong>——第 1 个月入门套件加烙铁，第 2 个月 ESP32，第 3 个月 SO-101 从动臂，第 4 个月树莓派 4，第 6 个月主动臂。<strong>我推荐这一条</strong>；</li>
+      <li><strong>专业线（约 553 美元）</strong>——同上，但用 Jetson Orin Nano Super（249 美元，67 TOPS）替掉树莓派，视觉模型可以直接跑在机器人上。</li>
+    </ul>
+    <p>这些都不含 3D 打印、运费和税。任何一个月都可以换线。</p>
+
+    <h3>选一个节奏</h3>
+    <p>每周 10–15 小时，是 Coursera 给它自家机器人专项课程标注的节奏，也适合下班后做。工作日四个晚上各 1–1.5 小时学理论，周末一整块 4–6 小时动手。<strong>没有动手的理论，一周之内就会忘掉。</strong></p>
+
+    <h3>先仿真，再动烙铁</h3>
+    <p>每个月都从仿真器开始，落在真硬件上结束。一级一级往上爬：</p>
+    <ol class="num">
+      <li><strong>Falstad</strong>（第 1–2 月）——浏览器里的电路，电流是动的；</li>
+      <li><strong>Wokwi</strong>（第 1–2 月）——真的 Arduino、ESP32、STM32、Pico 代码，不需要板子；</li>
+      <li><strong>Robotics Lab</strong>（第 1–2 月，第 4、6 月回来）——8 块 3D 开发板、11 个接线任务、装配和测验；</li>
+      <li><strong>Gazebo</strong>（第 4 月）——带传感器和物理的 ROS 2 机器人；</li>
+      <li><strong>MuJoCo</strong>（第 5–6 月）——用于控制和学习的快速物理；</li>
+      <li><strong>Isaac Sim</strong>（可选）——照片级真实，但 NVIDIA 的最低要求是 RTX 4080、16 GB 显存加 32 GB 内存。</li>
+    </ol>
+
+    <h3>打开浏览器实验室</h3>
+    <p>我造 Robotics Lab，是为了填「我看过视频」和「我接过真板子」之间那道沟。免费，不用注册。</p>
+    <ul class="plain">
+      <li><strong>开发板</strong>——Uno R3、Nano、Mega 2560、ESP32 DevKit V1、NodeMCU、Pi Pico、STM32 Blue Pill 和树莓派 4，逐零件建模。打开「标签」，每个零件都会自己解释自己；</li>
+      <li><strong>测验与装配</strong>——「找出零件」在 3D 模型上问 6 个问题；「组装它」把 Uno 拆成 15 个零件，让你一个个放回去、焊上去；</li>
+      <li><strong>工作台</strong>——11 个任务，从「你好，LED」（3 分钟）到「机器人脑」（15 分钟）。工作台在上电前检查每一根接线，所以接错一根不花你一分钱；</li>
+      <li><strong>课程与对比</strong>——每块板一课，加一张对比表：主频、内存、引脚、无线、逻辑电压、市价。</li>
+    </ul>
+    <p>下面每一个月都有一个 Robotics Lab 环节：在浏览器里花 30–60 分钟，为那个月的真实搭建做准备。</p>
+
+    <h3>装软件</h3>
+<div class="code"><span class="tag">终 端</span># macOS
+brew install python git &amp;&amp; brew install --cask visual-studio-code arduino-ide
+# Windows
+winget install Python.Python.3.12 Git.Git Microsoft.VisualStudioCode ArduinoSA.IDE.stable
+# Ubuntu
+sudo apt update &amp;&amp; sudo apt install -y python3 python3-pip git</div>
+
+    <h3>找一个 AI 实验搭子</h3>
+    <p>建一个叫「机器人，26 周」的 Claude 项目，把下面这段贴进它的指令里：</p>
+<div class="code"><span class="tag">AI 实 验 搭 子 · 指 令</span>你是我 26 周自学课程的机器人实验搭子。
+我是初学者。当前月份：&lt;1-6&gt;。我的硬件：&lt;列表或"只有仿真器"&gt;。
+规则：
+1. 在解释之前，先问我以为会发生什么。然后纠正我。
+2. 每个电路答案都要点名：哪个引脚、电压等级（3.3 V 还是 5 V）、
+   电流回到 GND 的路径、以及什么可能会烧。
+3. 如果我贴代码，用大白话逐行解释，然后给我一处要改的地方，
+   好让我看到什么会坏。
+4. 永远不要跳过安全：5 V 进 3.3 V 引脚、电机接在逻辑引脚上、
+   缺电阻、缺共地、锂电池。
+5. 每个回答都以一个 10 分钟的练习任务结尾。</div>
+    <p>用它读数据手册、上电前检查接线、解码串口日志。<strong>不要用它跳过动手。</strong></p>
+
+    <!-- ============ MONTH 1 ============ -->
+    <div class="month" id="m1">
+      <div class="mh"><span class="mn">01</span><h2>第 1 个月：读一个电路，焊它，量它</h2></div>
+      <p class="weeknote">第 1–4 周</p>
+    </div>
+
+    <p>机器人坏在接线上的次数，远多于坏在代码里。一个松掉的接地、一个漏掉的电阻、5 V 接进了 3.3 V 引脚。</p>
+
+    <p>如果你不能对电压和电流做推理，你会花好几个月拿软件去怪硬件问题。</p>
+
+    <div class="goal"><p><b>目标：</b>看懂一张原理图、把它搭出来、并用万用表找到故障。</p></div>
+
+    <h3>学会六个电路</h3>
+    <figure>
+      <img src="images/robotics-circuits.jpg" alt="六个基础电路">
+      <figcaption>原文配图：欧姆定律、LED 电阻、分压、上拉按钮、PWM、逻辑电平</figcaption>
+    </figure>
+    <p>欧姆定律、LED 限流电阻、分压器、上拉按钮、PWM、逻辑电平。有这六个，你今年遇到的大部分原理图都能读。每个先在 Falstad 里搭，再上洞洞板。大多数第一次做的电路失败，就三个原因：LED 两个脚插在同一排、线插错了电源轨、芯片没有跨过中间那道缝。</p>
+
+    <h3>吃透一块板</h3>
+    <figure>
+      <img src="images/robotics-uno.jpg" alt="Arduino Uno 引脚图">
+      <figcaption>原文配图：Uno 的引脚颜色分区</figcaption>
+    </figure>
+    <p>Uno 是所有教程默认的那块板：16 MHz、32 KB flash、2 KB RAM、14 个数字脚、6 个模拟脚、5 V 逻辑。</p>
+    <p>把它的引脚当颜色记：红是电源、黑是地、蓝是数字、橙是 PWM、绿是模拟、紫是通信。Robotics Lab 用同一套线色，所以这个习惯能直接带过去。</p>
+
+    <h3>Robotics Lab 环节</h3>
+    <ol class="num">
+      <li>打开 Uno，打开「标签」，出声念出全部 15 个零件，从 ATmega328P 到 ICSP 排针；</li>
+      <li>读 Uno 那一课，问自己每个数字限制了什么：2 KB RAM 大约就是 2,000 个字符的文本；</li>
+      <li>「找出零件」练到第一次就 6/6，然后一天一块，把另外七块板都过一遍；</li>
+      <li>跑「组装它」：把 Uno 拆开，再把每个零件焊回它的焊盘；</li>
+      <li>做任务 1「你好，LED」，先自己接线，再按运行。</li>
+    </ol>
+
+    <h3>买两样东西</h3>
+    <ul class="plain">
+      <li><a href="https://www.elegoo.com/products/elegoo-uno-r3-super-starter-kit">ELEGOO UNO R3 超级入门套件</a>——42.99 美元，几乎覆盖第 1、2 个月的每个练习；</li>
+      <li><a href="https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/">Pinecil V2</a>——社区价 25.99 美元（零售 35.99），USB-C 供电，几秒升温；</li>
+      <li><a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering">Adafruit 焊接指南</a>——免费，动烙铁之前先读。</li>
+    </ul>
+    <p>焊接就四个动作：同时加热焊盘和引脚、把焊锡送进接点、撤走焊锡、撤走烙铁并保持不动。</p>
+    <p>这个月，每个电路的每一路电源都量一遍，<strong>即使它工作正常</strong>。万用表就是用来区分「零件坏了」和「线接错了」的。</p>
+
+    <h3>学 Python、终端和 Git</h3>
+    <ul class="plain">
+      <li><a href="https://cs50.harvard.edu/python/">CS50 Python</a>（哈佛）——10 周，最好的免费 Python 课；</li>
+      <li><a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">MIT 6.0001</a>——讲义、代码、习题，想要更多计算机科学的话；</li>
+      <li><a href="https://www.coursera.org/specializations/python">Python for Everybody</a>（密歇根）——更温和，280,806 条评价 4.8 分；</li>
+      <li><a href="https://missing.csail.mit.edu/">The Missing Semester</a>（MIT）——9 讲：shell、编辑器、Git、调试；</li>
+      <li><a href="https://learngitbranching.js.org/">Learn Git Branching</a>——浏览器里的可视化 Git。</li>
+    </ul>
+
+    <h3>六个月共用一本教材</h3>
+    <p>四位科罗拉多大学博尔德分校的教授写了《Introduction to Autonomous Robots》，MIT 出版社出版，并且在 GitHub 上免费：运动学、传感器、执行器、运动规划、定位、计算机视觉、神经网络，从机构一直讲到算法。</p>
+
+    <h4>提示词 · 实测 vs 理论</h4>
+<div class="code"><span class="tag">提 示 词</span>我搭了这个电路：&lt;描述或附原理图&gt;。
+电源：&lt;V&gt;。元件：&lt;带数值的列表&gt;。
+我的万用表读数：&lt;测点：电压，每行一个&gt;。
+1. 算出每个读数"应该"是多少，并展示欧姆定律那一步。
+2. 标出所有偏差超过 10% 的读数。
+3. 对每一个，给出两个最可能的物理原因
+   （接触不良、电阻拿错、LED 死了、万用表档位错……）
+   以及能区分它们的那个测量。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>六个电路都在 Falstad 里搭一遍，再上洞洞板。把每个实测电压写在仿真值旁边；</li>
+      <li>算、搭、量一个 5 V 和一个 3.3 V 的 LED 电路，用数字解释亮度差；</li>
+      <li>先焊排针，再焊一块洞洞板电路（LED、电阻、按钮）。每个焊点对着 Adafruit 指南检查；</li>
+      <li>八块板的「找出零件」都拿到 6/6，并在无提示下组装 Uno；</li>
+      <li>写一个 Python 脚本，把你的实测和理论做对比并画出误差。提交到一个叫 <code>robotics-26-weeks</code> 的仓库。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>你能不看笔记地解释：为什么 LED 需要电阻、上拉是干什么的、为什么 5 V 会杀死 3.3 V 引脚、以及怎么用万用表找故障。你的仓库有五次提交，和一张你第一次焊的板子的照片。</p>
+    </div>
+
+    <!-- ============ MONTH 2 ============ -->
+    <div class="month" id="m2">
+      <div class="mh"><span class="mn">02</span><h2>第 2 个月：让它动、感知、自我纠正</h2></div>
+      <p class="weeknote">第 5–9 周</p>
+    </div>
+
+    <p>微控制器就是一台带引脚的小电脑。你的代码把引脚在 0 和 5 V（或 3.3 V）之间翻转，读电压，并以每秒几千次的频率跑同一个循环。</p>
+
+    <p>这个月你学三种，然后造两台机器人。</p>
+
+    <div class="goal"><p><b>目标：</b>一台会移动、能感知自己的世界、并在闭环里自我纠正的机器人。</p></div>
+
+    <h3>挑大脑</h3>
+    <figure>
+      <img src="images/robotics-brain.jpg" alt="开发板对比">
+      <figcaption>原文配图：几块开发板的对比</figcaption>
+    </figure>
+    <p>先从 Uno 开始，因为 5 V 容忍错误，而且所有教程都是为它写的。学 digitalWrite、analogRead（0–1023）、analogWrite（0–255）和 Serial.print。</p>
+    <p>然后转到 ESP32 拿 Wi-Fi 和 240 MHz，或者用 Pico——4 美元的板子，跑 MicroPython。</p>
+    <p>看那些徽标：只有三块 Arduino 说 5 V。<strong>ESP32 的引脚绝不能见到超过 3.6 V</strong>，所以每个 5 V 信号都要经过电平转换或分压。这是这个月的陷阱。</p>
+
+    <h3>Robotics Lab 环节</h3>
+    <p>按顺序做工作台任务，一晚一两个。每个先自己接线，「帮我接」只用来核对：</p>
+    <ol class="num">
+      <li>你好，LED · Uno · 3 分钟</li>
+      <li>按下就亮 · Nano · 4 分钟，你的第一个输入</li>
+      <li>旋钮调光 · Uno · 5 分钟，analogRead 进 PWM</li>
+      <li>舵机跟着旋钮转 · Uno · 5 分钟</li>
+      <li>倒车雷达 · HC-SR04 加蜂鸣器 · 6 分钟</li>
+      <li>3.3 V 的小夜灯 · STM32 Blue Pill · 6 分钟</li>
+      <li>两块板对话 · Uno 到 Nano，走 UART · 8 分钟</li>
+      <li>5 V 遇上 3.3 V · Uno 到 ESP32，过电平转换 · 10 分钟</li>
+      <li>天气屏 · Pico，0x3C 的 OLED 加 DHT11 · 8 分钟</li>
+      <li>Wi-Fi 节点 · NodeMCU · 10 分钟</li>
+      <li>机器人脑 · Pi 4 到 Mega 到 L298N 到两个电机 · 15 分钟</li>
+    </ol>
+    <p>然后用套件里的真零件，把 1–5 号任务重做一遍。</p>
+
+    <h3>驱动一个电机</h3>
+    <figure>
+      <img src="images/robotics-hbridge.jpg" alt="H 桥与电机驱动">
+      <figcaption>原文配图：电机驱动与共地</figcaption>
+    </figure>
+    <p>一个引脚给你毫安，一个电机要安培。所以电机要经过驱动器、用自己独立的电池、并和逻辑共一个地。这一张图能回答论坛里大多数「我的板子一直重启」的问题。</p>
+    <p>L298N 每个套件里都有，学习够用，但它的双极晶体管会把几伏电压变成热。做真正的机器人时，用 TB6612FNG 或 DRV8833 这类 MOSFET 驱动器。</p>
+
+    <h3>选执行器</h3>
+    <figure>
+      <img src="images/robotics-actuator.jpg" alt="执行器对比">
+      <figcaption>原文配图：执行器怎么选</figcaption>
+    </figure>
+    <p>一个问题就能分开它们：<strong>控制环住在哪里？</strong>直流电机或带编码器的无刷电机，环在你的微控制器里；步进电机，哪儿都不住；舵机和智能舵机，环在执行器内部。</p>
+
+    <h3>感知世界</h3>
+    <ul class="plain">
+      <li><strong>距离</strong>——HC-SR04 超声（2–400 cm，TRIG 和 ECHO 两个脚）、I²C 上的 VL53L0X 飞行时间、第 4 个月做 SLAM 用的 2D 激光雷达；</li>
+      <li><strong>运动</strong>——I²C 上的 MPU-6050、带片上融合的 BNO085、正交轮编码器、测角度的电位器；</li>
+      <li><strong>视觉</strong>——一个 RGB 摄像头，第 5 个月再上 RGB-D 拿三维位置；</li>
+      <li><strong>接触</strong>——一个 GPIO 上的限位开关或碰撞条。</li>
+    </ul>
+    <p>噪声不是你代码里的 bug，它是物理，<strong>滤波是这份工作的一部分</strong>。现在就开始读 <a href="https://rlabbe.github.io/Kalman-and-Bayesian-Filters-in-Python/">Roger Labbe 的免费卡尔曼滤波书</a>。</p>
+
+    <h3>造你的头两台机器人</h3>
+    <figure>
+      <img src="images/robotics-robot.jpg" alt="第一台机器人">
+      <figcaption>原文配图</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><strong>循线车</strong>——两个直流电机、一个驱动器、两三个反射式传感器。先写「左边看到线就左转」，然后换成比例控制，看它变顺；</li>
+      <li><strong>跟墙车</strong>——同样的底盘，前面加一个超声。让它在你推它的时候保持离墙 20 cm，记录距离并画出来。<strong>那张图就是你的第一个反馈环。</strong></li>
+    </ul>
+    <p>搭建顺序：底盘和电机、驱动器、电池和开关、板子、传感器、接线。然后在上电之前检查所有地是否汇于一点，轮子离地。</p>
+    <p>给真机通电之前，先做 Robotics Lab 的第 11 号任务：Pi 4 负责规划，Mega 用自己电池上的 L298N 驱动两个电机，串口日志显示每一条命令。</p>
+
+    <figure>
+      <img src="images/robotics-arch.jpg" alt="机器人架构">
+      <figcaption>原文配图：移动机器人的架构</figcaption>
+    </figure>
+    <p>这就是每一台移动机器人的架构，也是第 4 个月的架构。</p>
+
+    <h3>看</h3>
+    <p>MathWorks 在 YouTube 上放了一门 17 集的免费机器人课，基于真实套件：编码器、红外避障、视觉、仿真。</p>
+
+    <h3>资源</h3>
+    <ul class="plain">
+      <li><a href="https://docs.arduino.cc/built-in-examples/">Arduino 官方示例</a>——每个基础功能都有官方例子；</li>
+      <li><a href="https://www.coursera.org/learn/arduino-platform">Arduino 平台与 C 编程</a>（UC Irvine）——7,226 条评价 4.7 分；</li>
+      <li><a href="https://www.youtube.com/@paulmcwhorter">Paul McWhorter</a> 和 <a href="https://dronebotworkshop.com/">DroneBot Workshop</a>——入门课，以及长而细致的电机与传感器教程；</li>
+      <li><a href="https://randomnerdtutorials.com/getting-started-with-esp32/">Random Nerd Tutorials：ESP32 入门</a>——DevKit V1 的标准路径；</li>
+      <li><a href="https://www.coursera.org/specializations/embedding-sensors-motors">Embedding Sensors and Motors</a>（CU Boulder）——这个月的严谨版本；</li>
+      <li><a href="https://docs.simplefoc.com/">SimpleFOC</a>——无刷电机的磁场定向控制，等你玩腻舵机之后。</li>
+    </ul>
+
+    <h4>提示词 · 我的板子为什么重启</h4>
+<div class="code"><span class="tag">提 示 词</span>我的机器人：&lt;板子&gt;，驱动器 &lt;型号&gt;，电机 &lt;类型&gt;，电池 &lt;V，类型&gt;。
+电源接线：&lt;电池 → ... → 各部件，每行一个&gt;。
+已连的接地：&lt;列表&gt;。
+现象：&lt;例如两个电机一起启动时板子重启&gt;。
+1. 把电机的电流路径和逻辑的电流路径分别画成两个列表。
+2. 告诉我它们共享了什么不该共享的（电源、太细的线、没有共地）。
+3. 按顺序给我 3 个万用表测量，用来找出原因。
+在电源被证明没问题之前，不要建议改代码。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>做完 1–11 号任务，并用真零件重建 1–5 号；</li>
+      <li>把一个 sketch 从 Uno 移植到 ESP32 和 Pico（MicroPython），列出每一处改动和原因；</li>
+      <li>用五个 PWM 值驱动直流电机，用编码器测速，画 PWM 对速度的图并找出死区；</li>
+      <li>通过 I²C 读一个 IMU，算出倾角，把原始值和一个互补滤波放在同一张图里对比；</li>
+      <li>造循线车和跟墙车。两台都拍视频，并提交跟墙车的响应曲线图。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>两台机器人在视频里：一台循线，一台在受扰动时保持距离。你能用一句话各自解释 PWM、H 桥、I²C、编码器和电平转换。</p>
+    </div>
+
+    <!-- ============ MONTH 3 ============ -->
+    <div class="month" id="m3">
+      <div class="mh"><span class="mn">03</span><h2>第 3 个月：读 PCB、打印一个关节、装一台真机械臂</h2></div>
+      <p class="weeknote">第 9–13 周</p>
+    </div>
+
+    <p>机器人是机器。支架会裂、齿轮会打滑、一个关节变形的 2 毫米，夹爪就抓空。</p>
+
+    <p><strong>软件出身的人就是在这里退出的，也是你在这里脱颖而出的。</strong></p>
+
+    <div class="goal"><p><b>目标：</b>设计一个装得上的零件、读懂一块真的板子、装配并标定一台六电机机械臂。</p></div>
+
+    <h3>两周 CAD</h3>
+    <p>挑一个工具，然后就别换。两周的目标：为你第 2 个月的机器人设计一个电机座，打印出来，拧上去。</p>
+    <ul class="plain">
+      <li><a href="https://learn.onshape.com/">Onshape</a>——跑在浏览器里，免费版含公开设计。Berkeley Humanoid Lite 的 CAD 就在这儿；</li>
+      <li><strong>Autodesk Fusion</strong>——免费个人许可，爱好者教程生态最大；</li>
+      <li><a href="https://www.freecad.org/">FreeCAD</a>——完全免费、离线，曲线更陡。</li>
+    </ul>
+    <p>不需要打印机。用创客空间、fab lab 或打印服务，并且在打印任何东西之前，先打一个公差测试件。</p>
+    <p>Robotics Lab 在这里也能帮上：在顶视、底视、前视里打开 Uno，勾出外壳必须留空的那些面，然后用卡尺量真板子，按那些数字去设计。</p>
+
+    <h3>读一块真的 PCB</h3>
+    <figure>
+      <img src="images/robotics-pcb.jpg" alt="PCB 丝印">
+      <figcaption>原文配图：丝印命名规则</figcaption>
+    </figure>
+    <p>这门课里你碰过的每块板都是印刷电路板。在你设计一块之前，先学会读一块，而最快的办法是打开别人的。</p>
+    <p>那块板用两个级联的 74HC595 移位寄存器，从 3 个 Arduino 引脚驱动 16 个 LED。在上面找到 U1、U2、R1–R16 和 P1，再在原理图上追踪它们。</p>
+    <p>丝印的名字告诉你每个零件：R 电阻、C 电容、U 芯片、J 或 P 连接器、D 二极管或 LED、Y 晶振。所以 R7 就是第七个电阻。</p>
+    <p>等你想做自己的板，<a href="https://www.kicad.org/">KiCad</a> 是免费的，五步：原理图、封装、布局、Gerber、交厂。这个月就用它把你第 2 个月机器人的原理图画一遍，哪怕你永远不会下单。</p>
+    <p>AI 已经能在 KiCad 里工作。有三个开源的 MCP 服务器可以读原理图、追踪引脚级连接、替你跑 ERC/DRC。</p>
+
+    <h3>从一台能打印的人形机器人身上学执行器</h3>
+    <figure>
+      <img src="images/robotics-humanoid.jpg" alt="Berkeley Humanoid Lite">
+      <figcaption>原文配图：Berkeley Humanoid Lite</figcaption>
+    </figure>
+    <p>Berkeley Humanoid Lite 高 0.8 米、重 16 公斤、跑 22 个执行器。美国零件单是 4,312 美元，其中 <strong>81% 是执行器</strong>。</p>
+    <p>每个关节就是第 2 个月的东西放大：一个无刷无人机电机、一个 3D 打印的摆线减速箱、一个 AS5600 磁编码器、一个 ST B-G431B-ESC1 驱动器，全挂在 1 Mbps 的 CAN 总线上。</p>
+    <p><strong>别造整台机器人。</strong>打印一个 6512 执行器（零件 188 美元），让它保持一个位置。你的面试堆里几乎不会有人有这个项目。</p>
+
+    <h3>装机械臂：SO-101</h3>
+    <figure>
+      <img src="images/robotics-so101.jpg" alt="SO-101 机械臂">
+      <figcaption>原文配图：SO-101 的六个舵机</figcaption>
+    </figure>
+    <p>TheRobotStudio 和 Hugging Face 的 SO-101 是标准的开源学习机械臂。六个 Feetech STS3215 舵机，每个 13.89 美元，一块驱动板，打印件。</p>
+    <p>一台从动臂零件 121.94 美元。主动臂加从动臂一对 229.88 美元，第 6 个月要演示教学，你需要这一对。</p>
+
+<div class="code"><span class="tag">SO-101 配 LeRobot · 按 顺 序</span>pip install 'lerobot[core_scripts,feetech]'
+lerobot-find-port        # 1. 驱动板在哪个 USB 口？
+lerobot-setup-motors     # 2. 给每个舵机设 ID 和波特率
+# 3. 一个关节一个关节地装
+lerobot-calibrate --robot.type=so101_follower ...
+lerobot-calibrate --teleop.type=so101_leader ...</div>
+
+    <p><strong>在做任何聪明事之前先标定。</strong>标定不好的机械臂每次运行都会漂，而第 6 个月里主从臂不匹配，会教你的模型错误的东西。</p>
+
+    <h3>另外两台值得读的开源臂</h3>
+    <p>Seeed 的 reBot-DevArm：6 自由度加夹爪、1.5 公斤负载、650 毫米臂展、重复精度优于 0.2 毫米，BOM 细到每一颗螺丝。</p>
+    <p>OpenArm 放出完整 CAD、固件和 MuJoCo 与 Isaac Sim 模型，柔性、可反驱，为遥操作而设计。</p>
+
+    <h4>提示词 · 买舵机之前先算扭矩</h4>
+<div class="code"><span class="tag">提 示 词</span>机械臂：&lt;n&gt; 个关节。每根连杆：长 &lt;cm&gt;，质量 &lt;g&gt;，舵机质量 &lt;g&gt;。
+夹爪处负载：&lt;g&gt;。舵机：&lt;型号，数据手册里的堵转扭矩&gt;。
+1. 算出每个关节最坏情况下的静态扭矩（臂水平伸直），
+   每一项都写出来。
+2. 和舵机扭矩比较，给出每个关节的安全余量。
+3. 告诉我哪个关节会先撑不住，以及两种修法
+   （缩短连杆、减重、加减速、配重）。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>设计一个电机座，打印、测量、修正、再打印，两个版本都记录下来；</li>
+      <li>在网上打开一块板，找出每个 U、R、C、D，并在 KiCad 里手画它的原理图；</li>
+      <li>估算 SO-101 每个关节在满臂展举 100 g 时的扭矩，和舵机规格对比；</li>
+      <li>装配并标定 SO-101 从动臂，然后用 Python 在你手动掰它时读出每个关节的位置；</li>
+      <li>把同一个位姿命令十次，测量夹爪尖落在哪里：那就是你的重复精度。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>一个你设计并打印出来的零件、一张你对着真板子重画的原理图、一台能重放五个位姿的 SO-101，重复精度写进你的 README。</p>
+    </div>
+
+    <!-- ============ MONTH 4 ============ -->
+    <div class="month" id="m4">
+      <div class="mh"><span class="mn">04</span><h2>第 4 个月：用 ROS 2 把机器人连起来</h2></div>
+      <p class="weeknote">第 14–18 周</p>
+    </div>
+
+    <p>ROS 2 是机器人软件被「接线」的方式：很多小程序（节点）通过命名的话题、服务和动作互相说话。</p>
+
+    <p><strong>它不是一个操作系统。</strong>它是一套约定，让一家公司的激光雷达驱动、一所大学的 SLAM 包、和你的电机代码能一起工作。</p>
+
+    <div class="goal"><p><b>目标：</b>一台能自己建图、并自己开到目标点的机器人。</p></div>
+
+    <h3>装 Lyrical Luth</h3>
+    <p>Lyrical 于 2026 年 5 月 22 日发布，支持到 2031 年 5 月，面向 Ubuntu 26.04。在 Ubuntu 24.04 上，Jazzy 支持到 2029 年 5 月。<strong>跳过 Kilted</strong>（2026 年 12 月结束），以及任何还在说 catkin 或 roscore 的教程。</p>
+
+<div class="code"><span class="tag">Ubuntu 26.04 · 官 方 Lyrical 安 装 指 南</span>sudo apt install software-properties-common &amp;&amp; sudo add-apt-repository universe
+sudo apt update &amp;&amp; sudo apt install curl -y
+export ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release &amp;&amp; echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update &amp;&amp; sudo apt install ros-dev-tools ros-lyrical-desktop
+# 两个终端里测试
+source /opt/ros/lyrical/setup.bash &amp;&amp; ros2 run demo_nodes_cpp talker
+source /opt/ros/lyrical/setup.bash &amp;&amp; ros2 run demo_nodes_py listener</div>
+
+    <h3>看懂全图</h3>
+    <figure>
+      <img src="images/robotics-rosgraph.jpg" alt="ROS 2 数据流">
+      <figcaption>原文配图：一条完整的数据流</figcaption>
+    </figure>
+    <p>从左往右看：激光雷达发布 <code>/scan</code>，SLAM Toolbox 建出 <code>/map</code>，Nav2 规划并发布 <code>/cmd_vel</code>，ros2_control 把它变成轮子命令，并把 <code>/odom</code> 发布回去。</p>
+
+    <h3>描述机器人：URDF 与 TF</h3>
+    <p>URDF（通常用 xacro 写）描述机器人的连杆和关节。TF 是坐标系的活动树，每个节点靠它回答「现在激光雷达相对轮子在哪？」</p>
+    <p><strong>ROS 的 bug 里有一半是 TF bug。</strong>画出你的树，用 <code>ros2 run tf2_tools view_frames</code> 检查它。</p>
+
+    <h3>仿真它</h3>
+    <ul class="plain">
+      <li><a href="https://gazebosim.org/docs/latest/getstarted/">Gazebo</a>——ROS 的默认仿真器，当前 LTS Jetty 支持到 2031 年 5 月；</li>
+      <li><a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo</a>——快速物理，DeepMind 于 2022 年开源；</li>
+      <li><strong>IR-Sim</strong>——当 Gazebo 太重时：一个 Python 仿真器，用于导航、控制和强化学习，场景用普通 YAML 写。</li>
+    </ul>
+
+    <h3>闭上环：ros2_control、SLAM、Nav2</h3>
+    <p>ros2_control 坐在 ROS 和你的电机之间。一个控制器管理器加载差速驱动控制器，一个硬件插件读编码器、写电机命令。</p>
+    <p><strong>换掉插件，同一台机器人既能在 Gazebo 里跑，也能在你桌上跑。</strong>SLAM Toolbox 建图，Nav2 在图上规划路径并开过去。</p>
+
+    <h3>资源</h3>
+    <ul class="plain">
+      <li><a href="https://docs.ros.org/en/lyrical/Tutorials.html">ROS 2 官方教程</a>——从命令行工具到 URDF 和 launch 文件，按顺序；</li>
+      <li><a href="https://rsl.ethz.ch/education-students/lectures/ros.html">Programming for Robotics: ROS</a>（苏黎世联邦理工）——幻灯片加习题，这个月最好的大学伴侣；</li>
+      <li><a href="https://articulatedrobotics.xyz/tutorials/">Articulated Robotics</a>——一台真的 ROS 2 移动机器人：URDF、Gazebo、真硬件上的 ros2_control；</li>
+      <li><a href="https://docs.nav2.org/">Nav2 文档</a>——在调任何参数之前，先读默认的行为树 XML；</li>
+      <li><a href="https://www.theconstruct.ai/">The Construct</a>——60 多门自带浏览器内机器人的 ROS 课。</li>
+    </ul>
+    <p>MathWorks 还开源了一个机器人仓库，含机械臂、地面车和无人机示例，包括部署成 ROS 2 节点的 Simulink 模型。</p>
+
+    <h3>这个月的硬件</h3>
+    <p>不需要。一台仿真机器人加一个仿真激光雷达就能教完所有东西。标准线上，加一块树莓派 4 当大脑，ESP32 留着当电机控制器，用 USB 串口连。</p>
+
+    <h3>Robotics Lab 环节</h3>
+    <ul class="plain">
+      <li>重做第 7 号任务「两块板对话」。在你的真机里，同样的串口链路跑在 Pi（发布 <code>/cmd_vel</code>）和 ESP32（把它变成 PWM）之间。写下你会在这条链路上发的消息格式；</li>
+      <li>重做第 11 号任务，给每块板标上它的 ROS 2 角色：Pi 跑 Nav2 和 SLAM，微控制器是 ros2_control 的硬件侧。</li>
+    </ul>
+
+    <h4>提示词 · 调我的 TF 树</h4>
+<div class="code"><span class="tag">提 示 词</span>我的机器人：&lt;差速 / 机械臂&gt;。我预期的坐标系：map → odom → base_link →
+&lt;传感器坐标系&gt;。`ros2 run tf2_tools view_frames` 和
+`ros2 topic echo /tf_static --once` 的输出：&lt;粘贴&gt;。
+现象：&lt;例如激光扫描在 RViz 里跟着机器人一起转&gt;。
+1. 用缩进文本画出实际的树，标出缺失或重复的连杆。
+2. 指出每个缺失的变换该由哪个节点发布。
+3. 给我那条能证明修好了的命令。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>写一个多节点系统，带自定义消息、一个服务和一个 launch 文件。用 ros2 bag 录制并重放；</li>
+      <li>用 xacro 描述你第 2 个月的机器人，在 RViz 里看它的 TF 树；</li>
+      <li>在 Gazebo 里、在你自建的世界里、用仿真激光雷达跑它；</li>
+      <li>加 ros2_control 和差速控制器，用 teleop 开它，再通过串口连上真机器人；</li>
+      <li>用 SLAM Toolbox 给一个仿真房间建图，并在 RViz 里点目标点导航过去。拍下来。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>一台能自己建图并导航的仿真机器人、你的真机器人能从 ROS 2 接收速度命令、并且你能调好一棵坏掉的 TF 树。</p>
+    </div>
+
+    <!-- ============ MONTH 5 ============ -->
+    <div class="month" id="m5">
+      <div class="mh"><span class="mn">05</span><h2>第 5 个月：让数学干真活</h2></div>
+      <p class="weeknote">第 18–22 周</p>
+    </div>
+
+    <p>现在数学有存在的理由了：你有一台会超调的机器人，和一台会抓空的机械臂。</p>
+
+    <p><strong>大多数人先学数学，然后就放弃了。</strong>你带着桌上的硬件去学，每个方程都在你眼前工作或失败。</p>
+
+    <div class="goal"><p><b>目标：</b>用数据调控制器、为你的机械臂解逆运动学、用相机定位一个物体。</p></div>
+
+    <h3>一周线性代数</h3>
+    <ul class="plain">
+      <li><a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown《线性代数的本质》</a>——先全部看完，拿直觉；</li>
+      <li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06</a>（Gilbert Strang）——当你要证明的时候；</li>
+      <li><a href="https://www.coursera.org/specializations/mathematics-machine-learning">Mathematics for Machine Learning</a>（帝国理工）——15,104 条评价 4.6 分。</li>
+    </ul>
+
+    <h3>用数据调 PID</h3>
+    <figure>
+      <img src="images/robotics-pid.jpg" alt="PID 控制">
+      <figcaption>原文配图：PID 与反馈环</figcaption>
+    </figure>
+    <p>每台机器人都在跑一个循环：测量、和目标比较、纠正、重复。真实系统里大多数用的是 PID。</p>
+    <p>给跟墙车一个增益一个增益地调，<strong>看日志数据，绝不凭手感</strong>。然后再上一层到状态空间和 LQR，这样你才知道什么时候 PID 不够用。</p>
+    <ul class="plain">
+      <li><a href="https://www.youtube.com/@BrianBDouglas">Brian Douglas</a>——互联网上最清楚的控制课；</li>
+      <li><a href="https://www.youtube.com/@Eigensteve">Steve Brunton 的控制训练营</a>——状态空间、LQR、卡尔曼滤波；</li>
+      <li><a href="https://underactuated.csail.mit.edu/">Underactuated Robotics</a>（MIT，Russ Tedrake）——从单摆到行走机器人。</li>
+    </ul>
+    <p>Robotics Lab 环节：打开「对比」，看主频那一列。Uno 是 16 MHz，ESP32 是 240 MHz，树莓派 4 是 1.5 GHz。测出你跟墙车的实际循环频率，然后预测换成更快的板子会改变什么。第 6 个月会用学到的策略把这个课再讲一遍。</p>
+
+    <h3>正向与逆向运动学</h3>
+    <figure>
+      <img src="images/robotics-fkik.jpg" alt="正向与逆向运动学">
+      <figcaption>原文配图：FK 与 IK</figcaption>
+    </figure>
+    <p>正向运动学回答「给定关节角，我的夹爪在哪？」。逆向运动学回答反过来，而它可能给出两个解、没有解、或者无穷多个解。</p>
+    <ul class="plain">
+      <li><a href="https://www.coursera.org/specializations/modernrobotics">Modern Robotics</a>（西北大学，Kevin Lynch）——6 门课，1,261 条评价 4.7 分。现在就把第 2 门（FK/IK）当回事；</li>
+      <li><a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics">Modern Robotics 教材</a>（Lynch 与 Park）——免费预印本、代码和视频；</li>
+      <li><a href="https://see.stanford.edu/Course/CS223A">斯坦福 CS223A</a>——16 讲录像，运动学、动力学、控制；</li>
+      <li><a href="https://rsl.ethz.ch/education-students/lectures/robotdynamics.html">Robot Dynamics</a>（苏黎世联邦理工）——机械臂、足式、飞行；</li>
+      <li><a href="https://www.cs.cmu.edu/~motionplanning/">CMU 16-735</a>（Howie Choset）——构型空间与规划器的经典。</li>
+    </ul>
+    <p>整个月都开着一个仓库：<strong>PythonRobotics</strong>，定位、SLAM、规划、跟踪、机械臂导航都有可读的代码和动画。</p>
+
+    <h3>从像素到抓取</h3>
+    <figure>
+      <img src="images/robotics-grasp.jpg" alt="从像素到抓取">
+      <figcaption>原文配图：视觉链路</figcaption>
+    </figure>
+    <p>相机给你像素，机械臂需要在它自己基座坐标系里的一个三维点。中间每一段都有自己的坏法：</p>
+    <ul class="plain">
+      <li>内参标定不准，就是厘米级的误差；</li>
+      <li>一盏灯挪了位置，颜色变了，HSV 阈值就崩；</li>
+      <li>相机到基座的变换错了，机械臂会去镜像位置；</li>
+      <li>目标在工作空间之外，IK 直接失败。</li>
+    </ul>
+    <p>每一段对应的工具：OpenCV（calibrateCamera、findContours）、Open3D 处理三维点、<a href="https://moveit.picknik.ai/main/index.html">MoveIt 2</a> 做 IK 和轨迹。</p>
+    <ul class="plain">
+      <li><a href="https://opencv.org/university/free-courses/">OpenCV 免费课</a>——从 bootcamp 开始；</li>
+      <li><a href="https://cs231n.stanford.edu/">斯坦福 CS231n</a>——大多数工程师学视觉的那门课；</li>
+      <li><a href="https://www.ipb.uni-bonn.de/online-training-robotics/">Cyrill Stachniss</a>——约 35 讲，SLAM 与状态估计；</li>
+      <li><a href="https://manipulation.csail.mit.edu/">Robotic Manipulation</a>（MIT，Russ Tedrake）——抓取与规划的深读。</li>
+    </ul>
+
+    <h4>提示词 · 把一节课变成一个实验</h4>
+<div class="code"><span class="tag">提 示 词</span>我刚看完 &lt;课程、第几讲、主题&gt;（例如 CS223A 第 4 讲，雅可比）。
+我的硬件：SO-101 机械臂、相机 &lt;型号&gt;、跟墙车。
+1. 用 4 句话总结这堂课的核心想法，不要符号。
+2. 在我的硬件上设计一个 45 分钟的实验，让那个想法
+   既成功又失败。列出我该记录的确切数字。
+3. 给我 3 道这堂课习题集里的题（或类似的），
+   是我做完实验之后应该能答的。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>在跟墙车上调 P、PD、PID。记录阶跃响应，写下你会发哪一个、为什么；</li>
+      <li>在 MuJoCo 里仿真一个倒立摆，在受推时比较手调 PID 和 LQR；</li>
+      <li>手推 SO-101 的正向运动学，用代码验证，写一个数值 IK 求解器，找出一个奇异位姿；</li>
+      <li>用棋盘格标定相机，估计一个立方体的三维位置。用一盏灯把它弄坏，再修好；</li>
+      <li>把夹爪送到打印网格上的五个点，把实测误差表放进 README。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>你的机械臂能到一个你以厘米给出的点，你的相机能找到立方体，并且你能解释为什么 PID 会振荡、为什么 IK 在奇异点失败。</p>
+    </div>
+
+    <!-- ============ MONTH 6 ============ -->
+    <div class="month" id="m6">
+      <div class="mh"><span class="mn">06</span><h2>第 6 个月：教机械臂，然后拿到工作</h2></div>
+      <p class="weeknote">第 22–26 周</p>
+    </div>
+
+    <p>不去给每个动作编程，而是给机器人演示几十次，训练一个复制你的策略。</p>
+
+    <p>Hugging Face 的 LeRobot 把它变成了几条命令，而你第 3 个月装的那台 SO-101，正是它设计时围绕的那条臂。</p>
+
+    <div class="goal"><p><b>目标：</b>一条能从你的示范里学会任务的机械臂，以及一份能拿到面试的作品集。</p></div>
+
+    <h3>跑这个循环</h3>
+    <figure>
+      <img src="images/robotics-learnloop.jpg" alt="模仿学习循环">
+      <figcaption>原文配图：示范 → 训练 → 部署</figcaption>
+    </figure>
+
+<div class="code"><span class="tag">用 主 动 臂 录 示 范，训 练 ACT，然 后 跑</span>lerobot-record --robot.type=so101_follower --teleop.type=so101_leader \
+  --dataset.repo_id=${HF_USER}/cube-to-case
+pip install 'lerobot[training]'
+lerobot-train --policy.type=act --dataset.repo_id=${HF_USER}/cube-to-case
+lerobot-rollout   # 参数见 LeRobot 的策略文档</div>
+
+    <p>开头提到的 Classmethod 那次：50 个示范约 45 分钟，40,075 帧，100,000 个训练步约 7 小时。</p>
+    <p>同一个策略在 MacBook 上（约 15 Hz）得 4/10，在 DGX Spark 上（约 30 Hz）得 9/10。<strong>控制频率翻倍，成功率不止翻倍。</strong>这件事你在第 5 个月的 PID 里已经学过。</p>
+    <p>Seeed 把同一个任务跑在边缘 NPU 上：100K 步、11 小时训练、推理不上云。</p>
+
+    <h3>不想碰终端？用 LeLab</h3>
+    <p>LeLab 是 LeRobot 的官方图形界面：自动识别端口、标定、录制、在 Hugging Face Jobs 上一键训练。</p>
+
+    <h3>然后试试 VLA</h3>
+    <p>视觉-语言-动作模型吃相机画面和一句话（「把红方块放进盒子」），输出动作。</p>
+    <p>SmolVLA 是一个 4.5 亿参数的 VLA，在社区 LeRobot 数据集上训练，能跑在消费级硬件上。用你的示范微调它，再和 ACT 对比。</p>
+    <p>有位开发者用 RTX 5090 训了约 15 小时，让它玩魔方。</p>
+
+    <h3>强化学习初体验</h3>
+    <p>模仿学习复制你。强化学习让机器人靠试错学，几乎总是先在仿真里。</p>
+    <p>Berkeley Humanoid Lite 走路用的策略完全在仿真里训练，然后零样本搬到真机上。</p>
+    <p>在 <a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab</a> 或 MuJoCo 里花一周，就够训一台仿真机器人保持平衡，并看清 sim-to-real 为什么难。</p>
+    <p><a href="https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/">Berkeley CS 287</a>（Pieter Abbeel）是从第 5 个月数学过来的桥。</p>
+
+    <h3>这个领域正在用的两门机器人学习课</h3>
+    <p>苏黎世联邦理工开源了它完整的 2026 机器人学习课程：12 周，从模仿学习和 RL 一直到 VLA，含幻灯片、录像和作业。</p>
+    <p>康奈尔的 CS 4756 覆盖模仿、RL、MPC、三维感知和 sim-to-real，每张幻灯片公开，每份作业在 GitHub 上。</p>
+
+    <h3>你的下一台机器人</h3>
+    <p>等那条臂让你腻了，Hugging Face 的 LeRobot Humanoid 约 2,500 美元，3D 打印，随附 CAD、仿真环境和一套步态训练 zoo。</p>
+
+    <h3>挑一个专精方向</h3>
+    <ul class="plain">
+      <li><strong>嵌入式</strong>——在 STM32 上做更快的电机环，或做一个伯克利式的 CAN 执行器；</li>
+      <li><strong>控制</strong>——在平衡机器人上做 LQR；</li>
+      <li><strong>感知</strong>——一个神经检测器喂给你的机械臂；</li>
+      <li><strong>机器人学习</strong>——更多示范、一个 VLA、第二个任务；</li>
+      <li><strong>ROS 与软件</strong>——一个干净、有测试、别人装得上的 ROS 2 包。</li>
+    </ul>
+
+    <h3>做作品集</h3>
+    <ul class="plain">
+      <li>一页，六个项目，一个月一个；</li>
+      <li>每个带一段 15 秒视频、一张真实结果的图或表、三行「什么坏了、我怎么修的」；</li>
+      <li>一张干净的接线图，不是洞洞板照片：在 Robotics Lab 沙箱里摆好板子，切到顶视，截图；</li>
+      <li>你第 6 个月的数据集推到 Hugging Face Hub；</li>
+      <li>一篇长文，写这六个月里最难的那个 bug。</li>
+    </ul>
+    <p><strong>招聘经理先看失败的部分</strong>，因为那里能看出你怎么调试。</p>
+
+    <h3>拿到工作</h3>
+    <p>那份一月报告里 <strong>85.5% 的岗位是完全坐班的</strong>，所以去机器人被造出来的地方找。Built In 八月榜单从亚马逊机器人、特斯拉、NVIDIA、ABB、Anduril、波士顿动力和 Figure 开始。</p>
+    <p>黑客松是捷径。AMD 开放机器人黑客松在东京有 36 支队伍、巴黎有 25 支，都在 SO-101 套件上做，而招聘方会看那些演示。</p>
+
+    <h4>提示词 · 我的策略为什么失败</h4>
+<div class="code"><span class="tag">提 示 词</span>任务：&lt;例如方块进盒&gt;。策略：&lt;ACT / SmolVLA&gt;。示范：&lt;n&gt; 个，录制于 &lt;Hz&gt;。
+上线测试：&lt;n&gt; 次，成功 &lt;k/n&gt;。我机器上的推理频率：&lt;Hz&gt;。
+每次失败我看到的：&lt;每行一句，例如"抓得太高"&gt;。
+1. 把失败归成最多 3 个原因（数据覆盖、控制频率、
+   标定、光照/相机、任务歧义）。
+2. 对最大的那一组，明确告诉我该补录哪 20 个示范
+   （起始位置、变化），或者该改什么。
+3. 预测新的成功率，以及什么能证明你错了。</div>
+
+    <h4>练习任务</h4>
+    <ol class="num">
+      <li>录 50 个干净的单任务示范，把数据集推到 Hub；</li>
+      <li>训练 ACT，跑 10 次，报告成功率。用 20 个新示范修掉最大的失败，再测一次；</li>
+      <li>用同一批数据微调 SmolVLA，并与 ACT 对比；</li>
+      <li>在仿真里训一个 RL 策略（平衡或到达），写下是什么让 sim-to-real 变难；</li>
+      <li>发布作品集，并用下面第 6 段提示词做两次模拟面试。</li>
+    </ol>
+
+    <div class="ms">
+      <div class="mt">里 程 碑</div>
+      <p>一条能靠示范完成任务、且有实测成功率的机械臂；一个公开数据集；一份六个项目、带真实数字的作品集；以及十份投出去的申请。</p>
+    </div>
+
+    <!-- ============ FREE SHELF ============ -->
+    <h2 id="shelf"><span class="rn">免 费 书 架</span>11 门课、20 个仓库、12 个频道</h2>
+
+    <p>顶尖机器人项目会把讲义、笔记和习题免费公开。你拿不到学位，但如果你把习题做了，你能拿到大部分知识。</p>
+    <p>以「月份」为主线，讲到某个话题时再去把对应的课拉进来。所有链接在 2026 年 11 月核过一遍。</p>
+
+    <h3>大学课程</h3>
+    <figure>
+      <img src="images/robotics-courses.jpg" alt="大学课程">
+      <figcaption>原文配图：11 门大学课</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><a href="https://manipulation.csail.mit.edu/">MIT 机器人操作</a>（Tedrake）——第 5 月</li>
+      <li><a href="https://underactuated.mit.edu/">MIT 欠驱动机器人</a>（Tedrake）——第 5–6 月</li>
+      <li><a href="https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/">MIT 2.12 机器人学导论</a>（Asada、Leonard）——第 3–5 月</li>
+      <li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06 线性代数</a>（Strang）——第 5 月</li>
+      <li><a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">MIT 6.0001 Python</a>——第 1 月</li>
+      <li><a href="https://see.stanford.edu/Course/CS223A">斯坦福 CS223A 机器人学导论</a>——第 5 月</li>
+      <li><a href="https://cs231n.stanford.edu/">斯坦福 CS231n 计算机视觉</a>——第 5–6 月</li>
+      <li><a href="https://rsl.ethz.ch/education-students/lectures/ros.html">ETH 机器人 ROS 编程</a>——第 4 月</li>
+      <li><a href="https://rsl.ethz.ch/education-students/lectures/robotdynamics.html">ETH 机器人动力学</a>——第 5 月</li>
+      <li><a href="https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/">Berkeley CS 287 高级机器人</a>（Abbeel）——第 6 月</li>
+      <li><a href="https://www.cs.cmu.edu/~motionplanning/">CMU 16-735 机器人运动规划</a>（Choset）——第 5 月</li>
+    </ul>
+
+    <h3>GitHub 仓库</h3>
+    <figure>
+      <img src="images/robotics-repos.jpg" alt="GitHub 仓库">
+      <figcaption>原文配图：按月份分组的仓库</figcaption>
+    </figure>
+    <p>都点星，把你当前那个月的克隆下来，<strong>先读 examples 目录，再读 README</strong>。星数为 2026 年 11 月 24 日：</p>
+    <ul class="plain">
+      <li><strong>从这里开始</strong>——<a href="https://github.com/kiloreux/awesome-robotics">awesome-robotics</a>（7.3K ★）、<a href="https://github.com/jslee02/awesome-robotics-libraries">awesome-robotics-libraries</a>（3.1K ★）</li>
+      <li><strong>硬件，第 2–3 月</strong>——<a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100</a>（8.2K ★）、<a href="https://github.com/simplefoc/Arduino-FOC">Arduino-FOC</a>（3.1K ★）、<a href="https://github.com/linorobot/linorobot2">linorobot2</a>（1.1K ★）、<a href="https://github.com/HybridRobotics/Berkeley-Humanoid-Lite">Berkeley-Humanoid-Lite</a></li>
+      <li><strong>ROS 2，第 4 月</strong>——<a href="https://github.com/ros-navigation/navigation2">navigation2</a>（5.1K ★）、<a href="https://github.com/ros-controls/ros2_control">ros2_control</a>（1.1K ★）、<a href="https://github.com/SteveMacenski/slam_toolbox">slam_toolbox</a>（2.7K ★）</li>
+      <li><strong>算法与视觉，第 5 月</strong>——<a href="https://github.com/AtsushiSakai/PythonRobotics">PythonRobotics</a>（31K ★）、<a href="https://github.com/petercorke/robotics-toolbox-python">robotics-toolbox-python</a>（3.6K ★）、<a href="https://github.com/opencv/opencv">opencv</a>（91.7K ★）、<a href="https://github.com/moveit/moveit2">moveit2</a>（2.1K ★）、<a href="https://github.com/RobotLocomotion/drake">drake</a>（4.3K ★）</li>
+      <li><strong>机器人学习，第 6 月</strong>——<a href="https://github.com/huggingface/lerobot">lerobot</a>（29.1K ★）、<a href="https://github.com/tonyzhaozh/act">act</a>（2.4K ★）、<a href="https://github.com/real-stanford/diffusion_policy">diffusion_policy</a>（4.7K ★）、<a href="https://github.com/Physical-Intelligence/openpi">openpi</a>（14.7K ★）、<a href="https://github.com/google-deepmind/mujoco">mujoco</a>（18.5K ★）、<a href="https://github.com/isaac-sim/IsaacLab">IsaacLab</a>（8.7K ★）、<a href="https://github.com/leggedrobotics/legged_gym">legged_gym</a>（3.2K ★）</li>
+    </ul>
+
+    <h3>YouTube 频道</h3>
+    <figure>
+      <img src="images/robotics-channels.jpg" alt="YouTube 频道">
+      <figcaption>原文配图：12 个频道</figcaption>
+    </figure>
+    <p>订阅三个：一个对应你当前月份，一个造东西的给你动力，一个讲理论。</p>
+    <ul class="plain">
+      <li><strong>电子，第 1–2 月</strong>——<a href="https://www.youtube.com/@BenEater">Ben Eater</a>（141 万）、<a href="https://www.youtube.com/@paulmcwhorter">Paul McWhorter</a>（46.3 万）、<a href="https://www.youtube.com/@Dronebotworkshop">DroneBot Workshop</a>（68.9 万）</li>
+      <li><strong>造东西，第 3 月</strong>——<a href="https://www.youtube.com/@jamesbruton">James Bruton</a>（140 万）、<a href="https://www.youtube.com/@StuffMadeHere">Stuff Made Here</a>（476 万）、<a href="https://www.youtube.com/@AaedMusa">Aaed Musa</a>（27.7 万）</li>
+      <li><strong>ROS 2，第 4 月</strong>——<a href="https://www.youtube.com/@ArticulatedRobotics">Articulated Robotics</a>（7.98 万）、<a href="https://www.youtube.com/@TheConstruct">The Construct</a>（6.99 万）</li>
+      <li><strong>理论，第 5 月</strong>——<a href="https://www.youtube.com/@BrianBDouglas">Brian Douglas</a>（34 万）、<a href="https://www.youtube.com/@Eigensteve">Steve Brunton</a>（56.7 万）、<a href="https://www.youtube.com/@NorthwesternRobotics">Northwestern Robotics</a>（4.89 万）、<a href="https://www.youtube.com/@CyrillStachniss">Cyrill Stachniss</a>（6.72 万）</li>
+    </ul>
+
+    <h3>它到底花多少钱</h3>
+    <p>零预算什么都不买：Falstad、Wokwi、Robotics Lab、Gazebo、MuJoCo 全免费。标准线和专业线在第 4 个月之前买的东西一样：</p>
+
+    <table>
+      <tr><th>月份</th><th>买什么</th><th class="r">累计</th></tr>
+      <tr><td>第 1 月</td><td>入门套件 42.99 美元，Pinecil V2 25.99 美元</td><td class="r">68.98</td></tr>
+      <tr><td>第 2 月</td><td>ESP32 DevKit，约 5 美元</td><td class="r">≈74</td></tr>
+      <tr><td>第 3 月</td><td>SO-101 从动臂零件 121.94 美元</td><td class="r">≈196</td></tr>
+      <tr><td>第 4 月</td><td>树莓派 4，约 35–75 美元（专业线：Jetson Orin Nano Super 249 美元）</td><td class="r">—</td></tr>
+      <tr><td>第 6 月</td><td>SO-101 主动臂 107.94 美元（一对 229.88）</td><td class="r">—</td></tr>
+      <tr><td><strong>合计</strong></td><td>零预算 0 美元 · 标准线约 339 美元 · 专业线约 553 美元</td><td class="r">不含打印、运费、税</td></tr>
+    </table>
+
+    <!-- ============ CONCLUSION ============ -->
+    <h2 id="end"><span class="rn">结 语</span></h2>
+
+    <p>机器人曾经被实验室和预算卡住。<strong>现在它被顺序卡住。</strong></p>
+
+    <div class="goal">
+      <p>第 4 周，你能读原理图。第 9 周，两台机器人会动。第 13 周，一台你亲手装的机械臂能保持位姿。<br>
+      第 18 周，一台机器人能给房间建图。第 22 周，机械臂能找到立方体。第 26 周，机械臂能跟你学。<br><br>
+      <b>一台人形机器人的零件单，一页纸就写得下。一条会学习的机械臂，比一部手机便宜。唯一稀缺的，是真正装过一台的人。</b></p>
+    </div>
+
+    <p>接上它。量它。教它。</p>
+
+    <div class="endnote">
+      <strong>阅读提示</strong>：本文是 Movez（@0xMovez）在 X 上发布的长课程译文，原文约 24 分钟。文中所有价格、课时、参数与链接均按原文还原（原文称链接在 2026 年 11 月核对）。价格随时变动，购买前请自行核价；课程与产品为原作者推荐，非本页背书。原文另含嵌入式视频与引用推文卡片，中文版以静态图文呈现。
+    </div>
+
+    <div class="sig">—— Movez（@0xMovez） · 内容创作者 / AI 研究者与智能体构建者 / @beyond_xai CEO</div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：Movez, "How to become a Robotics Engineer in 6 months (Full-Course)"，
+    原帖 <a href="https://x.com/0xMovez/status/2129225587289890865">x.com/0xMovez/status/2129225587289890865</a>，发布于 2026-12-05。
+    本页为中文翻译，仅供个人学习，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
