@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建造机器人语料 · Yoni Rechtman</title>
+<style>
+  :root{
+    --ink:#23262b; --ink-2:#4a4f52; --muted:#7d8186;
+    --paper:#fbfaf7; --card:#fffefa; --line:#e7e3da;
+    --accent:#1e594f; --accent-2:#17463e; --accent-soft:#e8f0ec;
+    --code-bg:#f4f1e8; --dark:#1b2a27; --dark-ink:#dfe5dc;
+    --tldr:#f3f0e4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-2)}
+  .hero{max-width:1080px;margin:0 auto;padding:66px 32px 30px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--accent);
+    border:1px solid #cfe0d6;background:var(--accent-soft);border-radius:999px;padding:5px 15px;margin-bottom:24px;font-weight:700}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(30px,4.4vw,48px);line-height:1.26;letter-spacing:-.01em;font-weight:700;max-width:860px}
+  .sub{margin-top:20px;font-size:17.5px;color:var(--ink-2);max-width:780px;line-height:1.85}
+  .byline{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px 26px;font-size:13.5px;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  .byline b{color:var(--ink-2);font-weight:600}
+  .cover{max-width:1080px;margin:24px auto 0;padding:0 32px}
+  .cover img{width:100%;border-radius:12px;display:block;box-shadow:0 18px 44px -26px rgba(20,50,40,.4)}
+
+  .layout{max-width:1080px;margin:0 auto;padding:48px 32px 30px;
+    display:grid;grid-template-columns:196px minmax(0,754px);gap:54px;align-items:start}
+  nav.toc{position:sticky;top:20px;font-size:13px;line-height:1.6}
+  nav.toc .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px;font-weight:700}
+  nav.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:5px 0 5px 12px;
+    border-left:2px solid var(--line);transition:.16s}
+  nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  nav.toc a .num{color:var(--muted);font-size:10.5px;margin-right:5px;font-weight:600}
+
+  article{min-width:0}
+  article p{margin:0 0 20px}
+  p.lead{font-size:19px;color:var(--ink-2)}
+  h2{font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+    font-size:clamp(21px,2.5vw,27px);line-height:1.4;margin:54px 0 20px;padding-top:26px;
+    border-top:1px solid var(--line);font-weight:700}
+  h2 .rn{display:block;font-family:Georgia,serif;font-size:12px;letter-spacing:.24em;
+    color:var(--accent);margin-bottom:6px;font-weight:400}
+  h3{font-size:17.5px;margin:30px 0 12px;font-weight:700;color:var(--accent-2)}
+  strong{font-weight:700;color:#23262b}
+  em{font-style:normal;background:linear-gradient(transparent 62%, #dfeae4 62%);padding:0 1px}
+
+  ul.plain,ol.num{margin:0 0 20px;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:19px;margin-bottom:9px}
+  ul.plain li::before{content:"";position:absolute;left:3px;top:.85em;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);opacity:.6}
+  ol.num{counter-reset:o}
+  ol.num li{position:relative;padding-left:31px;margin-bottom:11px;counter-increment:o}
+  ol.num li::before{content:counter(o);position:absolute;left:0;top:.2em;width:20px;height:20px;
+    background:var(--accent);color:#fff;border-radius:50%;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1}
+
+  .tldr{margin:30px 0 36px;background:var(--tldr);border:1px solid #e3dbc6;border-radius:12px;
+    padding:22px 26px 16px}
+  .tldr .tt{font-size:11.5px;letter-spacing:.2em;color:#8a6a2f;font-weight:800;margin-bottom:12px}
+  .tldr ul{list-style:none;margin:0;padding:0}
+  .tldr li{position:relative;padding-left:20px;margin-bottom:10px;font-size:15.5px;line-height:1.75;color:#3b3a33}
+  .tldr li::before{content:"—";position:absolute;left:0;color:#a8843f;font-weight:700}
+
+  blockquote{margin:26px 0;padding:18px 24px;background:var(--card);border-left:3px solid var(--accent);
+    border-radius:0 9px 9px 0;color:var(--ink-2);font-size:16px;line-height:1.85}
+  blockquote p:last-child{margin-bottom:0}
+
+  .big{margin:30px 0;padding:22px 26px;background:var(--accent-soft);border-radius:11px;
+    border-left:3px solid var(--accent)}
+  .big p{margin:0;font-family:"Songti SC","STSong",serif;font-size:19px;line-height:1.7;color:#1a3a31;font-weight:600}
+
+  .bear{margin:24px 0;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .bear .bi{padding:16px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+  .bear .bi:last-child{border-bottom:none}
+  .bear .bh{font-size:15.5px;font-weight:800;color:#8e3a2b;margin-bottom:6px}
+  .bear .bb{font-size:15px;color:var(--ink-2);line-height:1.8}
+  .bear .br{font-size:15px;color:#2b4a40;line-height:1.8;margin-top:8px;padding-top:8px;
+    border-top:1px dashed #ddd8c9}
+  .bear .br b{color:var(--accent-2)}
+
+  figure{margin:26px 0}
+  figure img{width:100%;border-radius:10px;display:block;border:1px solid var(--line);background:var(--card)}
+  figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+  th{background:#efede5;font-size:12.5px;color:var(--ink-2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+
+  .endnote{margin-top:40px;padding:20px 24px;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+  .sig{margin-top:26px;color:var(--ink-2);font-size:15px}
+
+  footer{max-width:1080px;margin:0 auto;padding:18px 32px 70px;color:var(--muted);font-size:13px;line-height:1.9}
+  footer .src{border-top:1px solid var(--line);padding-top:18px;max-width:860px}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+    nav.toc{display:none}
+    .hero{padding:44px 22px 26px}
+    .cover{padding:0 22px}
+    .layout{padding-left:22px;padding-right:22px}
+    footer{padding-left:22px;padding-right:22px}
+    body{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">译 文 · YONI RECHTMAN</span>
+  <h1>建造机器人语料</h1>
+  <p class="sub">LLM 得到互联网是免费的。机器人的互联网，得自己造。所以机器人数据不是研究生意，是运营生意：它不是被采集的，是被创造出来的。</p>
+  <div class="byline">
+    <span>作者 <b>yoni rechtman</b>（@yrechtman）</span>
+    <span>原发布于 <b>2026 年 12 月 10 日</b></span>
+    <span>原文语言 <b>英文</b> · 本篇为中文翻译</span>
+    <span>源自 <b>99% Derisible</b></span>
+  </div>
+</header>
+
+<div class="cover">
+  <img src="images/robocorpus-cover.jpg" alt="文章封面">
+</div>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目 录</div>
+    <a href="#tldr"><span class="num">摘</span>TL;DR</a>
+    <a href="#s1"><span class="num">1</span>机器人没有互联网</a>
+    <a href="#s2"><span class="num">2</span>数据是被创造的</a>
+    <a href="#s3"><span class="num">3</span>供需与多样性</a>
+    <a href="#s4"><span class="num">4</span>双院制机器心智</a>
+    <a href="#s5"><span class="num">5</span>机器人很烂，RL 是出路</a>
+    <a href="#s6"><span class="num">6</span>大家都在造同一家公司</a>
+    <a href="#s7"><span class="num">7</span>你确实想拥有一家 deployco</a>
+    <a href="#s8"><span class="num">8</span>黄金路径</a>
+    <a href="#s9"><span class="num">9</span>看空的一面</a>
+    <a href="#end"><span class="num">尾</span>结论</a>
+  </nav>
+
+  <article>
+
+    <p class="lead">过去一个月，我见了机器人数据供应链上大约 <strong>50 个人</strong>：数据供应商、硬件厂商、标注方、仿真公司、实验室，还有部署公司。</p>
+
+    <p>这是<a href="https://99d.substack.com/p/the-economy-is-the-corpus">《从数据到部署》</a>的续篇。发生在 LLM 数据上的一切，几年之后都会在机器人数据上重演——但有一个关键区别：<strong>机器人没有互联网</strong>。我们得把它建出来。</p>
+
+    <p>这次我也做成了一份 deck。原文首发于 99% Derisible。</p>
+
+    <div class="tldr" id="tldr">
+      <div class="tt">TL;DR</div>
+      <ul>
+        <li>机器人没有互联网。这份语料只能用手工建起来。</li>
+        <li>所以机器人数据是<strong>运营生意</strong>，不是研究生意：它被<strong>创造</strong>，而不是被<strong>采集</strong>。</li>
+        <li>任何能大规模量产的东西，价格都会趋近于零。价值在<strong>多样性</strong>和<strong>真实世界的失败</strong>。</li>
+        <li>机器人数据陷在一个死亡循环里：没有部署就拿不到数据，但你又没法部署那些还不能用的机器人。</li>
+        <li>LLM 会推动仿真，为机器人造出 RL 流水线，从而打破这个循环。</li>
+        <li>数据生意是<strong>高现金流、低终值</strong>。终局是一家 deployco（部署公司）——而且机器人比人类数据更快走到那儿，因为你必须被部署出去才能拿到数据。</li>
+        <li>今天就去做一家物理 AI 数据公司，这样当仿真拨动开关时，你已经在场。</li>
+      </ul>
+    </div>
+
+    <h2 id="s1"><span class="rn">第 一 节</span>机器人没有互联网</h2>
+
+    <p>机器人学习比 LLM 落后几年，大概率会走同一条路。最大的区别就在供应链最开头：<strong>机器人数据没有互联网。</strong></p>
+
+    <p>LLM 起步时可以爬网页，把人类知识的总和免费装进权重里。更好的是，生产环境的 trace 几乎免费——ChatGPT 一夜之间就扩展到几亿用户，这些人都在往里喂数据。等公开网页被吃干净，实验室就去买公司数据，本质上就是把潜在语料整批导出。</p>
+
+    <figure>
+      <img src="images/robocorpus-i01.jpg" alt="LLM 数据链路">
+      <figcaption>原文配图一</figcaption>
+    </figure>
+
+    <p>机器人永远不会这样。它从第一天起就得为「网页级」的预训练数据付钱，而生产 trace 又很稀缺，因为部署既难又贵。没有免费语料，训练数据只能<strong>用手建出来</strong>——字面意义上的：把头戴相机戴在头上、架在工厂地板上，把手套戴在手上，一小时一小时地拍。这里没有 CSV 可以倒卖。</p>
+
+    <p>结果就是，机器人买数据时的相对体量（把数据比作电力）远高于人类数据——因为市场还在买预训练数据，而那种数据在买家付钱请人去创造之前，根本不存在。</p>
+
+    <div class="big"><p>数据必须先被原创出来，才可能被吸收进去。</p></div>
+
+    <h2 id="s2"><span class="rn">第 二 节</span>机器人数据是被创造的，不是被采集的</h2>
+
+    <p>机器人训练数据市场看起来很像人类数据市场，但运营强度高得多。供应商得去<strong>创造</strong>数据，而不是<strong>采集</strong>数据。也就是说：没有潜在语料可以导出、然后发邮件给街角的经纪商去评估和出售。</p>
+
+    <p>取而代之的，是一门很不光鲜的履约生意，由成千上万的个人和企业跑起来。实践中它长这样：庞大的个人网络，用头戴或胸戴相机自拍；手套和相机装置被部署到工厂；遥操作员操控半残的机器人；人工搭建的工厂地板被当作训练健身房，等等。这是门全球生意——只要可能，就在欧洲、拉美、印度、非洲和东南亚之间做<strong>用工成本的套利</strong>，来采集和创造数据。</p>
+
+    <figure>
+      <img src="images/robocorpus-i02.jpg" alt="数据创造网络">
+      <figcaption>原文配图二</figcaption>
+    </figure>
+
+    <p>机器人最可能在劳动力最贵的地方跑得通（目前是美国），这意味着你需要在可比的环境里采集数据、做训练。</p>
+
+    <p>在机器人领域，「遥测」不是一个比喻，它就是字面上的遥测！要履约，就得有硬件去生成数据：头戴和多机位相机装置、手持夹爪（UMI）、触觉手套、肌电和肌腱腕带。<strong>而这些硬件是场噩梦。</strong>装置会丢、会坏、会被偷；数量不够；即便是好的那些，也采集不到力和触觉，还会漏掉手部动作的 20–50%。</p>
+
+    <p>最好的训练数据公司，起步时更像 Uber 而不是实验室。它们必须极度灵活、极度有创业性。<strong>这件事没法像做一个编程 RL 创业公司那样，靠一小撮专家闷头搞出来。</strong></p>
+
+    <h2 id="s3"><span class="rn">第 三 节</span>训练数据的供给与需求</h2>
+
+    <p>机器人数据在很大程度上还是个体量游戏，就像当年的 LLM 数据。但任何能大规模量产的东西，价格都在快速崩塌。2026 年初，<strong>ego（第一人称视角数据）</strong>还是机器人数据里最热的产品，现在基本是商品了。但它仍然是唯一能扩展到上百万小时的数据类型——所以即便单价在跌，所有人还在不断地原创、买入、卖出它。</p>
+
+    <figure>
+      <img src="images/robocorpus-i03.jpg" alt="数据价格趋势">
+      <figcaption>原文配图三</figcaption>
+    </figure>
+
+    <div class="big"><p>真正的瓶颈是多样性，不是任何单一模态。</p></div>
+
+    <p>一个 10 万小时的订单，往往要横跨多个环境；而一座 8,000 人的工厂，可能只算<strong>一个</strong>环境——因为每个被狭窄定义的环境和任务类型都会很快饱和。</p>
+
+    <p>对中训练和后训练来说，<strong>需求是间歇性的，不是经常性的。</strong>买家可能在某个特定模态上吃下成千上万小时，然后说「饱和了」。所以采集方要在订单之间、任务类型之间、模态之间来回冲刺，才能保持在前面。</p>
+
+    <div class="big"><p>赢家不会是某一种数据类型上最强的人，而是运营上最灵活的人：谁能造出最好的「原创引擎」，去追当月最热的口味。</p></div>
+
+    <p>机器人学习用的数据类型高度多样：遥操作、第一人称（ego）、第三人称（exo）、触觉与 UMI、产线上机器的数据等等。它们之间存在层级，大致对应训练流水线的各个阶段。</p>
+
+    <figure>
+      <img src="images/robocorpus-i04.jpg" alt="数据类型层级">
+      <figcaption>原文配图四：数据类型与训练阶段</figcaption>
+    </figure>
+
+    <p>这条价值链大致平行于人类数据供应链：原始素材被清洗、切成任务、打上标签，再处理后提取出动作（姿态、抓握、运动等），好让模型能从视频里学。遥操作和人工纠正，则在具体任务上对模型做后训练。</p>
+
+    <p>遥操作和部署数据不只是这条链上更靠后的步骤，它们是<strong>完全不同的数据类型</strong>。机器人跑着，人眼看要失败就插手，那次纠正就变成训练数据（「DAgger」）。</p>
+
+    <p><strong>仿真里的强化学习，理论上是最后一步，但它在今天的机器人领域仍未解决。</strong></p>
+
+    <h2 id="s4"><span class="rn">第 四 节</span>双院制的机器心智</h2>
+
+    <p>前沿模型涌现出编排 VLA、并充当「大脑」的能力，是机器人领域近期最重要的发展之一。早期证据很惊人：直接塞进机器人控制的 GPT-6 Astra，<a href="https://research.nvidia.com/labs/srl/projects/astranomy/">一出厂就打败了机器人原生的 VLA</a>。今天，用 LLM 开机器人的速度极慢，但前景与潜力很明显。</p>
+
+    <div class="big"><p>很难不相信，缩放定律和「苦涩的教训」会在机器人领域继续成立。</p></div>
+
+    <p>正在成形的机器人架构有三层：</p>
+    <ol class="num">
+      <li><strong>大脑（System 2）</strong>——一个前沿模型，负责规划并调用技能；</li>
+      <li><strong>策略（System 1）</strong>——一组小而快的模型，把计划变成动作，每一个都对应一项技能和一个身体。想象肌肉记忆：靠练习习得、很快、在意识层面之下；</li>
+      <li><strong>身体</strong>——真正的硬件：手臂、手、夹爪、人形。</li>
+    </ol>
+
+    <figure>
+      <img src="images/robocorpus-i05.jpg" alt="三层架构">
+      <figcaption>原文配图五：大脑、策略、身体三层</figcaption>
+    </figure>
+
+    <p>这个架构让机器人两头的好处都占到。前沿模型实验室正在给更高阶的「大脑」加入大量推理与规划能力——<strong>这对机器人公司来说是天降之财</strong>（found money）。而用 System 2 模型去做策略，机器人得到的动作更快也更便宜。</p>
+
+    <p>我们每个人脑子里都跑着一个大致通用的推理模型，但「会叠衣服」这种能力不会自动迁移到「焊接」——至少没有练习就不会。所以，即便前沿模型能做零样本的机器人编排，它仍然需要数据来「练上来」，就像人一样。</p>
+
+    <p>如果 System 1 与 System 2 的分工（双院制心智）成为常态，机器人仍然要买、要建那些任务特定的数据能力（比如捏起一个杯子、转动一个旋钮），才能把它们做得又快又好。</p>
+
+    <p>System 1/2 与「通用机器人模型」之争，是前沿实验室和机器人实验室之间一个活跃的争论点。但<strong>我看好缩放定律／苦涩的教训，所以我也看好 System 2 的编排。</strong></p>
+
+    <p>即便这对通用机器人模型和「机器人大脑」不利，它对整个机器人行业显然也是利好的——因为这样机器人才能更充分地利用投在多模态推理前沿上的所有钱、数据和算力。</p>
+
+    <div class="big"><p>真正的风险不是 LLM 吞掉机器人，而是机器人现在还不能用。</p></div>
+
+    <h2 id="s5"><span class="rn">第 五 节</span>机器人很烂，而 RL 环境是出路</h2>
+
+    <p>今天机器人部署最大的障碍是：这些机器人，一句话，很烂（大部分）。你不能部署还不好的机器人，但你又没法在不部署的情况下让机器人变好——至少目前还不行。</p>
+
+    <div class="big"><p>仿真是走出这个死亡循环的路，而这实质上意味着：为机器人攻克 RL 环境。</p></div>
+
+    <p>LLM 就是这么走出来的，而这也是机器人领域的前沿。你没法靠物理方式拿到所需规模的数据（部署烂机器人不经济），所以仿真对机器人的重要性，和它对 LLM 一样甚至更高。</p>
+
+    <p>我依然非常看好持续学习，以及「部署 → 仿真 → 性能提升」这个闭环。这就是机器人学习与部署的「任务工厂」：</p>
+
+    <blockquote>
+      <p>当你把 AI 部署进一家企业，你同时也在为模型发明新的、奇特的失败案例，因为你把它们带到了真实世界的情境里。重构这家公司去完成这次转型，你因此就拥有了持续提取 trace 的遥测能力。那批数据最终会非常有价值——不管它是被广泛外化回更大的供应链，还是被内化／再投资于持续改进。</p>
+    </blockquote>
+
+    <p><strong>今天，real-to-sim 看起来很棒。</strong>演示已经做得很好：给工厂拍几张照片，就得到一个机械臂在抓东西的仿真。但它们还没做到物理校准，所以机器人在上面学到的东西迁移不过去。Real-to-sim 的校准必须做好，然后 sim-to-real——让仿真里学到的东西在真机上生效——才是「有用的机器人」的下一个大拐点。</p>
+
+    <p>我押注 LLM 的进展会加速这件事，就像它加速了自己的数据价值链一样。一年前，哪怕只是给一个简单的「人类电脑操作」或知识任务做 RL 环境，都是个真工程；今天你基本上可以一次性搓出一个 SaaS 克隆让模型去学，从而让研究者去攻更高阶的问题、让模型更快变好。</p>
+
+    <p>机器人也会一样：<strong>随着编码 agent 和底层基础模型的进步，构建复杂 RL 与仿真环境的难度会断崖式下降</strong>，从而加速下游的一切。</p>
+
+    <p>物理仿真现在正处在「威尔·史密斯吃意面」那个时刻：现在既好笑又糟糕，但在缩放定律之下，它显然会变好。请据此做规划。</p>
+
+    <figure>
+      <img src="images/robocorpus-i06.jpg" alt="仿真质量演进">
+      <figcaption>原文配图六</figcaption>
+    </figure>
+
+    <p>尽管如此，仿真仍然得<em>从某样东西</em>那里仿，所以核心问题是：怎么让它反映现实。你需要多样、语境丰富的真实世界数据来做 RL。Ego 搭起基础模型，但调校仿真器需要真实世界的参照数据，尤其是失败数据。</p>
+
+    <p>Waymo 是范本也是先例：它必须把真实世界的部署和仿真配对起来，才能翻过「可用」那道坎。<strong>真实世界负责找到边缘案例，仿真负责把它规模化。</strong></p>
+
+    <div class="big"><p>基准测试，和仿真环境一样，在机器人领域基本是缺失的。现在基本上只有在干净桌面上做简单的抓取放置。</p></div>
+
+    <p>具身的异质性让这个问题更难解，也指向同一个必然：需要物理校准过的 real-to-sim 和 sim-to-real。</p>
+
+
+    <p>机器人得学啊！</p>
+
+    <h2 id="s6"><span class="rn">第 六 节</span>我们大家都在造同一家公司：deployco</h2>
+
+    <p>和人类数据一样，机器人的训练数据（乃至环境和 RL）是<strong>高现金流、低终值</strong>。能持续存在并复利的东西很少，客户只有屈指可数的几家（那些实验室），而这些客户的胃口又太易变，撑不起长期规划。低进入门槛加上有限的规模化买家，一起把利润率和终值往下压。</p>
+
+    <p>所以，机器人数据里有价值的终局，是一家 <strong>deployco</strong>：跟终端客户关系紧密、贴近实验室、人才密度足够，能以「AI（机器人）转型伙伴」的身份拥有整个学习闭环。就像知识工作里一样，<strong>只有两个选项：建能力（机器人和基础模型），或者部署它。</strong></p>
+
+    <div class="big"><p>这件事在机器人领域会比在人类数据和 LLM 部署上快得多。</p></div>
+
+    <p>在人类数据里，数据公司做了好几年「实验室供应商」，才凭这份信誉和势头赢得向企业销售的权利。而在机器人里，你<strong>必须被部署出去才能拿到数据</strong>，所以企业／客户关系从第一天就开始了。</p>
+
+    <figure>
+      <img src="images/robocorpus-i08.jpg" alt="本地相关数据">
+      <figcaption>原文配图八</figcaption>
+    </figure>
+
+    <p>本地相关的数据（针对具体站点和语境）会让模型更懂客户那门具体的生意，从而把数据部署推向机器人化的结果。</p>
+
+    <p>来自《通过 AI 获得精神救赎》：</p>
+
+    <blockquote>
+      <p>企业 AI 是所有（数据公司）生意的最后一幕，因为它是现在每一家企业生意的最后一幕。</p>
+      <p><strong>企业真正想买的唯一东西，是通过人工智能获得的精神救赎。</strong>就帮我做 AI 吧。没人想买软件。买软件很糟。人们想买的是自己生意的一次改变，而如果你只说一句「我要卖给你你想做的那次改变」，你能收更多钱、也更好卖。</p>
+    </blockquote>
+
+    <p>这最终也是机器人学习公司的去向：等机器人足够好，<strong>客户想要的就是通过机器人获得转型与升华</strong>。他们会从「部署数据采集系统」直接走到「在生产里部署机器人」。</p>
+
+    <p>在成功的机器人部署公司之间，我们会看到<strong>客户依附</strong>与<strong>厂商依附</strong>的分化：</p>
+
+    <ul class="plain">
+      <li><strong>厂商依附型 deployco</strong>——作为厂商的代理，运作起来很像汽车经销商。它们会成为某个模型或硬件厂商的首选「区域」伙伴（有时候是字面上的地理区域，有时候是一个行业）。这些集成商在功能上就是依附于厂商的，不管厂商是否直接拥有它们；</li>
+      <li><strong>客户中心型 deployco</strong>——真正作为客户的代理，客户说「帮我机器人化」。这些集成商会跨所有厂商工作，并拥有结果。</li>
+    </ul>
+
+    <figure>
+      <img src="images/robocorpus-i09.jpg" alt="两种 deployco">
+      <figcaption>原文配图九</figcaption>
+    </figure>
+
+    <p>这两种模式都不是一眼就「最好」，但确实存在明确的赢法和输法。如果是卡特彼勒——人人都得买 Cat，但那个区域只有你能卖——做厂商依附就很好。如果是 Snowflake——竞争者众多、没有「区域」壁垒——你大概更想站在客户那边。这个动态会因市场而异，也会在某些市场里随时间变化。它可能催生类似加盟的模式，让某些厂商依附型 deployco 拿到区域和／或行业独家。但默认情况下，<strong>客户依附比厂商依附更可取</strong>。</p>
+
+    <p>而就像内部部署团队是厂商依附的极端版本一样，<strong>机器人化的控股公司和转型平台，是客户中心型 deployco 的极端版本</strong>。它们放弃了厂商的补贴（便宜硬件、早期模型权限、线索），但留下了客户、结果，以及每次部署甩出来的数据。</p>
+
+    <h2 id="s7"><span class="rn">第 七 节</span>是的，你想拥有一家 deployco</h2>
+
+    <p>理论上的能力，和生产中的能力，都要经过「部署」这个狭窄的关口。<strong>不进生产，什么都不算数。</strong>所以，要改造整个经济，部署作为一项专门技能就极其关键。而此前每一轮技术扩散周期，都在部署环节造出了大公司。</p>
+
+    <figure>
+      <img src="images/robocorpus-i10.jpg" alt="部署环节的价值">
+      <figcaption>原文配图十</figcaption>
+    </figure>
+
+    <p>这一轮（AI／物理 AI）会不一样，因为这里的部署是对经济的彻底重构、是对多个领域物理生产系统的重构。它不是那项技术核心能力的附带或附属品。又因为这项技术太贵（机器人本身、机会成本、上线期间和／或在生产中失败造成的停机），<strong>部署本身就值得单独去做</strong>。</p>
+
+    <p>机器人「部署即服务」公司会被人说成「不过是咨询公司」，但它们会以软件为核心运作，并在管理、融资和数据上赚经常性收入。</p>
+
+    <h2 id="s8"><span class="rn">第 八 节</span>黄金路径</h2>
+
+    <p>如果你想在 N 年后经营一家机器人部署公司，你有三个选择：等发令枪、现在就去做一家 deployco 去部署那些大体上还不能用的机器人、或者<strong>现在就去做一家机器人数据公司</strong>。</p>
+
+    <p><strong>等是输的。</strong>现在入场的人已经太多，就算中间这段路又乱又有损耗，当时机到来时，总有一些人（很可能是很多人）会占优。</p>
+
+    <p>从部署起步也行得通，但你必须在两件事上判断得非常对：<strong>领域与环境</strong>（今天的机器人真能干活的地方），以及<strong>方法</strong>（它们干不了的时候，你怎么保证结果）。最可能的版本是：用遥操作做兜底，以及／或者聚焦在相对简单的任务上，比如抓取放置、码垛等。客户拿到有保证的结果，而从机器上甩下来的数据非常有价值。</p>
+
+    <p>在这个模型里，数据干两份活。它是<strong>上市加速器</strong>：卖数据补贴了每次部署的成本，改善了利润率。它也是<strong>研发</strong>：它正是让模型擅长在你的环境里操作你的机器所需要的东西。在一个领域里扎得足够深，你可能更适合做一家垂直整合的运营公司，而不是做部署服务。记住，AI 原生服务（这里就是机器人原生的运营公司），只是客户依附型 deployco 最极端的形态。</p>
+
+    <div class="big"><p>对大多数创始人来说，默认做法是：今天先做一家数据公司，这样明天你才能跑一家 deployco。</p></div>
+
+    <p>机器人正处在一条能力 S 曲线的早期，它会在仿真与 RL 改善的基础上出现拐点。目标是：当曲线变成垂直时，你已经在场。也就是说，那家千亿美元的机器人 deployco（以及一堆百亿美元的竞争者），会带着通过数据生意积累起来的人才、客户关系、资本和信誉，准备好迎接那一刻。</p>
+
+    <p>当机器人真正迎来它的 ChatGPT 时刻，你需要带着势头在场，才能赢。</p>
+
+    <figure>
+      <img src="images/robocorpus-i11.jpg" alt="S 曲线与时机">
+      <figcaption>原文配图十一</figcaption>
+    </figure>
+
+    <p>目前位置最好的人类数据公司，正在演化、或者公开表示要演化成企业 AI／AI 转型公司（把智能部署进企业）。做机器人界的 Mercor，走同一条轨迹，而不是直接跳到终点。</p>
+
+    <p>赢的机器人部署公司，会带着最初那门数据生意创造出的优势浮现出来。数据生意为部署生意付账——用资本、人才和信誉，把它们加速推向实验室和客户。</p>
+
+    <p>几乎所有公司的终局，都会是围绕机器人和 AI 去改造行业／重构行业。无论你是把转型当服务卖（deployco）、买入并改造资产以拥有上行（AI 控股公司）、还是销售并部署转型型产品（传统产品），故事大体一致，而且随着软件与机器人真的开始驱动结果、而不只是编排工作流，它们会越来越像。</p>
+
+    <p><strong>你的任务，就是在场，并准备好迎接仿真是那个为机器人拨动开关的时刻。</strong></p>
+
+    <h2 id="s9"><span class="rn">第 九 节</span>看空的一面</h2>
+
+    <p>这场游戏还没定局，未来高度不确定。这一切都可能崩掉。会摧毁「从数据到部署」这条黄金路径的看空情形，有三条：</p>
+
+    <div class="bear">
+      <div class="bi">
+        <div class="bh">1. 在 sim-to-real 拐点之前，实验室预算枯竭了</div>
+        <div class="bb">机器人数据只有屈指可数的买家，而他们的胃口随研究押注和融资起落。</div>
+        <div class="br"><b>反驳：</b>实验室预算确实波动、研究优先级也确实不可预测，但机器人作为一门大生意的跑道比人类数据长得多，因为它还在「网页级预训练」阶段。把这些 PO 履约掉是又难又乱的工作，很多公司会死在这上面——但说到底，机器人是少数几个终局规模足以撼动前沿实验室营收的可行生意之一。机器人和制药，是他们为了在编码 agent 之后找到下一波增长而必须投的地方。所以除非实验室整体撤回增长目标，钱会一直在，足以给这些生意的第一阶段提供资金。</div>
+      </div>
+      <div class="bi">
+        <div class="bh">2. OEM 自己干了，做 deployco 没有价值</div>
+        <div class="bb">机器人厂商会自建部署与服务部门，要么直接拥有，要么通过依附型伙伴。独立玩家没有空间。</div>
+        <div class="br"><b>反驳：</b>OEM 一定会建分销和部署生意，历史上例子一大堆（ERP、汽车经销商等）。有时通过关联的依附方（比如 LLM 里的 The Deployment Company／Ode），有时直接拥有（OAI 的 FDE）。这对部署生意是利好还是利空，高度取决于语境（Snowflake vs 卡特彼勒）。在竞争更充分的子市场里，客户中心型部署公司比在单一厂商主导的子市场里更有优势。而且，依附型服务部门的首要存在目的是替 OEM 卖东西、提升 OEM 的能力，这与「以客户为中心、以客户结果为北极星」是冲突的。客户不会想让单一厂商成为自己整个运营的单点故障，所以他们需要一个伙伴来充当系统集成商、厂商管理者和车队融资方。</div>
+      </div>
+      <div class="bi">
+        <div class="bh">3. 真实世界数据没有价值，只有仿真重要</div>
+        <div class="bb">仿真和 RL 变得足够好，机器人主要在仿真里学。被部署出去当数据公司就没有超额价值。</div>
+        <div class="br"><b>反驳：</b>仿真和 RL 越好，任何一小时真实素材就越不值钱（因为你能激进地把它规模化）。在极限上，认为整条流水线都活在仿真里，并不荒谬。但你仍然需要真实世界的参照数据来校准它、找出失败。而在最动态、最复杂的环境（人与机器人混合）里，失败数据会最重要。就算所有有用的数据都来自仿真，机器人仍然得进真实世界／上工厂地板。总得有人去选型、集成（再集成）、维护它们。那是一门部署生意，不管策略是不是用真实数据训出来的。所以，只要训练数据这门生意<em>存在</em>，就有一个机会，可以骑着它走向部署机会——不管最初那门训练数据市场在中长期发生什么。</div>
+      </div>
+    </div>
+
+    <h2 id="end"><span class="rn">尾 声</span>结论</h2>
+
+    <p>我相信，机器人在一手数据生意里的长期机会，比 LLM 好得多——原因在于（环境的）复杂度、（硬件的）多样性、（任务的）关键性，以及今天可得的训练数据之稀缺。也就是说，即便没有 deployco 那第二幕（那要靠仿真来触发，也就是黄金路径），机器人学习和机器人训练数据供应链本身，就已经有巨大的跑道和机会。</p>
+
+    <div class="big"><p>长期目标必须是：建一家能把真实世界机器人化、用来做有用工作的部署公司。</p></div>
+
+    <p>通往那里的路很乱，它和研究和案头工作一样，也要穿过运营。数据收入可以成为一股不可思议的资金来源，推动你朝那个目标积累势头。</p>
+
+    <p><strong>LLM 免费得到了互联网。现在，机器人得建自己的。</strong></p>
+
+    <div class="endnote">
+      <strong>阅读提示</strong>：本文是 yoni rechtman（@yrechtman）发布在 99% Derisible 的文章译文，经其 X 长文转载。文中「原文配图七」对应的图片在原帖已无法访问（返回 404），本页保留位置并标注。文中引用的《任务工厂》《通过 AI 获得精神救赎》均为作者本人此前文章；所有公司与产品名（Waymo、Snowflake、卡特彼勒、Mercor、GPT-6 Astra 等）按原文保留。作者观点不代表本页立场。
+    </div>
+
+    <div class="sig">—— yoni rechtman（@yrechtman） · 原载 99% Derisible</div>
+
+  </article>
+</div>
+
+<footer>
+  <div class="src">
+    <strong>来源</strong>：yoni rechtman, "Building the robocorpus"，
+    原帖 <a href="https://x.com/yrechtman/status/2131042026183434657">x.com/yrechtman/status/2131042026183434657</a>，发布于 2026-12-10；
+    原文 <a href="https://99d.substack.com/p/building-the-robot-corpus">99d.substack.com/p/building-the-robot-corpus</a>。
+    本页为中文翻译，仅供个人学习，版权归原作者所有。
+  </div>
+</footer>
+
+</body>
+</html>
